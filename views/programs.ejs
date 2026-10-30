@@ -32,12 +32,12 @@
 
         <!-- Sidebar -->
         <aside class="md:col-span-4 lg:col-span-3 bg-white/95 backdrop-blur-md border border-indigo-500/15 rounded-3xl p-6 shadow-md md:sticky md:top-24 reveal-item">
-            <a href="#" onclick="location.reload(); return false;" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-indigo-500/10 text-indigo-600 border border-indigo-500/20 text-xs font-bold hover:bg-gradient-to-r hover:from-indigo-600 hover:to-pink-500 hover:text-white transition-all">
+            <button type="button" id="btn-reset-filters" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-indigo-500/10 text-indigo-600 border border-indigo-500/20 text-xs font-bold hover:bg-gradient-to-r hover:from-indigo-600 hover:to-pink-500 hover:text-white transition-all cursor-pointer">
                 ✕ <%= t('site.programs_reset_filters') %>
-            </a>
+            </button>
 
             <!-- Degree Filter -->
-            <div class="mt-6 mb-7">
+            <div class="mt-6 mb-6">
                 <h6 class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 pb-2.5 mb-3 border-b-2 border-indigo-500/15">
                     <%= t('site.programs_degree_label') %>
                 </h6>
@@ -50,8 +50,40 @@
                         const label = th ? d : degreeEn;
                     %>
                         <label for="degree-<%= idx %>" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-indigo-500/10 cursor-pointer transition-colors">
-                            <input type="radio" name="degree" id="degree-<%= idx %>" value="<%= d %>" class="degree-filter w-4 h-4 accent-indigo-600 cursor-pointer">
+                            <input type="radio" name="degree" id="degree-<%= idx %>" value="<%= d %>" class="degree-filter toggleable-radio w-4 h-4 accent-indigo-600 cursor-pointer">
                             <span class="text-sm font-medium text-slate-700"><%= label %></span>
+                        </label>
+                    <% }) %>
+                </div>
+            </div>
+
+            <!-- Study Time Filter -->
+            <div class="mb-6">
+                <h6 class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 pb-2.5 mb-3 border-b-2 border-indigo-500/15 flex items-center gap-1.5">
+                    <i class="bi bi-calendar-week"></i>
+                    <span><%= t('site.programs_study_time_label') %></span>
+                </h6>
+                <div class="space-y-1.5">
+                    <% optStudyTimes.forEach((st, idx) => { %>
+                        <label for="study-time-<%= idx %>" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-indigo-500/10 cursor-pointer transition-colors">
+                            <input type="radio" name="study_time" id="study-time-<%= idx %>" value="<%= st.value %>" class="study-time-filter toggleable-radio w-4 h-4 accent-indigo-600 cursor-pointer">
+                            <span class="text-sm font-medium text-slate-700"><%= st.label %></span>
+                        </label>
+                    <% }) %>
+                </div>
+            </div>
+
+            <!-- Tuition Fee Filter -->
+            <div class="mb-6">
+                <h6 class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 pb-2.5 mb-3 border-b-2 border-indigo-500/15 flex items-center gap-1.5">
+                    <i class="bi bi-cash-coin"></i>
+                    <span><%= t('site.programs_fee_label') %></span>
+                </h6>
+                <div class="space-y-1.5">
+                    <% optFeeRanges.forEach((fr, idx) => { %>
+                        <label for="fee-range-<%= idx %>" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-indigo-500/10 cursor-pointer transition-colors">
+                            <input type="radio" name="fee_range" id="fee-range-<%= idx %>" value="<%= fr.value %>" class="fee-range-filter toggleable-radio w-4 h-4 accent-indigo-600 cursor-pointer">
+                            <span class="text-sm font-medium text-slate-700"><%= fr.label %></span>
                         </label>
                     <% }) %>
                 </div>
@@ -71,7 +103,7 @@
                         const label = th ? d : majorEn;
                     %>
                         <label for="dept-<%= idx %>" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-indigo-500/10 cursor-pointer transition-colors">
-                            <input type="radio" name="department" id="dept-<%= idx %>" value="<%= d %>" class="dept-filter w-4 h-4 accent-indigo-600 cursor-pointer">
+                            <input type="radio" name="department" id="dept-<%= idx %>" value="<%= d %>" class="dept-filter toggleable-radio w-4 h-4 accent-indigo-600 cursor-pointer">
                             <span class="text-sm font-medium text-slate-700"><%= label %></span>
                         </label>
                     <% }) %>
@@ -92,13 +124,16 @@
                 <% for (const [code, program] of Object.entries(programs)) {
                     const dataSearch = [program.title, program.title_en, program.major, program.major_en, program.degree, program.degree_en].filter(Boolean).join(' ');
                     const coverImg = majorCovers[code] || '/images/banner-programs.png';
-                    const plan = (program.plans && program.plans[0]) ? program.plans[0] : null;
+                    const meta = programMeta[code] || { plans: [], defaultSummary: null };
+                    const summary = meta.defaultSummary;
                 %>
                     <a href="/programs/<%= code %>"
                        class="program-item group grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 bg-white/95 border border-indigo-500/15 rounded-3xl shadow-md hover:-translate-y-1.5 hover:border-indigo-500 hover:shadow-xl hover:shadow-indigo-500/15 transition-all fx-card reveal-item"
                        data-degree="<%= program.degree || '' %>"
                        data-department="<%= program.major || '' %>"
-                       data-search="<%= dataSearch %>">
+                       data-search="<%= dataSearch %>"
+                       data-plans="<%= JSON.stringify(meta.plans) %>"
+                       data-default-summary="<%= JSON.stringify(summary) %>">
 
                         <!-- Major Cover Image + Logo Badge -->
                         <div class="lg:col-span-5 relative h-56 rounded-2xl overflow-hidden bg-indigo-950">
@@ -123,30 +158,23 @@
                                 <%= th ? (program.major || '') : (program.major_en || program.major || '') %>
                             </p>
 
-                            <% if (plan) {
-                                const creditVal = th
-                                    ? (Array.isArray(plan.credit) ? plan.credit[0] : (plan.credit || ''))
-                                    : (plan.credit_en ? (Array.isArray(plan.credit_en) ? plan.credit_en[0] : plan.credit_en) : (Array.isArray(plan.credit) ? plan.credit[0] : (plan.credit || '')));
-                                const feeVal = th
-                                    ? (Array.isArray(plan.fee) ? plan.fee[0] : (plan.fee || ''))
-                                    : (plan.fee_en ? (Array.isArray(plan.fee_en) ? plan.fee_en[0] : plan.fee_en) : (Array.isArray(plan.fee) ? plan.fee[0] : (plan.fee || '')));
-                            %>
+                            <% if (summary) { %>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3.5 bg-slate-50 border border-indigo-500/10 rounded-2xl text-xs sm:text-sm text-slate-600 mb-3.5">
                                     <div class="flex items-center gap-2">
                                         <i class="bi bi-book text-indigo-600"></i>
-                                        <span class="truncate"><%= creditVal %></span>
+                                        <span class="plan-credit truncate"><%= summary.creditText %></span>
                                     </div>
                                     <div class="flex items-center gap-2">
                                         <i class="bi bi-calendar text-indigo-600"></i>
-                                        <span class="truncate"><%= th ? (plan.date_study || '') : (plan.date_study_en || plan.date_study || '') %></span>
+                                        <span class="plan-date-study truncate"><%= summary.dateStudyText %></span>
                                     </div>
                                     <div class="flex items-center gap-2">
                                         <i class="bi bi-clock text-indigo-600"></i>
-                                        <span class="truncate"><%= th ? (plan.duration || '') : (plan.duration_en || plan.duration || '') %></span>
+                                        <span class="plan-duration truncate"><%= summary.durationText %></span>
                                     </div>
                                     <div class="flex items-center gap-2">
                                         <i class="bi bi-cash text-indigo-600"></i>
-                                        <span class="truncate"><%= feeVal %></span>
+                                        <span class="plan-fee truncate"><%= summary.feeText %></span>
                                     </div>
                                 </div>
                             <% } %>
@@ -174,31 +202,105 @@
     const search = document.getElementById('filter-search');
     const degreeRadios = document.querySelectorAll('.degree-filter');
     const deptRadios = document.querySelectorAll('.dept-filter');
+    const studyTimeRadios = document.querySelectorAll('.study-time-filter');
+    const feeRangeRadios = document.querySelectorAll('.fee-range-filter');
+    const allRadios = document.querySelectorAll('.toggleable-radio');
+    const resetBtn = document.getElementById('btn-reset-filters');
     const noResults = document.getElementById('no-results');
     const count = document.getElementById('result-count');
     const items = document.querySelectorAll('.program-item');
+
+    // Allow clicking an already checked radio button to uncheck it
+    allRadios.forEach(radio => {
+        radio.addEventListener('click', function () {
+            if (this.dataset.wasChecked === 'true') {
+                this.checked = false;
+                this.dataset.wasChecked = 'false';
+                filter();
+            } else {
+                document.querySelectorAll(`input[name="${this.name}"]`).forEach(r => {
+                    r.dataset.wasChecked = 'false';
+                });
+                this.dataset.wasChecked = 'true';
+            }
+        });
+    });
+
+    function updateCardSummary(el, planObj) {
+        if (!planObj) return;
+        const creditEl = el.querySelector('.plan-credit');
+        const dateStudyEl = el.querySelector('.plan-date-study');
+        const durationEl = el.querySelector('.plan-duration');
+        const feeEl = el.querySelector('.plan-fee');
+        if (creditEl) creditEl.textContent = planObj.creditText || '';
+        if (dateStudyEl) dateStudyEl.textContent = planObj.dateStudyText || '';
+        if (durationEl) durationEl.textContent = planObj.durationText || '';
+        if (feeEl) feeEl.textContent = planObj.feeText || '';
+    }
 
     function filter() {
         const q = search.value.trim().toLowerCase();
         const degree = [...degreeRadios].find(r => r.checked)?.value || '';
         const dept = [...deptRadios].find(r => r.checked)?.value || '';
+        const studyTime = [...studyTimeRadios].find(r => r.checked)?.value || '';
+        const feeRange = [...feeRangeRadios].find(r => r.checked)?.value || '';
         let visible = 0;
 
         items.forEach(el => {
-            const match = (!q || el.dataset.search.toLowerCase().includes(q)) &&
-                         (!degree || el.dataset.degree === degree) &&
-                         (!dept || el.dataset.department === dept);
-            el.style.display = match ? '' : 'none';
-            if (match) visible++;
+            const baseMatch = (!q || el.dataset.search.toLowerCase().includes(q)) &&
+                              (!degree || el.dataset.degree === degree) &&
+                              (!dept || el.dataset.department === dept);
+
+            let planMatch = true;
+            let matchedPlan = null;
+
+            if (studyTime || feeRange) {
+                let plans = [];
+                try {
+                    plans = JSON.parse(el.dataset.plans || '[]');
+                } catch (e) {
+                    plans = [];
+                }
+                matchedPlan = plans.find(p =>
+                    (!studyTime || p.timeKey === studyTime) &&
+                    (!feeRange || p.feeBucket === feeRange)
+                );
+                planMatch = Boolean(matchedPlan);
+            }
+
+            const isVisible = baseMatch && planMatch;
+            el.style.display = isVisible ? '' : 'none';
+
+            if (isVisible) {
+                visible++;
+                if (matchedPlan) {
+                    updateCardSummary(el, matchedPlan);
+                } else {
+                    try {
+                        const defaultSummary = JSON.parse(el.dataset.defaultSummary || 'null');
+                        if (defaultSummary) updateCardSummary(el, defaultSummary);
+                    } catch (e) {}
+                }
+            }
         });
 
         noResults.classList.toggle('hidden', visible !== 0);
         count.textContent = `(${visible})`;
     }
 
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            search.value = '';
+            allRadios.forEach(r => {
+                r.checked = false;
+                r.dataset.wasChecked = 'false';
+            });
+            filter();
+        });
+    }
+
     search.addEventListener('input', filter);
-    degreeRadios.forEach(r => r.addEventListener('change', filter));
-    deptRadios.forEach(r => r.addEventListener('change', filter));
+    allRadios.forEach(r => r.addEventListener('change', filter));
 })();
 </script>
 

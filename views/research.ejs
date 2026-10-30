@@ -17,7 +17,7 @@
         </h1>
         <p class="text-sm sm:text-base text-indigo-100/95 mb-6"><%= t('site.research_subtitle') %></p>
 
-        <div class="inline-flex flex-wrap justify-center gap-10 bg-slate-950/55 backdrop-blur-md border border-white/25 px-9 py-3.5 rounded-2xl">
+        <!-- <div class="inline-flex flex-wrap justify-center gap-10 bg-slate-950/55 backdrop-blur-md border border-white/25 px-9 py-3.5 rounded-2xl">
             <div>
                 <span class="block text-2xl font-extrabold text-indigo-300"><%= totalCount.toLocaleString() %></span>
                 <span class="text-xs text-white/90"><%= t('site.research_total_theses') %></span>
@@ -26,7 +26,7 @@
                 <span class="block text-2xl font-extrabold text-indigo-300"><%= categories.length %></span>
                 <span class="text-xs text-white/90"><%= t('site.research_categories') %></span>
             </div>
-        </div>
+        </div> -->
     </div>
 </section>
 
@@ -34,16 +34,16 @@
 <section class="max-w-[1200px] mx-auto px-4 sm:px-6 pb-12">
 
     <!-- Auto Note -->
-    <div class="bg-white/95 border border-indigo-500/15 border-l-4 border-l-indigo-600 rounded-2xl p-4 my-6 text-xs sm:text-sm text-slate-600 flex items-start gap-2.5 shadow-sm reveal-item">
+    <!-- <div class="bg-white/95 border border-indigo-500/15 border-l-4 border-l-indigo-600 rounded-2xl p-4 my-6 text-xs sm:text-sm text-slate-600 flex items-start gap-2.5 shadow-sm reveal-item">
         <i class="bi bi-info-circle text-indigo-600 mt-0.5"></i>
         <span><%= t('site.research_note_auto') %></span>
-    </div>
+    </div> -->
 
     <!-- Main Interactive Content -->
     <div id="view-main" style="display:none;">
 
         <!-- 2-Level Keyword Box -->
-        <div class="bg-white/95 backdrop-blur-md border border-indigo-500/15 rounded-3xl p-6 mb-6 shadow-md reveal-item">
+        <div class="bg-white/95 backdrop-blur-md border border-indigo-500/15 rounded-3xl p-6 mb-6 shadow-md reveal-item mt-2">
             <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
                 <h3 class="text-lg font-extrabold bg-gradient-to-r from-indigo-950 via-indigo-600 to-pink-600 bg-clip-text text-transparent flex items-center gap-2">
                     <i class="bi bi-tags-fill text-indigo-600"></i>
@@ -232,14 +232,70 @@
         }
     }
 
-    function resolveAdvisors(advisorCodes) {
-        if (!advisorCodes || advisorCodes.length === 0) return [];
-        return advisorCodes.map(code => {
+    function inferFallbackMajor(t) {
+        const m = t.main_cat;
+        const s = t.sub_cat;
+        if (m === 'AI') {
+            if (s === 'Big Data' || s === 'Machine Learning' || s === 'พยากรณ์') {
+                return LOCALE === 'th' ? 'วิทยาการข้อมูล' : 'Data Science';
+            }
+            return LOCALE === 'th' ? 'วิศวกรรมคอมพิวเตอร์' : 'Computer Engineering';
+        }
+        const map = {
+            'ซอฟต์แวร์': ['วิศวกรรมคอมพิวเตอร์', 'Computer Engineering'],
+            'หุ่นยนต์': ['วิศวกรรมคอมพิวเตอร์', 'Computer Engineering'],
+            'การแพทย์': ['วิศวกรรมคอมพิวเตอร์', 'Computer Engineering'],
+            'พลังงาน': ['วิศวกรรมพลังงาน', 'Energy Engineering'],
+            'สิ่งแวดล้อม': ['วิศวกรรมสิ่งแวดล้อม', 'Environmental Engineering'],
+            'โรงงาน': ['วิศวกรรมอุตสาหการ', 'Industrial Engineering'],
+            'โลจิสติกส์': ['วิศวกรรมโลจิสติกส์และการจัดการโซ่อุปทาน', 'Logistics and Supply Chain Management Engineering'],
+            'ก่อสร้าง': ['วิศวกรรมโยธา', 'Civil Engineering'],
+            'ไฟฟ้า': ['วิศวกรรมไฟฟ้า', 'Electrical Engineering'],
+            'ยานยนต์': ['วิศวกรรมเครื่องกล', 'Mechanical Engineering'],
+            'เหมืองแร่': ['วิศวกรรมเหมืองแร่', 'Mining Engineering'],
+            'เกษตร': ['วิศวกรรมเกษตร', 'Agricultural Engineering'],
+        };
+        const pair = map[m] || ['วิศวกรรมเครื่องกล', 'Mechanical Engineering'];
+        return LOCALE === 'th' ? pair[0] : pair[1];
+    }
+
+    function getProgramUrl(majorName = '') {
+        const m = majorName.toLowerCase();
+        if (m.includes('พลาสมา') || m.includes('plasma')) return '/programs/plasma_microelectromechanical_systems_engineering_meng';
+        if (m.includes('บริหารการก่อสร้าง') || m.includes('cm eng')) return '/programs/construction_engineering_meng';
+        if (m.includes('โยธา') || m.includes('civil') || m.includes('cevil')) return '/programs/civil_engineering_meng';
+        if (m.includes('วิทยาการข้อมูล') || m.includes('data science')) return '/programs/data_science_meng';
+        if (m.includes('เหมืองแร่') || m.includes('ธรณี') || m.includes('mining') || m.includes('georesource')) return '/programs/geo_resource_engineering_meng';
+        if (m.includes('โลจิสติกส์') || m.includes('logistic')) return '/programs/logging_engineering_meng';
+        if (m.includes('การจัดการอุตสาหกรรม') || m.includes('management industrial')) return '/programs/industial_management_master';
+        if (m.includes('อุตสาหการ') || m.includes('industrial')) return '/programs/industial_engineering_master';
+        if (m.includes('พลังงาน') || m.includes('energy')) return '/programs/energy_master';
+        if (m.includes('เกษตร') || m.includes('agricult')) return '/programs/agricultural_engineering_meng';
+        if (m.includes('คำนวณขั้นสูง') || m.includes('numerical')) return '/programs/advanced_computational_engineering_master';
+        if (m.includes('สิ่งแวดล้อม') || m.includes('enviro')) return '/programs/env_ms';
+        if (m.includes('คอมพิวเตอร์') || m.includes('computer') || m.includes('สารสนเทศ') || m.includes('หุ่นยนต์') || m.includes('robot')) return '/programs/computer_engineering_meng';
+        if (m.includes('ไฟฟ้า') || m.includes('electric')) return '/programs/electrical_engineering_meng';
+        if (m.includes('เครื่องกล') || m.includes('mechanical')) return '/programs/me_master';
+        return '/programs';
+    }
+
+    function resolveMajors(t) {
+        const directMajor = LOCALE === 'th' ? (t.major || t.major_en) : (t.major_en || t.major);
+        if (directMajor) {
+            return [...new Set(directMajor.split(',').map(s => s.trim()).filter(Boolean))];
+        }
+        const majors = new Set();
+        (t.advisors || []).forEach(code => {
             const info = TEACHERS[code];
-            if (!info) return { name: code, major: null };
-            const majorName = LOCALE === 'th' ? (info.major || info.major_en) : (info.major_en || info.major);
-            return { name: info.name || code, major: majorName || null };
+            if (info) {
+                const mName = LOCALE === 'th' ? (info.major || info.major_en) : (info.major_en || info.major);
+                if (mName) majors.add(mName);
+            }
         });
+        if (majors.size === 0) {
+            majors.add(inferFallbackMajor(t));
+        }
+        return [...majors];
     }
 
     function catName(cat) {
@@ -395,7 +451,9 @@
             if (q) {
                 const th = (t.title_th || '').toLowerCase();
                 const en = (t.title_en || '').toLowerCase();
-                if (!th.includes(q) && !en.includes(q)) return false;
+                const majTh = (t.major || '').toLowerCase();
+                const majEn = (t.major_en || '').toLowerCase();
+                if (!th.includes(q) && !en.includes(q) && !majTh.includes(q) && !majEn.includes(q)) return false;
             }
             return true;
         });
@@ -468,11 +526,13 @@
                 row.className = 'bg-white/95 border border-indigo-500/15 border-l-4 border-l-indigo-600 rounded-2xl p-5 cursor-pointer shadow-sm hover:bg-white hover:border-indigo-500 hover:-translate-y-0.5 hover:translate-x-0.5 hover:shadow-lg transition-all fx-card';
                 const thHtml = highlight(t.title_th, currentSearch);
                 const enHtml = highlight(t.title_en, currentSearch);
-                const advisors = resolveAdvisors(t.advisors);
-                const advisorLine = advisors.length
-                    ? `<div class="mt-2 text-xs text-slate-500 flex items-center gap-1.5 flex-wrap"><i class="bi bi-person-badge text-indigo-600"></i> ${escapeHtml(
-                        advisors.map(a => a.major ? `${a.name} (${a.major})` : a.name).join(', ')
-                      )}</div>`
+                const majors = resolveMajors(t);
+                const majorLinksHtml = majors.map(m => {
+                    const url = getProgramUrl(m);
+                    return `<a href="${escapeHtml(url)}" onclick="event.stopPropagation();" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-500/20 hover:bg-indigo-600 hover:text-white transition-all"><i class="bi bi-mortarboard-fill"></i> <span>${escapeHtml(m)}</span> <i class="bi bi-arrow-up-right text-[10px]"></i></a>`;
+                }).join(' ');
+                const majorLine = majors.length
+                    ? `<div class="mt-2.5 text-xs text-slate-600 font-semibold flex items-center gap-1.5 flex-wrap"><span>${LOCALE === 'th' ? 'สาขาวิชา:' : 'Major:'}</span> ${majorLinksHtml}</div>`
                     : '';
                 const kws = Array.isArray(t.keywords) && t.keywords.length
                     ? t.keywords
@@ -486,7 +546,7 @@
                     <div class="font-bold text-slate-900 text-sm sm:text-base mb-1 leading-snug">${thHtml || '<span class="text-slate-400">—</span>'}</div>
                     <div class="text-xs sm:text-sm italic text-slate-500 leading-snug">${enHtml || ''}</div>
                     <div class="flex flex-wrap gap-1.5 mt-2.5">${tagsHtml}</div>
-                    ${advisorLine}
+                    ${majorLine}
                 `;
                 row.addEventListener('click', () => openThesisModal(t));
                 elThesisList.appendChild(row);
@@ -562,14 +622,14 @@
         document.getElementById('modal-title-th').textContent = t.title_th || '—';
         document.getElementById('modal-title-en').textContent = t.title_en || '—';
 
-        const advisors = resolveAdvisors(t.advisors);
+        const majors = resolveMajors(t);
         const elAdvisors = document.getElementById('modal-advisors');
-        if (advisors.length === 0) {
+        if (majors.length === 0) {
             elAdvisors.innerHTML = '<span class="text-slate-400">—</span>';
         } else {
-            elAdvisors.innerHTML = advisors.map(a => {
-                const label = a.major ? `${a.name} (${a.major})` : a.name;
-                return `<span class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-xs font-medium"><i class="bi bi-person-badge text-indigo-600"></i> ${escapeHtml(label)}</span>`;
+            elAdvisors.innerHTML = majors.map(m => {
+                const url = getProgramUrl(m);
+                return `<a href="${escapeHtml(url)}" class="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-700 border border-indigo-500/20 px-3.5 py-1.5 rounded-full text-xs font-semibold hover:bg-indigo-600 hover:text-white transition-all"><i class="bi bi-mortarboard-fill"></i> <span>${escapeHtml(m)}</span> <i class="bi bi-arrow-up-right text-[10px]"></i></a>`;
             }).join('');
         }
         showModal();

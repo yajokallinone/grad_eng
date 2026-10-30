@@ -3,6 +3,24 @@ const { programs, categories, theses, majorCovers } = require('../config/dataset
 
 const router = express.Router();
 
+function classifyStudyTime(dateStudy = '') {
+  if (dateStudy.includes('เสาร์–อาทิตย์')) return 'weekend';
+  if (dateStudy.includes('18.30') || dateStudy.includes('วันอาทิตย์')) return 'evening';
+  return 'weekday';
+}
+
+function classifyFeeBucket(feeField) {
+  const firstFee = Array.isArray(feeField) ? feeField[0] || '' : String(feeField || '');
+  const match = firstFee.match(/ภาคการศึกษาละ\s*([\d,]+)/);
+  if (!match) return { semFee: 0, feeBucket: '' };
+  const semFee = Number(match[1].replace(/,/g, ''));
+  let feeBucket = '';
+  if (semFee <= 30000) feeBucket = 'le_30000';
+  else if (semFee <= 40000) feeBucket = '30001_40000';
+  else feeBucket = 'gt_40000';
+  return { semFee, feeBucket };
+}
+
 // Route: Home Page (/)
 router.get('/', (req, res) => {
   const departments = {};
@@ -40,16 +58,81 @@ router.get('/', (req, res) => {
 
 // Route: Programs Index (/programs)
 router.get('/programs', (req, res) => {
+  const th = res.locals.th;
   const optDegrees = [];
   const optDepartments = [];
+  const programMeta = {};
 
-  for (const prog of Object.values(programs)) {
+  const optStudyTimes = [
+    { value: 'weekday', label: th ? 'จันทร์–ศุกร์ (ในเวลาราชการ)' : 'Mon–Fri (Regular Hours)' },
+    { value: 'weekend', label: th ? 'เสาร์–อาทิตย์ (นอกเวลาราชการ)' : 'Sat–Sun (Weekend)' },
+    { value: 'evening', label: th ? 'ภาคค่ำ (จ./พ./ศ. เย็น และ อาทิตย์)' : 'Evening (Mon/Wed/Fri & Sun)' },
+  ];
+
+  const optFeeRanges = [
+    { value: 'le_30000', label: th ? 'ไม่เกิน 30,000 บาท/เทอม' : '≤ 30,000 THB / Semester' },
+    { value: '30001_40000', label: th ? '30,001 – 40,000 บาท/เทอม' : '30,001 – 40,000 THB / Semester' },
+    { value: 'gt_40000', label: th ? 'มากกว่า 40,000 บาท/เทอม' : '> 40,000 THB / Semester' },
+  ];
+
+  for (const [code, prog] of Object.entries(programs)) {
     if (prog.degree && !optDegrees.includes(prog.degree)) {
       optDegrees.push(prog.degree);
     }
     if (prog.major && !optDepartments.includes(prog.major)) {
       optDepartments.push(prog.major);
     }
+
+    const plans = Array.isArray(prog.plans) ? prog.plans : [];
+    const normalizedPlans = plans.map((pl) => {
+      const timeKey = classifyStudyTime(pl.date_study || '');
+      const { semFee, feeBucket } = classifyFeeBucket(pl.fee);
+
+      const creditText = th
+        ? Array.isArray(pl.credit) ? pl.credit[0] : pl.credit || ''
+        : pl.credit_en
+          ? Array.isArray(pl.credit_en) ? pl.credit_en[0] : pl.credit_en
+          : Array.isArray(pl.credit) ? pl.credit[0] : pl.credit || '';
+
+      const dateStudyText = th
+        ? pl.date_study || ''
+        : pl.date_study_en || pl.date_study || '';
+
+      const durationText = th
+        ? pl.duration || ''
+        : pl.duration_en || pl.duration || '';
+
+      const feeText = th
+        ? Array.isArray(pl.fee) ? pl.fee[0] : pl.fee || ''
+        : pl.fee_en
+          ? Array.isArray(pl.fee_en) ? pl.fee_en[0] : pl.fee_en
+          : Array.isArray(pl.fee) ? pl.fee[0] : pl.fee || '';
+
+      return {
+        timeKey,
+        semFee,
+        feeBucket,
+        creditText,
+        dateStudyText,
+        durationText,
+        feeText,
+      };
+    });
+
+    const uniqueDateStudyTexts = [...new Set(normalizedPlans.map((p) => p.dateStudyText).filter(Boolean))];
+    const defaultPlan = normalizedPlans[0] || null;
+
+    programMeta[code] = {
+      plans: normalizedPlans,
+      defaultSummary: defaultPlan
+        ? {
+            creditText: defaultPlan.creditText,
+            dateStudyText: uniqueDateStudyTexts.join(' / ') || defaultPlan.dateStudyText,
+            durationText: defaultPlan.durationText,
+            feeText: defaultPlan.feeText,
+          }
+        : null,
+    };
   }
 
   res.render('programs', {
@@ -58,6 +141,9 @@ router.get('/programs', (req, res) => {
     programs,
     optDegrees,
     optDepartments,
+    optStudyTimes,
+    optFeeRanges,
+    programMeta,
     majorCovers,
   });
 });

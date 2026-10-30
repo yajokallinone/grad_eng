@@ -79,7 +79,8 @@
         "research_modal_category": "คำสำคัญ",
         "research_modal_title_th": "ชื่อเรื่อง (ไทย)",
         "research_modal_title_en": "ชื่อเรื่อง (อังกฤษ)",
-        "research_modal_advisor": "อาจารย์ที่ปรึกษา\/ผู้รับผิดชอบ",
+        "research_modal_advisor": "สาขาวิชา",
+        "research_modal_major": "สาขาวิชา",
         "research_modal_back": "กรองตามคำสำคัญนี้",
         "research_modal_close": "ปิด",
         "research_page_info": "หน้า",
@@ -104,7 +105,9 @@
         "home_doctorate": "ปริญญาเอก",
         "programs_find_program": "ค้นหาสาขา",
         "programs_all_major": "สาขาทั้งหมด",
-        "programs_reset_filters": "ล้างตัวกรอง"
+        "programs_reset_filters": "ล้างตัวกรอง",
+        "programs_study_time_label": "เวลาเรียน / วันเรียน",
+        "programs_fee_label": "ค่าเทอม (ต่อภาคการศึกษา)"
     },
     "en": {
         "nav_title": "Graduate Admissions",
@@ -186,7 +189,8 @@
         "research_modal_category": "Keyword",
         "research_modal_title_th": "Title (Thai)",
         "research_modal_title_en": "Title (English)",
-        "research_modal_advisor": "Advisor(s)",
+        "research_modal_advisor": "Major / Program",
+        "research_modal_major": "Major / Program",
         "research_modal_back": "Filter by this keyword",
         "research_modal_close": "Close",
         "research_page_info": "Page",
@@ -212,6 +216,8 @@
         "home_doctorate": "Doctorate Degree",
         "programs_find_program": "Find a Program",
         "programs_all_major": "All Programs",
-        "programs_reset_filters": "Reset Filters"
+        "programs_reset_filters": "Reset Filters",
+        "programs_study_time_label": "Study Schedule",
+        "programs_fee_label": "Tuition Fee (per Semester)"
     }
 }
