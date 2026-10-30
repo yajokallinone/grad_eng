@@ -1,0 +1,1289 @@
+{
+    "construction_engineering_meng": {
+        "major": "ภาควิชาวิศวกรรมโยธา",
+        "major_en": "Department of Civil Engineering",
+        "title": "สาขาวิชาวิศวกรรมและการบริหารการก่อสร้าง",
+        "title_en": "Master of Engineering Program in Construction Engineering and Management",
+        "degree": "ปริญญาโท",
+        "degree_en": "Master's Degree",
+        "contact": "053 944157",
+        "img": "images\/ce-logo.png",
+        "plans": [
+            {
+                "plan_code": "1",
+                "plan_name": "แผน 1 แบบวิชาการ",
+                "plan_name_en": "Plan 1 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 36 หน่วยกิต",
+                "credit_en": "36 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": [
+                    "ภาคการศึกษาละ 25,000 บาท",
+                    "ค่าธรรมเนียมตลอดหลักสูตร 100,000 บาท"
+                ],
+                "fee_en": [
+                    "25,000 Baht per semester",
+                    "Total tuition fee 100,000 Baht"
+                ],
+                "qualification": [
+                    "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต หรือสาขาที่เกี่ยวข้องที่มีพื้นฐานทางวิศวกรรมศาสตร์ที่ดี",
+                    "ได้รับเกียรตินิยม หรือมีประสบการณ์ในการทำงานวิชาชีพสาขาวิศวกรรมโยธามาแล้วไม่น้อยกว่า 2 ปี"
+                ],
+                "qualification_en": [
+                    "Bachelor's degree in Engineering or related field with strong engineering background",
+                    "Graduated with honors or have at least 2 years of professional experience in civil engineering"
+                ]
+            },
+            {
+                "plan_code": "2",
+                "plan_name": "แผน 2 แบบวิชาการ",
+                "plan_name_en": "Plan 2 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 24 หน่วยกิต ปริญญานิพนธ์ 12 หน่วยกิต",
+                "credit_en": "24 credits (Coursework) + 12 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": [
+                    "ภาคการศึกษาละ 25,000 บาท",
+                    "ค่าธรรมเนียมตลอดหลักสูตร 100,000 บาท"
+                ],
+                "fee_en": [
+                    "25,000 Baht per semester",
+                    "Total tuition fee 100,000 Baht"
+                ],
+                "qualification": [
+                    "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต หรือสาขาที่เกี่ยวข้องที่มีพื้นฐานทางวิศวกรรมศาสตร์ที่ดี"
+                ],
+                "qualification_en": [
+                    "Bachelor's degree in Engineering or related field with strong engineering background"
+                ]
+            },
+            {
+                "plan_code": "3",
+                "plan_name": "แผน 3 แบบวิชาชีพ",
+                "plan_name_en": "Plan 3 (Professional Track)",
+                "study_type": "ภาคพิเศษ (ส.-อา.)",
+                "study_type_en": "Special Program (Sat-Sun)",
+                "credit": "เรียนคอร์สเวิร์ก 30 หน่วยกิต การค้นคว้าอิสระ 6 หน่วยกิต",
+                "credit_en": "30 credits (Coursework) + 6 credits (Independent Study)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "เสาร์–อาทิตย์",
+                "date_study_en": "Saturday-Sunday",
+                "fee": [
+                    "ภาคการศึกษาละ 55,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 220,000 บาท"
+                ],
+                "fee_en": [
+                    "55,000 Baht per semester, Total tuition fee 220,000 Baht"
+                ],
+                "qualification": [
+                    "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต หรือสาขาวิชาอื่นที่เกี่ยวข้องกับงานก่อสร้าง",
+                    "มีประสบการณ์ในการทำงานที่เกี่ยวข้องในด้านงานก่อสร้างมาแล้วไม่น้อยกว่า 2 ปี"
+                ],
+                "qualification_en": [
+                    "Bachelor's degree in Engineering or construction-related field",
+                    "At least 2 years of work experience in construction-related field"
+                ]
+            }
+        ]
+    },
+    "civil_engineering_meng": {
+        "major": "ภาควิชาวิศวกรรมโยธา",
+        "major_en": "Department of Civil Engineering",
+        "title": "สาขาวิชาวิศวกรรมโยธา",
+        "title_en": "Master of Engineering Program in Civil Engineering",
+        "degree": "ปริญญาโท",
+        "degree_en": "Master's Degree",
+        "contact": "053 944157",
+        "img": "images\/ce-logo.png",
+        "plans": [
+            {
+                "plan_code": "1",
+                "plan_name": "แผน 1 แบบวิชาการ",
+                "plan_name_en": "Plan 1 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 36 หน่วยกิต",
+                "credit_en": "36 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": [
+                    "ภาคการศึกษาละ 25,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 100,000 บาท"
+                ],
+                "fee_en": [
+                    "25,000 Baht per semester, Total tuition fee 100,000 Baht"
+                ],
+                "qualification": [
+                    "จบปริญญาตรีวิศวกรรมศาสตร์สาขาวิศวกรรมโยธาหรือสาขาใกล้เคียง จากสถาบันอุดมศึกษาที่ได้มาตรฐาน",
+                    "มีผลการเรียนดีหรือมีประสบการณ์ด้านวิจัย\/วิเคราะห์ไม่น้อยกว่า 2 ปี"
+                ],
+                "qualification_en": [
+                    "Bachelor's degree in Civil Engineering or related field from accredited institution",
+                    "Good academic performance or at least 2 years of research\/analysis experience"
+                ]
+            },
+            {
+                "plan_code": "2",
+                "plan_name": "แผน 2 แบบวิชาการ",
+                "plan_name_en": "Plan 2 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 24 หน่วยกิต ปริญญานิพนธ์ 12 หน่วยกิต",
+                "credit_en": "24 credits (Coursework) + 12 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": [
+                    "ภาคการศึกษาละ 25,000 บาท",
+                    "ค่าธรรมเนียมตลอดหลักสูตร 100,000 บาท"
+                ],
+                "fee_en": [
+                    "25,000 Baht per semester",
+                    "Total tuition fee 100,000 Baht"
+                ],
+                "qualification": [
+                    "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตร์ในสาขาวิชาที่เกี่ยวข้อง หรือเทียบเท่า จากสถาบันอุดมศึกษาที่ได้รับการรับรองมาตรฐานจากสำนักงานคณะกรรมการการอุดมศึกษาหรือสำนักงานคณะกรรมการข้าราชการพลเรือน"
+                ],
+                "qualification_en": [
+                    "Bachelor's degree in Engineering (related field) from an accredited institution by the Office of Higher Education Commission or Civil Service Commission"
+                ]
+            }
+        ]
+    },
+    "civil_engineering_phd": {
+        "major": "ภาควิชาวิศวกรรมโยธา",
+        "major_en": "Department of Civil Engineering",
+        "title": "สาขาวิชาวิศวกรรมโยธา",
+        "title_en": "Doctor of Philosophy Program in Civil Engineering",
+        "degree": "ปริญญาเอก",
+        "degree_en": "Doctoral Degree",
+        "contact": "053 944157",
+        "img": "images\/ce-logo.png",
+        "plans": [
+            {
+                "plan_code": "1.1",
+                "plan_name": "แผน 1.1",
+                "plan_name_en": "Plan 1.1",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 48 หน่วยกิต",
+                "credit_en": "48 credits (Dissertation)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 3 ปี",
+                "duration_en": "3 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": [
+                    "ภาคการศึกษาละ 50,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 300,000 บาท"
+                ],
+                "fee_en": [
+                    "50,000 Baht per semester, Total tuition fee 300,000 Baht"
+                ],
+                "qualification": [
+                    "จบปริญญาโทสาขาวิศวกรรมโยธาหรือสาขาที่เกี่ยวข้อง GPA ไม่น้อยกว่า 3.25 หรือมีผลงานวิจัย\/ประสบการณ์ด้านวิชาชีพเพียงพอ ผ่านเกณฑ์ภาษาอังกฤษของมหาวิทยาลัยเชียงใหม่"
+                ],
+                "qualification_en": [
+                    "Master's degree in Civil Engineering or related field, GPA not less than 3.25, or sufficient research\/professional experience; must meet CMU English proficiency requirements"
+                ]
+            }
+        ]
+    },
+    "data_science_meng": {
+        "major": "ศูนย์การศึกษาสหวิทยาการสาขา",
+        "major_en": "Interdisciplinary Studies Center",
+        "title": "สาขาวิชาวิทยาการข้อมูล",
+        "title_en": "Master of Science Program in Data Science",
+        "degree": "ปริญญาโท",
+        "degree_en": "Master's Degree",
+        "contact": "053 944108",
+        "img": "images\/dsc-logo.png",
+        "plans": [
+            {
+                "plan_code": "1",
+                "plan_name": "แผน 1 แบบวิชาการ",
+                "plan_name_en": "Plan 1 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 36 หน่วยกิต",
+                "credit_en": "36 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": [
+                    "ภาคการศึกษาละ 25,000 บาท",
+                    "ค่าธรรมเนียมตลอดหลักสูตร 100,000 บาท"
+                ],
+                "fee_en": [
+                    "25,000 Baht per semester",
+                    "Total tuition fee 100,000 Baht"
+                ],
+                "qualification": [
+                    "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต วิทยาศาสตรบัณฑิต หรือสาขาที่เกี่ยวข้องที่มีพื้นฐานทางคณิตศาสตร์ดี",
+                    "ได้รับเกียรตินิยม หรือมีประสบการณ์ในการทำงานวิชาชีพสาขาวิทยาการข้อมูลมาแล้วไม่น้อยกว่า 2 ปี"
+                ],
+                "qualification_en": [
+                    "Bachelor's degree in Engineering, Science, or related field with strong mathematical background",
+                    "Graduated with honors, or at least 2 years of professional experience in data science"
+                ]
+            },
+            {
+                "plan_code": "2",
+                "plan_name": "แผน 2 แบบวิชาการ",
+                "plan_name_en": "Plan 2 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 24 หน่วยกิต ปริญญานิพนธ์ 12 หน่วยกิต",
+                "credit_en": "24 credits (Coursework) + 12 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": [
+                    "คนไทย: ภาคการศึกษาละ 25,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 100,000 บาท",
+                    "ต่างชาติ: ภาคการศึกษาละ 35,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 140,000 บาท"
+                ],
+                "fee_en": [
+                    "Thai: 25,000 Baht per semester, Total tuition fee 100,000 Baht",
+                    "International: 35,000 Baht per semester, Total tuition fee 140,000 Baht"
+                ],
+                "qualification": [
+                    "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต วิทยาศาสตรบัณฑิต หรือสาขาที่เกี่ยวข้องที่มีพื้นฐานทางคณิตศาสตร์ดี",
+                    "หรือมีประสบการณ์ในการทำงานวิชาชีพสาขาวิทยาการข้อมูลมาแล้วไม่น้อยกว่า 1 ปี"
+                ],
+                "qualification_en": [
+                    "Bachelor's degree in Engineering, Science, or related field with strong mathematical background",
+                    "Or at least 1 year of professional experience in data science"
+                ]
+            },
+            {
+                "plan_code": "3",
+                "plan_name": "แผน 3 แบบวิชาชีพ",
+                "plan_name_en": "Plan 3 (Professional Track)",
+                "study_type": "ภาคพิเศษ (ส.-อา.)",
+                "study_type_en": "Special Program (Sat-Sun)",
+                "credit": "เรียนคอร์สเวิร์ก 24 หน่วยกิต ปริญญานิพนธ์ 12 หน่วยกิต",
+                "credit_en": "24 credits (Coursework) + 12 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "เสาร์–อาทิตย์",
+                "date_study_en": "Saturday-Sunday",
+                "fee": [
+                    "ไทย: ภาคการศึกษาละ 40,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 160,000 บาท",
+                    "ต่างชาติ: ภาคการศึกษาละ 50,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 200,000 บาท"
+                ],
+                "fee_en": [
+                    "Thai: 40,000 Baht per semester, Total tuition fee 160,000 Baht",
+                    "International: 50,000 Baht per semester, Total tuition fee 200,000 Baht"
+                ],
+                "qualification": [
+                    "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต วิทยาศาสตรบัณฑิต หรือสาขาที่เกี่ยวข้องที่มีพื้นฐานทางคณิตศาสตร์ดี",
+                    "หรือมีประสบการณ์ในการทำงานวิชาชีพสาขาวิทยาการข้อมูลมาแล้วไม่น้อยกว่า 1 ปี"
+                ],
+                "qualification_en": [
+                    "Bachelor's degree in Engineering, Science, or related field with strong mathematical background",
+                    "Or at least 1 year of professional experience in data science"
+                ]
+            }
+        ]
+    },
+    "data_science_phd": {
+        "major": "ศูนย์การศึกษาสหวิทยาการสาขา",
+        "major_en": "Interdisciplinary Studies Center",
+        "title": "สาขาวิชาวิทยาการข้อมูล",
+        "title_en": "Doctor of Philosophy Program in Data Science",
+        "degree": "ปริญญาเอก",
+        "degree_en": "Doctoral Degree",
+        "contact": "053 944108",
+        "img": "images\/dsc-logo.png",
+        "plans": [
+            {
+                "plan_code": "1.1",
+                "plan_name": "แผน 1.1",
+                "plan_name_en": "Plan 1.1",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 48 หน่วยกิต",
+                "credit_en": "48 credits (Dissertation)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 3 ปี",
+                "duration_en": "3 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": [
+                    "ภาคการศึกษาละ 40,000 บาท",
+                    "ค่าธรรมเนียมตลอดหลักสูตร 240,000 บาท"
+                ],
+                "fee_en": [
+                    "40,000 Baht per semester",
+                    "Total tuition fee 240,000 Baht"
+                ],
+                "qualification": [
+                    "สำเร็จการศึกษาระดับปริญญาโทในสาขาวิชาที่เกี่ยวข้อง โดยมีเกรดเฉลี่ยไม่น้อยกว่า 3.25 หรือเทียบเท่า และมีพื้นความรู้ความสามารถและศักยภาพเพียงพอที่จะทำวิทยานิพนธ์ได้",
+                    "ในกรณีที่มีเกรดเฉลี่ยน้อยกว่า 3.25 จะต้องเป็นผู้มีประสบการณ์ในวิทยาการข้อมูลมาแล้วไม่น้อยกว่า 2 ปี หรือมีผลงานวิจัย ผลงานวิชาการ หรือผลงานอื่นในสาขาวิชาวิทยาการข้อมูลหรือการประยุกต์ใช้วิทยาการข้อมูลในศาสตร์ที่เกี่ยวข้องหรือเทียบเท่า",
+                    "ผ่านความเห็นชอบจากคณะกรรมการบริหารหลักสูตร",
+                    "มีผลการทดสอบภาษาอังกฤษ ตามประกาศมหาวิทยาลัยเชียงใหม่ เรื่อง เงื่อนไขภาษาต่างประเทศสำหรับนักศึกษาบัณฑิตศึกษา"
+                ],
+                "qualification_en": [
+                    "Master's degree in related field with GPA not less than 3.25, and sufficient research capability",
+                    "If GPA < 3.25, must have at least 2 years of data science experience or published research",
+                    "Approval from program committee",
+                    "English proficiency test result as per CMU requirements"
+                ]
+            }
+        ]
+    },
+    "geo_resource_engineering_meng": {
+        "major": "ภาควิชาวิศวกรรมเหมืองแร่และปิโตรเลียม",
+        "major_en": "Department of Mining Engineering and Petroleum Engineering",
+        "title": "สาขาวิชาวิศวกรรมทรัพยากรธรณีเพื่อความยั่งยืน",
+        "title_en": "Master of Engineering Program in Mining and Georesources Engineering",
+        "degree": "ปริญญาโท (หลักสูตรนานาชาติ)",
+        "degree_en": "Master's Degree (International Program)",
+        "contact": "053 944128",
+        "img": "images\/mn-logo.png",
+        "plans": [
+            {
+                "plan_code": "1",
+                "plan_name": "แผน 1 แบบวิชาการ",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "credit": "ปริญญานิพนธ์ 36 หน่วยกิต",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "date_study": "จันทร์–ศุกร์",
+                "fee": [
+                    "สำหรับนักศึกษาไทย กัมพูชา ลาว เมียนมาร์ และเวียดนาม: ภาคการศึกษาละ 30,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 120,000 บาท",
+                    "สำหรับนักศึกษาต่างชาติอื่น ๆ: ภาคการศึกษาละ 50,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 200,000 บาท"
+                ],
+                "qualification": [
+                    "สำเร็จปริญญาตรีวิศวกรรมศาสตร์ หรือปริญญาตรีวิทยาศาสตร์ และได้รับอนุมัติจากคณะกรรมการหลักสูตร",
+                    "สามารถเรียนเป็นภาษาอังกฤษได้ตลอดหลักสูตร"
+                ]
+            },
+            {
+                "plan_code": "2",
+                "plan_name": "แผน 2 แบบวิชาการ",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "credit": "เรียนคอร์สเวิร์ก 18 หน่วยกิต ปริญญานิพนธ์ 18 หน่วยกิต",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "date_study": "จันทร์–ศุกร์",
+                "fee": "สำหรับนักศึกษาไทย กัมพูชา ลาว เมียนมาร์ และเวียดนาม: ภาคการศึกษาละ 30,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 120,000 บาท | สำหรับนักศึกษาต่างชาติอื่น ๆ: ภาคการศึกษาละ 50,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 200,000 บาท",
+                "qualification": "เงื่อนไขเดียวกับแผน 1 คือจบปริญญาตรีวิศวกรรมศาสตร์ หรือวิทยาศาสตร์ที่คณะกรรมการหลักสูตรเห็นชอบ และสามารถใช้ภาษาอังกฤษในการเรียนได้"
+            }
+        ]
+    },
+    "electrical_engineering_meng": {
+        "major": "ภาควิชาวิศวกรรมไฟฟ้า",
+        "major_en": "Department of Electrical Engineering",
+        "title": "สาขาวิชาวิศวกรรมไฟฟ้า",
+        "title_en": "Master of Engineering Program in Electrical Engineering",
+        "degree": "ปริญญาโท",
+        "degree_en": "Master's Degree",
+        "contact": "053 944157",
+        "img": "images\/ee-logo.png",
+        "plans": [
+            {
+                "plan_code": "1",
+                "plan_name": "แผน 1 แบบวิชาการ",
+                "plan_name_en": "Plan 1 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 36 หน่วยกิต (เรียนคอร์สเวิร์ก 24 หน่วยกิต ปริญญานิพนธ์ 12 หน่วยกิต)",
+                "credit_en": "36 credits (24 Coursework + 12 Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 35,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 140,000 บาท",
+                "fee_en": "35,000 Baht per semester, Total tuition fee 140,000 Baht",
+                "qualification": "จบปริญญาตรีสาขาวิศวกรรมไฟฟ้าหรือสาขาที่เกี่ยวข้อง GPA ไม่ต่ำกว่า 3.00 จากระบบ 4.00 หรือ GPA ไม่ต่ำกว่า 2.50 และมีประสบการณ์ทำงาน\/วิจัยด้านวิศวกรรมไฟฟ้าอย่างน้อย 2 ปี",
+                "qualification_en": "Bachelor's degree in Electrical Engineering or related, GPA >= 3.00 (4.00 scale) or GPA >= 2.50 with at least 2 years work\/research experience"
+            },
+            {
+                "plan_code": "2",
+                "plan_name": "แผน 2 แบบวิชาการ",
+                "plan_name_en": "Plan 2 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 24 หน่วยกิต ปริญญานิพนธ์ 12 หน่วยกิต",
+                "credit_en": "24 credits (Coursework) + 12 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 40,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 160,000 บาท",
+                "fee_en": "40,000 Baht per semester, Total tuition fee 160,000 Baht",
+                "qualification": "จบปริญญาตรีสาขาวิศวกรรมไฟฟ้าหรือสาขาที่เกี่ยวข้อง GPA ไม่ต่ำกว่า 3.00 หรือ GPA ไม่ต่ำกว่า 2.50 และมีประสบการณ์ทำงาน\/วิจัยด้านวิศวกรรมไฟฟ้าอย่างน้อย 1 ปี",
+                "qualification_en": "Bachelor's degree in Electrical Engineering or related, GPA >= 3.00 or GPA >= 2.50 with at least 1 year work\/research experience"
+            }
+        ]
+    },
+    "electrical_engineering_phd": {
+        "major": "ภาควิชาวิศวกรรมไฟฟ้า",
+        "major_en": "Department of Electrical Engineering",
+        "title": "สาขาวิชาวิศวกรรมไฟฟ้า",
+        "title_en": "Doctor of Philosophy Program in Electrical Engineering",
+        "degree": "ปริญญาเอก",
+        "degree_en": "Doctoral Degree",
+        "contact": "053 944157",
+        "img": "images\/ee-logo.png",
+        "plans": [
+            {
+                "plan_code": "1.1",
+                "plan_name": "แผน 1.1",
+                "plan_name_en": "Plan 1.1",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 48 หน่วยกิต",
+                "credit_en": "48 credits (Dissertation)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 3 ปี",
+                "duration_en": "3 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 35,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 210,000 บาท",
+                "fee_en": "35,000 Baht per semester, Total 210,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดัปริญญาโท สาขาวิชาวิศวกรรมไฟฟ้า หรือสาขาที่เกี่ยวข้องมีผลการเรียนดี มีค่าลำดับขั้นเฉลี่ยไม่ต่ำกว่า 3.25 จากระบบ 4.00หรือมีประสบการณ์ไม่น้อยกว่า 2 ปี ด้านการวิจัยหรือการประกอบวิชาชีพ สาขาวิศวกรรมไฟฟ้า หรือสาขาที่เกี่ยวข้องและมีพื้นความรู้และศักยภาพเพียงพอที่จะทำวิจัยได้",
+                "qualification_en": "Master's degree in Electrical Engineering or related, GPA >= 3.25 or at least 2 years research\/professional experience"
+            },
+            {
+                "plan_code": "1.2",
+                "plan_name": "แผน 1.2",
+                "plan_name_en": "Plan 1.2",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 72 หน่วยกิต",
+                "credit_en": "72 credits (Dissertation)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 5 ปี",
+                "duration_en": "5 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 35,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 350,000 บาท",
+                "fee_en": "35,000 Baht per semester, Total 350,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรี สาขาวิชาวิศวกรรมไฟฟ้ามีผลการเรียนดีเด่น ได้รับเกียรตินิยมหรือ มีประสบการณ์ไม่น้อยกว่า 3 ปี ด้านการวิจัยหรือการประกอบวิชาชีพ สาขาวิชาวิศวกรรมไฟฟ้าหรือสาขาที่เกี่ยวข้อง",
+                "qualification_en": "Bachelor's degree in Electrical Engineering with excellent results or at least 3 years research\/professional experience"
+            }
+        ]
+    },
+    "industial_engineering_master": {
+        "major": "ภาควิชาวิศวกรรมอุตสาหการ",
+        "major_en": "Department of Industrial Engineering",
+        "title": "สาขาวิชาวิศวกรรมอุตสาหการ",
+        "title_en": "Master of Engineering Program in Industrial Engineering",
+        "degree": "ปริญญาโท",
+        "degree_en": "Master's Degree",
+        "contact": "053 944183",
+        "img": "images\/ie-logo.png",
+        "plans": [
+            {
+                "plan_code": "1",
+                "plan_name": "แผน 1 แบบวิชาการ",
+                "plan_name_en": "Plan 1 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 36 หน่วยกิต",
+                "credit_en": "36 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 25,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 100,000 บาท",
+                "fee_en": "25,000 Baht per semester, Total 100,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีสาขาวิชาวิศวกรรมศาสตร์หรือเทียบเท่า",
+                "qualification_en": "Bachelor's degree in Engineering or equivalent"
+            },
+            {
+                "plan_code": "2",
+                "plan_name": "แผน 2 แบบวิชาการ",
+                "plan_name_en": "Plan 2 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 24 หน่วยกิต ปริญญานิพนธ์ 12 หน่วยกิต",
+                "credit_en": "24 credits (Coursework) + 12 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 25,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 100,000 บาท",
+                "fee_en": "25,000 Baht per semester, Total 100,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีสาขาวิชาวิศวกรรมศาสตร์หรือเทียบเท่า",
+                "qualification_en": "Bachelor's degree in Engineering or equivalent"
+            },
+            {
+                "plan_code": "3",
+                "plan_name": "แผน 3 แบบวิชาชีพ",
+                "plan_name_en": "Plan 3 (Professional Track)",
+                "study_type": "ภาคพิเศษ (ส.-อา.)",
+                "study_type_en": "Special Program (Sat-Sun)",
+                "credit": "เรียนคอร์สเวิร์ก 30 หน่วยกิต ปริญญานิพนธ์ 6 หน่วยกิต",
+                "credit_en": "30 credits (Coursework) + 6 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "เสาร์–อาทิตย์",
+                "date_study_en": "Saturday-Sunday",
+                "fee": "ภาคการศึกษาละ 42,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 168,000 บาท",
+                "fee_en": "42,000 Baht per semester, Total 168,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีสาขาวิชาวิศวกรรมศาสตร์หรือเทียบเท่า",
+                "qualification_en": "Bachelor's degree in Engineering or equivalent"
+            }
+        ]
+    },
+    "industial_engineering_phd": {
+        "major": "ภาควิชาวิศวกรรมอุตสาหการ",
+        "major_en": "Department of Industrial Engineering",
+        "title": "สาขาวิชาวิศวกรรมอุตสาหการ",
+        "title_en": "Doctor of Philosophy Program in Industrial Engineering",
+        "degree": "ปริญญาเอก",
+        "degree_en": "Doctoral Degree",
+        "contact": "053 944183",
+        "img": "images\/ie-logo.png",
+        "plans": [
+            {
+                "plan_code": "1.1",
+                "plan_name": "แผน 1.1",
+                "plan_name_en": "Plan 1.1",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 48 หน่วยกิต",
+                "credit_en": "48 credits (Dissertation)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 3 ปี",
+                "duration_en": "3 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 42,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 252,000 บาท",
+                "fee_en": "42,000 Baht per semester, Total 252,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาโท สาขาวิชาวิศวกรรมอุตสาหการ วิศวกรรมการผลิต หรือสาขาใกล้เคียงวิศวกรรมอุตสาหการ ที่มีผลการเรียนระดับปริญญาโทไม่น้อยกว่า 3.5",
+                "qualification_en": "Master's in Industrial Engineering or related with GPA >= 3.5, or Bachelor's in Industrial Engineering with relevant knowledge for doctoral research"
+            },
+            {
+                "plan_code": "2.1",
+                "plan_name": "แผน 2.1",
+                "plan_name_en": "Plan 2.1",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 18 หน่วยกิต ปริญญานิพนธ์ 36 หน่วยกิต",
+                "credit_en": "18 credits (Coursework) + 36 credits (Dissertation)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 3 ปี",
+                "duration_en": "3 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 42,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 252,000 บาท",
+                "fee_en": "42,000 Baht per semester, Total 252,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับสำเร็จการศึกษาระดับปริญญาตรี หรือปริญญาโท ในด้านวิศวกรรมศาสตร์ หรือวิทยาศาสตร์ อย่างน้อย 1 ปริญญา และ สำเร็จการศึกษาระดับปริญญาโท สาขาวิชาวิศวกรรมอุตสาหการ หรือสาขาที่เกี่ยวข้อง มีผลการเรียนระดับปริญญาโท ไม่น้อยกว่า 3.25",
+                "qualification_en": "Bachelor's or Master's in Engineering or Science, and Master's in Industrial Engineering or related with GPA >= 3.25"
+            }
+        ]
+    },
+    "logging_engineering_meng": {
+        "major": "ภาควิชาวิศวกรรมอุตสาหการ",
+        "major_en": "Department of Industrial Engineering",
+        "title": "สาขาวิชาวิศวกรรมโลจิสติกส์และการจัดการโซ่อุปทาน",
+        "title_en": "Master of Engineering Program in Logistics and Supply Chain Engineering",
+        "degree": "ปริญญาโท",
+        "degree_en": "Master's Degree",
+        "contact": "053 944183",
+        "img": "images\/ie-logo.png",
+        "plans": [
+            {
+                "plan_code": "1",
+                "plan_name": "แผน 1 แบบวิชาการ",
+                "plan_name_en": "Plan 1 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 36 หน่วยกิต",
+                "credit_en": "36 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 42,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 168,000 บาท",
+                "fee_en": "42,000 Baht per semester, Total 168,000 Baht",
+                "qualification": "เป็นผู้ที่สำเร็จการศึกษาในระดับปริญญาตรีสาขาวิชาวิศวกรรมศาสตร์หรือเทียบเท่าที่คณะกรรมการบริหารหลักสูตรบัณฑิตศึกษาเห็นชอบ โดยมีผลการเรียนในระดับปริญญาตรีไม่ต่ำกว่า 3.00 หรือมีประสบการณ์การทำงานที่เกี่ยวข้องไม่น้อยกว่า 2 ปี",
+                "qualification_en": "Bachelor's degree in Engineering or equivalent approved by the Graduate Program Committee, with a GPA of at least 3.00 or at least 2 years of relevant work experience"
+            },
+            {
+                "plan_code": "2",
+                "plan_name": "แผน 2 แบบวิชาการ",
+                "plan_name_en": "Plan 2 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 24 หน่วยกิต ปริญญานิพนธ์ 12 หน่วยกิต",
+                "credit_en": "24 credits (Coursework), 12 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 42,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 168,000 บาท",
+                "fee_en": "42,000 Baht per semester, Total 168,000 Baht",
+                "qualification": "เป็นผู้ที่สำเร็จการศึกษาในระดับปริญญาตรีสาขาวิชาวิศวกรรมศาสตร์ วิทยาศาสตร์ อุตสาหกรรมเกษตร หรือสาขาวิชาที่เกี่ยวข้อง\/สัมพันธ์กัน หรือเทียบเท่าที่คณะกรรมการบริหารหลักสูตรเห็นชอบ",
+                "qualification_en": "Bachelor's degree in Engineering, Science, Agricultural Industry, or related fields approved by the Graduate Program Committee"
+            },
+            {
+                "plan_code": "2.2",
+                "plan_name": "แผน 2 แบบวิชาการ (ปริญญาคู่ 2 ใบปริญญา) ",
+                "plan_name_en": "Plan 2 (Academic Track, Dual Degree)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 24 หน่วยกิต ปริญญานิพนธ์ 12 หน่วยกิต",
+                "credit_en": "24 credits (Coursework), 12 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 42,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 168,000 บาท",
+                "fee_en": "42,000 Baht per semester, Total 168,000 Baht",
+                "qualification": "เป็นผู้ที่สำเร็จการศึกษาในระดับปริญญาตรีสาขาวิชาวิศวกรรมศาสตร์ วิทยาศาสตร์ อุตสาหกรรมเกษตร หรือสาขาวิชาที่เกี่ยวข้อง\/สัมพันธ์กัน หรือเทียบเท่าที่คณะกรรมการบริหารหลักสูตรเห็นชอบ",
+                "qualification_en": "Bachelor's degree in Engineering, Science, Agricultural Industry, or related fields approved by the Graduate Program Committee"
+            },
+            {
+                "plan_code": "3",
+                "plan_name": "แผน 3 แบบวิชาชีพ",
+                "plan_name_en": "Plan 3 (Professional Track)",
+                "study_type": "ภาคพิเศษ (ส.-อา.)",
+                "study_type_en": "Special Program (Sat-Sun)",
+                "credit": "เรียนคอร์สเวิร์ก 30 หน่วยกิต ปริญญานิพนธ์  6 หน่วยกิต",
+                "credit_en": "30 credits (Coursework) + 6 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "เสาร์–อาทิตย์",
+                "date_study_en": "Saturday-Sunday",
+                "fee": "ภาคการศึกษาละ 42,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 168,000 บาท",
+                "fee_en": "42,000 Baht per semester, Total 168,000 Baht",
+                "qualification": "เป็นผู้ที่สำเร็จการศึกษาในระดับปริญญาตรีสาขาวิชาวิศวกรรมศาสตร์ วิทยาศาสตร์ อุตสาหกรรมเกษตร หรือสาขาวิชาที่เกี่ยวข้อง\/สัมพันธ์กัน หรือเทียบเท่าที่คณะกรรมการบริหารหลักสูตรเห็นชอบ",
+                "qualification_en": "Bachelor's degree in Engineering, Science, Agricultural Industry, or related fields approved by the Graduate Program Committee"
+            }
+        ]
+    },
+    "industial_management_master": {
+        "major": "ภาควิชาวิศวกรรมอุตสาหการ",
+        "major_en": "Department of Industrial Engineering",
+        "title": "การจัดการอุตสาหกรรม",
+        "title_en": "Master of Science Program in Industrial Management",
+        "degree": "ปริญญาโท",
+        "degree_en": "Master's Degree",
+        "contact": "053 944183",
+        "img": "images\/ie-logo.png",
+        "plans": [
+            {
+                "plan_code": "1",
+                "plan_name": "แผน 1 แบบวิชาการ",
+                "plan_name_en": "Plan 1 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 36 หน่วยกิต",
+                "credit_en": "36 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 31,500 บาท ค่าธรรมเนียมตลอดหลักสูตร 126,000 บาท",
+                "fee_en": "31,500 Baht per semester, Total 126,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีจากทุกสาขาผู้สมัครต้องมีประสบการณ์การทำงานในงานที่เกี่ยวข้องกับการบริหารงาน หรืองานด้านการจัดการ หรือ งานที่เกี่ยวข้องกับงานด้านอุตสาหกรรม มาไม่น้อยกว่า 5 ปี หรือมีประสบการณ์การทำงานในงานที่เกี่ยวข้องกับการจัดการด้านการบริการสุขภาพ มาไม่น้อยกว่า 2 ปี",
+                "qualification_en": "Bachelor's degree in any field. Applicants must have at least 5 years of work experience in management-related roles or at least 2 years of experience in healthcare management-related roles."
+            },
+            {
+                "plan_code": "3",
+                "plan_name": "แผน 3 แบบวิชาชีพ",
+                "plan_name_en": "Plan 3 (Professional Track)",
+                "study_type": "ภาคพิเศษ (ส.-อา.)",
+                "study_type_en": "Special Program (Sat-Sun)",
+                "credit": "เรียนคอร์สเวิร์ก 30 หน่วยกิต ปริญญานิพนธ์  6 หน่วยกิต",
+                "credit_en": "30 credits (Coursework) + 6 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "วันจันทร์ พุธ ศุกร์ เวลา 18.30-21.30 น. และวันอาทิตย์ เวลา 9.00-16.00 น.",
+                "date_study_en": "Monday, Wednesday, Friday 6:30-9:30 PM and Sunday 9:00 AM - 4:00 PM",
+                "fee": "ภาคการศึกษาละ 31,500 บาท ค่าธรรมเนียมตลอดหลักสูตร 126,000 บาท",
+                "fee_en": "31,500 Baht per semester, Total 126,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีจากทุกสาขาผู้สมัครต้องมีประสบการณ์การทำงานในงานที่เกี่ยวข้องกับการบริหารงาน หรืองานด้านการจัดการ หรืองานที่เกี่ยวข้องกับงานด้านอุตสาหกรรม มาไม่น้อยกว่า 1 ปี",
+                "qualification_en": "Bachelor's degree in any field. Applicants must have at least 1 year of work experience in management-related roles or industry-related roles."
+            }
+        ]
+    },
+    "me_master": {
+        "major": "ภาควิชาวิศวกรรมเครื่องกล",
+        "major_en": "Department of Mechanical Engineering",
+        "title": "สาขาวิชาวิศวกรรมเครื่องกล",
+        "title_en": "Master of Engineering Program in Mechanical Engineering",
+        "degree": "ปริญญาโท",
+        "degree_en": "Master's Degree",
+        "contact": "053 944146",
+        "img": "images\/me-logo.png",
+        "plans": [
+            {
+                "plan_code": "1",
+                "plan_name": "แผน 1 แบบวิชาการ",
+                "plan_name_en": "Plan 1 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 36 หน่วยกิต",
+                "credit_en": "36 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 30,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 120,000 บาท",
+                "fee_en": "30,000 Baht per semester, Total 120,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิตในสาขาวิชาวิศวกรรมเครื่องกล หรือสาขาที่เกี่ยวข้องที่มีพื้นฐานทางฟิสิกส์ และคณิตศาสตร์ที่ดีเป็นบุคลากรทางสายวิศวกรรมหรือเทียบเท่าที่ได้รับการคัดสรรจากองค์กรภาครัฐหรือเอกชนทั้งในและนอกประเทศที่มีข้อตกลงร่วมกับมหาวิทยาลัยเชียงใหม่ หรือ มีประสบการณ์ทางด้านวิศวกรรมเครื่องกลอย่างน้อย 2 ปี",
+                "qualification_en": "Bachelor's degree in Mechanical Engineering or a related field with a strong foundation in physics and mathematics. Applicants must be engineering professionals or equivalent, selected by government or private organizations both domestically and internationally in collaboration with Chiang Mai University, or have at least 2 years of experience in mechanical engineering."
+            },
+            {
+                "plan_code": "2",
+                "plan_name": "แผน 2 แบบวิชาการ",
+                "plan_name_en": "Plan 2 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 24 หน่วยกิต ปริญญานิพนธ์ 12 หน่วยกิต",
+                "credit_en": "24 credits (Coursework) + 12 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 30,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 120,000 บาท",
+                "fee_en": "30,000 Baht per semester, Total 120,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิตในสาขาวิชาวิศวกรรมเครื่องกล หรือสาขาที่เกี่ยวข้องที่มีพื้นฐานทางฟิสิกส์ และคณิตศาสตร์ที่ดี",
+                "qualification_en": "Bachelor's degree in Mechanical Engineering or a related field with a strong foundation in physics and mathematics."
+            },
+            {
+                "plan_code": "3",
+                "plan_name": "แผน 3 แบบวิชาชีพ",
+                "plan_name_en": "Plan 3 (Professional Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 30 หน่วยกิต ปริญญานิพนธ์ 6 หน่วยกิต",
+                "credit_en": "30 credits (Coursework) + 6 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 30,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 120,000 บาท",
+                "fee_en": "30,000 Baht per semester, Total 120,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิตในสาขาวิชาวิศวกรรมเครื่องกล วิศวกรรมไฟฟ้า วิศวกรรมคอมพิวเตอร์ วิศวกรรมวัดคุม หรือสาขาที่เกี่ยวข้องที่มีพื้นฐานทางฟิสิกส์ และคณิตศาสตร์ที่ดี",
+                "qualification_en": "Bachelor's degree in Mechanical Engineering, Electrical Engineering, Computer Engineering, Control Engineering, or a related field with a strong foundation in physics and mathematics."
+            }
+        ]
+    },
+    "me_phd": {
+        "major": "ภาควิชาวิศวกรรมเครื่องกล",
+        "major_en": "Department of Mechanical Engineering",
+        "title": "สาขาวิชาวิศวกรรมเครื่องกล",
+        "title_en": "Doctor of Philosophy Program in Mechanical Engineering",
+        "degree": "ปริญญาเอก",
+        "degree_en": "Doctoral Degree",
+        "contact": "053 944146",
+        "img": "images\/me-logo.png",
+        "plans": [
+            {
+                "plan_code": "1.1",
+                "plan_name": "แผน 1.1",
+                "plan_name_en": "Plan 1.1",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 48 หน่วยกิต",
+                "credit_en": "48 credits (Dissertation)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 3 ปี",
+                "duration_en": "3 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 35,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 210,000 บาท",
+                "fee_en": "35,000 Baht per semester, Total 210,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาโทวิศวกรรมศาสตรมหาบัณฑิต ในหลักสูตรที่มีการลงทะเบียนวิชาเรียนในสาขาวิชาวิศวกรรมเครื่องกล หรือสาขาที่เกี่ยวข้องที่มีพื้นฐานทางฟิสิกส์ และคณิตศาสตร์ที่ดีเป็นบุคลากรทางสายวิศวกรรมหรือเทียบเท่าที่ได้รับการคัดสรรจากองค์กรภาครัฐหรือเอกชนทั้งในและนอกประเทศที่มีข้อตกลงร่วมกับมหาวิทยาลัยเชียงใหม่",
+                "qualification_en": "Master's degree in Mechanical Engineering or a related field with a strong foundation in physics and mathematics, suitable for professionals in the engineering field or equivalent, selected by government or private organizations both domestically and internationally in collaboration with Chiang Mai University."
+            },
+            {
+                "plan_code": "2.1",
+                "plan_name": "แผน 2.1",
+                "plan_name_en": "Plan 2.1",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 12 หน่วยกิต ปริญญานิพนธ์ 36 หน่วยกิต",
+                "credit_en": "12 credits (Coursework) + 36 credits (Dissertation)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 3 ปี",
+                "duration_en": "3 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 35,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 210,000 บาท",
+                "fee_en": "35,000 Baht per semester, Total 210,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาโท วิศวกรรมศาสตรมหาบัณฑิต ในสาขาวิชาวิศวกรรมเครื่องกล หรือสาขาที่เกี่ยวข้องที่มีพื้นฐานทางฟิสิกส์ และคณิตศาสตร์ที่ดี และมีผลการศึกษาอยู่ในระดับดี เหมาะสำหรับผู้ต้องการทำวิจัยพร้อมทั้งเรียนรู้วิชาการต่างๆ ที่ครอบคลุมในสาขาความเชี่ยวชาญ",
+                "qualification_en": "Master's degree in Mechanical Engineering or a related field with a strong foundation in physics and mathematics, suitable for those who wish to conduct research while learning various academic subjects within their field of expertise."
+            },
+            {
+                "plan_code": "2.2",
+                "plan_name": "แผน 2.2",
+                "plan_name_en": "Plan 2.2",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 24 หน่วยกิต ปริญญานิพนธ์ 24 หน่วยกิต",
+                "credit_en": "24 credits (Coursework) + 24 credits (Dissertation)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 5 ปี",
+                "duration_en": "5 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 33,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 330,000 บาท",
+                "fee_en": "33,000 Baht per semester, Total 330,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต ในสาขาวิชาวิศวกรรมเครื่องกล หรือสาขาที่เกี่ยวข้องที่มีพื้นฐานทางฟิสิกส์ และคณิตศาสตร์ที่ดี",
+                "qualification_en": "Bachelor's degree in Mechanical Engineering or a related field with a strong foundation in physics and mathematics."
+            }
+        ]
+    },
+    "energy_master": {
+        "major": "ภาควิชาวิศวกรรมเครื่องกล",
+        "major_en": "Department of Mechanical Engineering",
+        "title": "สาขาวิชาวิศวกรรมพลังงาน",
+        "title_en": "Master of Engineering Program in Energy Engineering",
+        "degree": "ปริญญาโท",
+        "degree_en": "Master's Degree",
+        "contact": "053 944146",
+        "img": "images\/me-logo.png",
+        "plans": [
+            {
+                "plan_code": "1",
+                "plan_name": "แผน 1 แบบวิชาการ",
+                "plan_name_en": "Plan 1 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 36 หน่วยกิต",
+                "credit_en": "36 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 35,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 140,000 บาท",
+                "fee_en": "35,000 Baht per semester, Total 140,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต ในสาขาวิชาวิศวกรรมเครื่องกล วิศวกรรมพลังงาน วิศวกรรมไฟฟ้า วิศวกรรมคอมพิวเตอร์ วิศวกรรมเคมี วิศวกรรมเหมืองแร่ วิศวกรรมเกษตร และวิศวกรรมอุตสาหการ หรือปริญญาตรีวิทยาศาสตรบัณฑิต ในสาขาวิชาเคมี ฟิสิกส์ วัสดุศาสตร์ เคมีอุตสาหกรรม อุตสาหกรรมเกษตร หรืออย่างน้อยปริญญาตรีในสาขาที่เกี่ยวข้อง และมีผลการศึกษาอยู่ในระดับดี (มีคะแนนสะสมเฉลี่ย (GPA) ไม่ต่ำกว่า 3.00) หรือมีผลงานตีพิมพ์เผยแพร่ หรือเป็นบุคลากรทางสายวิศวกรรมหรือเทียบเท่าที่ได้รับการคัดสรรจากองค์กรภาครัฐหรือเอกชนทั้งในและนอกประเทศที่มีข้อตกลงร่วมกับมหาวิทยาลัยเชียงใหม่ หรือ มีประสบการณ์ทางด้านวิศวกรรมพลังงานอย่างน้อย 2 ปี",
+                "qualification_en": "Bachelor's degree in Engineering or Science (Mechanical, Energy, Electrical, Computer, Chemical, Mining, Agricultural, or Industrial Engineering; Chemistry, Physics, Materials Science, Industrial Chemistry, or Agro-Industry) with GPA >= 3.00, published research, CMU-partnered organization professional, or at least 2 years of energy engineering experience"
+            },
+            {
+                "plan_code": "2",
+                "plan_name": "แผน 2 แบบวิชาการ",
+                "plan_name_en": "Plan 2 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 24 หน่วยกิต ปริญญานิพนธ์ 12 หน่วยกิต",
+                "credit_en": "24 credits (Coursework), 12 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 35,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 140,000 บาท",
+                "fee_en": "35,000 Baht per semester, Total 140,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิตในสาขาวิชาวิศวกรรมเครื่องกล วิศวกรรมพลังงาน วิศวกรรมไฟฟ้า วิศวกรรมคอมพิวเตอร์ วิศวกรรมเคมี วิศวกรรมเหมืองแร่ วิศวกรรมเกษตร และวิศวกรรมอุตสาหการ หรือปริญญาตรีวิทยาศาสตรบัณฑิต ในสาขาวิชาเคมี ฟิสิกส์ วัสดุศาสตร์ เคมีอุตสาหกรรม อุตสาหกรรมเกษตรหรืออย่างน้อยปริญญาตรีในสาขาที่เกี่ยวข้อง",
+                "qualification_en": "Bachelor's degree in Mechanical Engineering, Energy Engineering, Electrical Engineering, Computer Engineering, Chemical Engineering, Mining Engineering, Agricultural Engineering, or Industrial Engineering, or a Bachelor's degree in Chemistry, Physics, Materials Science, Industrial Chemistry, Agricultural Industry, or a related field."
+            },
+            {
+                "plan_code": "3",
+                "plan_name": "แผน 3 แบบวิชาชีพ",
+                "plan_name_en": "Plan 3 (Professional Track)",
+                "study_type": "ภาคพิเศษ(ส.-อา.)",
+                "study_type_en": "Special Program (Sat-Sun)",
+                "credit": "เรียนคอร์สเวิร์ก 30 หน่วยกิต ปริญญานิพนธ์ 6 หน่วยกิต",
+                "credit_en": "30 credits (Coursework) + 6 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "เสาร์–อาทิตย์",
+                "date_study_en": "Saturday-Sunday",
+                "fee": "ภาคการศึกษาละ 50,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 200,000 บาท",
+                "fee_en": "50,000 Baht per semester, Total 200,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต ในสาขาวิชาวิศวกรรมเครื่องกล วิศวกรรมพลังงาน วิศวกรรมไฟฟ้า วิศวกรรมคอมพิวเตอร์ วิศวกรรมเคมี วิศวกรรมเหมืองแร่ วิศวกรรมเกษตร และวิศวกรรมอุตสาหการ หรือปริญญาตรีวิทยาศาสตรบัณฑิต ในสาขาวิชาเคมี ฟิสิกส์ วัสดุศาสตร์ เคมีอุตสาหกรรม อุตสาหกรรมเกษตร หรืออย่างน้อยปริญญาตรีในสาขาที่เกี่ยวข้อง",
+                "qualification_en": "Bachelor's degree in Mechanical Engineering, Energy Engineering, Electrical Engineering, Computer Engineering, Chemical Engineering, Mining Engineering, Agricultural Engineering, or Industrial Engineering, or a Bachelor's degree in Chemistry, Physics, Materials Science, Industrial Chemistry, Agricultural Industry, or a related field."
+            }
+        ]
+    },
+    "energy_phd": {
+        "major": "ภาควิชาวิศวกรรมเครื่องกล",
+        "major_en": "Department of Mechanical Engineering",
+        "title": "สาขาวิชาวิศวกรรมพลังงาน",
+        "title_en": "Doctor of Philosophy Program in Energy Engineering",
+        "degree": "ปริญญาเอก",
+        "degree_en": "Doctoral Degree",
+        "contact": "053 944146",
+        "img": "images\/me-logo.png",
+        "plans": [
+            {
+                "plan_code": "1.1",
+                "plan_name": "แผน 1.1",
+                "plan_name_en": "Plan 1.1",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 48 หน่วยกิต",
+                "credit_en": "48 credits (Dissertation)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 3 ปี",
+                "duration_en": "3 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 35,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 210,000 บาท",
+                "fee_en": "35,000 Baht per semester, Total 210,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาโทวิศวกรรมศาสตรมหาบัณฑิต ในสาขาวิชาวิศวกรรมเครื่องกล วิศวกรรมพลังงาน วิศวกรรมไฟฟ้า วิศวกรรมคอมพิวเตอร์ วิศวกรรมเคมี วิศวกรรมเหมืองแร่ วิศวกรรมเกษตร และวิศวกรรมอุตสาหการ หรือปริญญาโทวิทยาศาสตรมหาบัณฑิต ในสาขาวิชาเคมี ฟิสิกส์ วัสดุศาสตร์ เคมีอุตสาหกรรม อุตสาหกรรมเกษตร หรืออย่างน้อยปริญญาโทในสาขาที่เกี่ยวข้อง และมีผลการศึกษาอยู่ในระดับดีมาก หรือมีผลงานตีพิมพ์เผยแพร่ หรือเป็นบุคลากรทางสายวิศวกรรมหรือเทียบเท่าที่ได้รับการคัดสรรจากองค์กรภาครัฐหรือเอกชนทั้งในและนอกประเทศที่มีข้อตกลงร่วมกับมหาวิทยาลัยเชียงใหม่ หรือ มีประสบการณ์ทางด้านวิศวกรรมพลังงานอย่างน้อย 2 ปี",
+                "qualification_en": "Master's degree in Mechanical Engineering, Energy Engineering, Electrical Engineering, Computer Engineering, Chemical Engineering, Mining Engineering, Agricultural Engineering, or Industrial Engineering, or a Master's degree in Chemistry, Physics, Materials Science, Industrial Chemistry, Agricultural Industry, or a related field, with excellent academic performance, published work, or professional experience in the engineering field recognized by government or private organizations both domestically and internationally with agreements with Chiang Mai University, or at least 2 years of experience in energy engineering."
+            },
+            {
+                "plan_code": "2.1",
+                "plan_name": "แผน 2.1",
+                "plan_name_en": "Plan 2.1",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 12 หน่วยกิต ปริญญานิพนธ์ 36 หน่วยกิต",
+                "credit_en": "12 credits (Coursework) + 36 credits (Dissertation)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 3 ปี",
+                "duration_en": "3 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 35,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 210,000 บาท",
+                "fee_en": "35,000 Baht per semester, Total 210,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาโทวิศวกรรมศาสตรมหาบัณฑิต ในสาขาวิชาวิศวกรรมเครื่องกล วิศวกรรมพลังงาน วิศวกรรมไฟฟ้า วิศวกรรมคอมพิวเตอร์ วิศวกรรมเคมี วิศวกรรมเหมืองแร่ วิศวกรรมเกษตร และวิศวกรรมอุตสาหการ หรือปริญญาโทวิทยาศาสตรมหาบัณฑิต ในสาขาวิชาเคมี ฟิสิกส์ วัสดุศาสตร์ เคมีอุตสาหกรรม อุตสาหกรรมเกษตร หรืออย่างน้อยปริญญาโทในสาขาที่เกี่ยวข้อง และมีผลการศึกษาอยู่ในระดับดี หรือมีผลงานตีพิมพ์เผยแพร่หรือเป็นบุคลากรทางสายวิศวกรรมหรือเทียบเท่าที่ได้รับการคัดสรรจากองค์กรภาครัฐหรือเอกชนทั้งในและนอกประเทศที่มีข้อตกลงร่วมกับมหาวิทยาลัยเชียงใหม่ หรือ มีประสบการณ์ทางด้านวิศวกรรมพลังงานอย่างน้อย 1 ปี",
+                "qualification_en": "Master's degree in Mechanical Engineering, Energy Engineering, Electrical Engineering, Computer Engineering, Chemical Engineering, Mining Engineering, Agricultural Engineering, or Industrial Engineering, or a Master's degree in Chemistry, Physics, Materials Science, Industrial Chemistry, Agricultural Industry, or a related field, with good academic performance, published work, or professional experience in the engineering field recognized by government or private organizations both domestically and internationally with agreements with Chiang Mai University, or at least 1 year of experience in energy engineering."
+            },
+            {
+                "plan_code": "2.2",
+                "plan_name": "แผน 2.2",
+                "plan_name_en": "Plan 2.2",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 24 หน่วยกิต ปริญญานิพนธ์ 48 หน่วยกิต",
+                "credit_en": "24 credits (Coursework) + 48 credits (Dissertation)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 5 ปี",
+                "duration_en": "5 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 33,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 330,000 บาท",
+                "fee_en": "33,000 Baht per semester, Total 330,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต ในสาขาวิชาวิศวกรรมเครื่องกล วิศวกรรมพลังงาน วิศวกรรมไฟฟ้า วิศวกรรมคอมพิวเตอร์ วิศวกรรมเคมี วิศวกรรมเหมืองแร่ วิศวกรรมเกษตร และวิศวกรรมอุตสาหการ หรือปริญญาตรีวิทยาศาสตรบัณฑิต ในสาขาวิชาเคมี ฟิสิกส์ วัสดุศาสตร์ เคมีอุตสาหกรรม อุตสาหกรรมเกษตร หรืออย่างน้อยปริญญาตรีในสาขาที่เกี่ยวข้อง มีผลการศึกษาอยู่ในระดับเกียรตินิยมหรือค่าลำดับขั้นสะสมเฉลี่ยตลอดหลักสูตรตั้งแต่ 3.50 ขึ้นไป หรือมีผลงานตีพิมพ์เผยแพร่ หรือเป็นบุคลากรทางสายวิศวกรรมหรือเทียบเท่าที่ได้รับการคัดสรรจากองค์กรภาครัฐหรือเอกชนทั้งในและนอกประเทศที่มีข้อตกลงร่วมกับมหาวิทยาลัยเชียงใหม่ หรือ มีประสบการณ์ทางด้านวิศวกรรมพลังงานอย่างน้อย 4 ปี",
+                "qualification_en": "Bachelor's degree in Mechanical Engineering, Energy Engineering, Electrical Engineering, Computer Engineering, Chemical Engineering, Mining Engineering, Agricultural Engineering, or Industrial Engineering, or a Bachelor's degree in Chemistry, Physics, Materials Science, Industrial Chemistry, Agricultural Industry, or a related field, with honors or a cumulative GPA of at least 3.50, published work, or professional experience in the engineering field recognized by government or private organizations both domestically and internationally with agreements with Chiang Mai University, or at least 4 years of experience in energy engineering."
+            }
+        ]
+    },
+    "agricultural_engineering_meng": {
+        "major": "ภาควิชาวิศวกรรมเครื่องกล",
+        "major_en": "Department of Mechanical Engineering",
+        "title": "สาขาวิชาวิศวกรรมเกษตร",
+        "title_en": "Master of Engineering Program in Agricultural Engineering",
+        "degree": "ปริญญาโท",
+        "degree_en": "Master's Degree",
+        "contact": "053 944146",
+        "img": "images\/me-logo.png",
+        "plans": [
+            {
+                "plan_code": "1",
+                "plan_name": "แผน 1 แบบวิชาการ",
+                "plan_name_en": "Plan 1 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 36 หน่วยกิต",
+                "credit_en": "36 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 25,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 100,000 บาท",
+                "fee_en": "25,000 Baht per semester, Total 100,000 Baht",
+                "qualification": "ต้องสำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต ในสาขาวิชาวิศวกรรมเกษตรหรือเทียบเท่าและเป็นผู้ที่ได้รับปริญญาเกียรตินิยม หรือต้องสำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต หรืออย่างน้อยปริญญาตรีในสาขาวิชาที่เกี่ยวข้อง และมีประสบการณ์ทำงานวิชาชีพสาขาวิชาวิศวกรรมเกษตรหรือสาขาวิชาที่เกี่ยวข้องมาแล้วไม่น้อยกว่า 3 ปี",
+                "qualification_en": "Bachelor's degree in Agricultural Engineering or equivalent with honors, or a Bachelor's degree in Engineering or at least a Bachelor's degree in a related field, and at least 3 years of professional experience in Agricultural Engineering or a related field."
+            },
+            {
+                "plan_code": "2",
+                "plan_name": "แผน 2 แบบวิชาการ",
+                "plan_name_en": "Plan 2 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 24 หน่วยกิต ปริญญานิพนธ์ 12 หน่วยกิต",
+                "credit_en": "24 credits (Coursework) + 12 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 25,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 100,000 บาท",
+                "fee_en": "25,000 Baht per semester, Total 100,000 Baht",
+                "qualification": "ต้องสำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต ในสาขาวิชาวิศวกรรมเกษตรหรือเทียบเท่าหรือ ต้องสำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิตสาขาวิชาอื่น หรือวิทยาศาสตรบัณฑิต",
+                "qualification_en": "Bachelor's degree in Agricultural Engineering or equivalent with honors, or a Bachelor's degree in Engineering or at least a Bachelor's degree in a related field, and at least 3 years of professional experience in Agricultural Engineering or a related field."
+            }
+        ]
+    },
+    "advanced_computational_engineering_master": {
+        "major": "ภาควิชาวิศวกรรมเครื่องกล",
+        "major_en": "Department of Mechanical Engineering",
+        "title": "สาขาวิชาวิศวกรรมเชิงคำนวณขั้นสูงและการออกแบบ",
+        "title_en": "Master of Engineering Program in Advanced Computational Engineering and Design",
+        "degree": "ปริญญาโท",
+        "degree_en": "Master's Degree",
+        "contact": "053 944146",
+        "img": "images\/me-logo.png",
+        "plans": [
+            {
+                "plan_code": "1",
+                "plan_name": "แผน 1 แบบวิชาการ",
+                "plan_name_en": "Plan 1 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 36 หน่วยกิต",
+                "credit_en": "36 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 42,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 168,000 บาท",
+                "fee_en": "42,000 Baht per semester, Total 168,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต หรือปริญญาตรีวิทยาศาสตรบัณฑิตหรืออย่างน้อยปริญญาตรีในสาขาที่เกี่ยวข้อง มีผลการศึกษาอยู่ในระดับดี (มีคะแนนสะสมเฉลี่ย (GPA) ไม่ต่ำกว่า 3.00) หรือมีผลงานตีพิมพ์เผยแพร่หรือเป็นบุคลากรทางสายวิศวกรรมหรือเทียบเท่าที่ได้รับการคัดสรรจากองค์กรภาครัฐหรือเอกชนทั้งในและนอกประเทศที่มีข้อตกลงร่วมกับมหาวิทยาลัยเชียงใหม่ หรือมีประสบการณ์ทางด้านวิศวกรรมเชิงคำนวณอย่างน้อย 3 ปี",
+                "qualification_en": "Bachelor's degree in Engineering or at least a Bachelor's degree in a related field, with a GPA of at least 3.00, or published work, or professional experience in engineering or equivalent, selected by government or private organizations both domestically and internationally in collaboration with Chiang Mai University, or at least 3 years of experience in computational engineering."
+            },
+            {
+                "plan_code": "3",
+                "plan_name": "แผน 3 แบบวิชาชีพ",
+                "plan_name_en": "Plan 3 (Professional Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 31 หน่วยกิต ค้นคว้าอิสระ 6 หน่วยกิต",
+                "credit_en": "31 credits (Coursework) + 6 credits (Independent Study)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "เสาร์–อาทิตย์",
+                "date_study_en": "Saturday-Sunday",
+                "fee": "ภาคการศึกษาละ 42,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 168,000 บาท",
+                "fee_en": "42,000 Baht per semester, Total 168,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต หรือปริญญาตรีวิทยาศาสตรบัณฑิต หรืออย่างน้อยปริญญาตรีในสาขาที่เกี่ยวข้อง",
+                "qualification_en": "Bachelor's degree in Engineering or at least a Bachelor's degree in a related field"
+            }
+        ]
+    },
+    "computer_engineering_meng": {
+        "major": "ภาควิชาวิศวกรรมคอมพิวเตอร์",
+        "major_en": "Department of Computer Engineering",
+        "title": "สาขาวิชาวิศวกรรมคอมพิวเตอร์",
+        "title_en": "Master of Engineering Program in Computer Engineering",
+        "degree": "ปริญญาโท",
+        "degree_en": "Master's Degree",
+        "contact": "0-5394-2023",
+        "img": "images\/ce-logo.png",
+        "plans": [
+            {
+                "plan_code": "1",
+                "plan_name": "แผน 1 แบบวิชาการ",
+                "plan_name_en": "Plan 1 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 36 หน่วยกิต",
+                "credit_en": "36 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 25,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 100,000 บาท",
+                "fee_en": "25,000 Baht per semester, Total 100,000 Baht",
+                "qualification": "ผู้สมัครต้องเป็นผู้ที่มีวุฒิการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิตในสาขาวิศวกรรมคอมพิวเตอร์ หรือผู้สมัครต้องเป็นผู้ที่มีวุฒิการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิตเกียรตินิยมในสาขาวิศวกรรมคอมพิวเตอร์ หรือ เทียบเท่าที่คณะกรรมการบริหารหลักสูตรเห็นชอบ หรือมีประสบการณ์ในการทำงานวิชาชีพสาขาวิศวกรรมคอมพิวเตอร์มาแล้วไม่น้อยกว่า 2 ปี",
+                "qualification_en": "Applicants must have a Bachelor's degree in Computer Engineering or a Bachelor's degree in Computer Engineering with honors, or an equivalent recognized by the program committee, or have at least 2 years of professional experience in the field of Computer Engineering."
+            },
+            {
+                "plan_code": "2",
+                "plan_name": "แผน 2 แบบวิชาการ",
+                "plan_name_en": "Plan 2 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 24 หน่วยกิต ปริญญานิพนธ์ 12 หน่วยกิต",
+                "credit_en": "24 credits (Coursework) + 12 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 25,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 100,000 บาท",
+                "fee_en": "25,000 Baht per semester, Total 100,000 Baht",
+                "qualification": "ผู้สมัครต้องเป็นผู้ที่มีวุฒิการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิตในสาขาวิศวกรรมคอมพิวเตอร์ หรือผู้สมัครต้องเป็นผู้ที่มีวุฒิการศึกษาระดับปริญญาตรีวิทยาศาสตรบัณฑิตสาขาวิทยาการคอมพิวเตอร์ หรือผู้สมัครต้องเป็นผู้ที่มีวุฒิการศึกษาระดับปริญญาตรีในสาขาวิชาที่เกี่ยวข้องตามที่คณะกรรมการบริหารหลักสูตรเห็นชอบ",
+                "qualification_en": "Applicants must have a Bachelor's degree in Computer Engineering or a Bachelor's degree in Computer Science, or a Bachelor's degree in a related field as approved by the program committee."
+            },
+            {
+                "plan_code": "3",
+                "plan_name": "แผน 3 แบบวิชาชีพ",
+                "plan_name_en": "Plan 3 (Professional Track)",
+                "study_type": "ภาคพิเศษ (ส.-อา.)",
+                "study_type_en": "Special Program (Sat-Sun)",
+                "credit": "เรียนคอร์สเวิร์ก 30 หน่วยกิต ค้นคว้าอิสระ 6 หน่วยกิต",
+                "credit_en": "30 credits (Coursework) + 6 credits (Independent Study)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "เสาร์–อาทิตย์",
+                "date_study_en": "Saturday-Sunday",
+                "fee": "ภาคการศึกษาละ 38,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 152,000 บาท",
+                "fee_en": "38,000 Baht per semester, Total 152,000 Baht",
+                "qualification": "ผู้สมัครต้องเป็นผู้ที่มีวุฒิการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิตในสาขาวิศวกรรมคอมพิวเตอร์ หรือผู้สมัครต้องเป็นผู้ที่มีวุฒิการศึกษาระดับปริญญาตรีวิทยาศาสตรบัณฑิตสาขาวิทยาการคอมพิวเตอร์ หรือผู้สมัครต้องเป็นผู้ที่มีวุฒิการศึกษาระดับปริญญาตรีในสาขาวิชาที่เกี่ยวข้องตามที่คณะกรรมการบริหารหลักสูตรเห็นชอบ",
+                "qualification_en": "Applicants must have a Bachelor's degree in Computer Engineering or a Bachelor's degree in Computer Science, or a Bachelor's degree in a related field as approved by the program committee."
+            }
+        ]
+    },
+    "plasma_microelectromechanical_systems_engineering_meng": {
+        "major": "ศูนย์การศึกษาสหวิทยาการสาขา",
+        "major_en": "Interdisciplinary Center",
+        "title": "สาขาวิชาวิศวกรรมเทคโนโลยีพลาสมาและระบบกลไฟฟ้าจุลภาค",
+        "title_en": "Master of Engineering Program in Plasma Technology and Microelectromechanical Systems Engineering",
+        "degree": "ปริญญาโท",
+        "degree_en": "Master's Degree",
+        "contact": "-",
+        "img": "images\/interdis-logo.png",
+        "plans": [
+            {
+                "plan_code": "1",
+                "plan_name": "แผน 1 แบบวิชาการ",
+                "plan_name_en": "Plan 1 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 36 หน่วยกิต",
+                "credit_en": "36 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 35,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 140,000 บาท",
+                "fee_en": "35,000 Baht per semester, Total 140,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต หรือวิทยาศาสตรบัณฑิต และมีประสบการณ์ทำงานเกี่ยวข้องกับสาขาวิชาวิศวกรรมเทคโนโลยีพลาสมาและระบบกลไฟฟ้าจุลภาค หรือสาขาที่เกี่ยวข้อง มาแล้วไม่น้อยกว่า 1 ปี หรือสำเร็จศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิตหรือ วิทยาศาสตรบัณฑิต โดยมีผลการเรียนระดับปริญญาตรีไม่น้อยกว่า 3.0 หรือ ได้รับเกียรตินิยมอันดับ 2 เป็นอย่างน้อย",
+                "qualification_en": "Applicants must have a Bachelor's degree in Engineering or Science and have at least 1 year of relevant work experience in Plasma Technology and Microelectromechanical Systems Engineering or a related field, or have a Bachelor's degree in Engineering or Science with a GPA of at least 3.0 or have received a second-class honors degree."
+            },
+            {
+                "plan_code": "2",
+                "plan_name": "แผน 2 แบบวิชาการ",
+                "plan_name_en": "Plan 2 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 21 หน่วยกิต ปริญญานิพนธ์ 15 หน่วยกิต",
+                "credit_en": "21 credits (Coursework) + 15 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 35,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 140,000 บาท",
+                "fee_en": "35,000 Baht per semester, Total 140,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต หรือวิทยาศาสตรบัณฑิตสำเร็จศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิต หรือ วิทยาศาสตรบัณฑิต โดยมีผลการเรียนระดับปริญญาตรีไม่น้อยกว่า 2.0",
+                "qualification_en": "Applicants must have a Bachelor's degree in Engineering or Science with a GPA of at least 2.0."
+            }
+        ]
+    },
+    "plasma_microelectromechanical_systems_engineering_phd": {
+        "major": "ศูนย์การศึกษาสหวิทยาการสาขา",
+        "major_en": "Interdisciplinary Center",
+        "title": "สาขาวิชาวิศวกรรมเทคโนโลยีพลาสมาและระบบกลไฟฟ้าจุลภาค",
+        "title_en": "Doctor of Philosophy Program in Plasma Technology and Microelectromechanical Systems Engineering",
+        "degree": "ปริญญาเอก",
+        "degree_en": "Doctoral Degree",
+        "contact": "-",
+        "img": "images\/interdis-logo.png",
+        "plans": [
+            {
+                "plan_code": "1.1",
+                "plan_name": "แผน 1.1",
+                "plan_name_en": "Plan 1.1",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 48 หน่วยกิต",
+                "credit_en": "48 credits (Dissertation)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 3 ปี",
+                "duration_en": "3 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 50,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 300,000 บาท",
+                "fee_en": "50,000 Baht per semester, Total 300,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาโทวิศวกรรมศาสตรมหาบัณฑิต หรือวิทยาศาสตรมหาบัณฑิต และมีประสบการณ์ทำงานเกี่ยวข้องกับสาขาวิชาวิศวกรรมเทคโนโลยีพลาสมาและระบบกลไฟฟ้าจุลภาค หรือสาขาที่เกี่ยวข้อง มาแล้วไม่น้อยกว่า 1 ปี หรือผ่านเกณฑ์เงื่อนไขภาษาต่างประเทศตามประกาศมหาวิทยาลัย",
+                "qualification_en": "Applicants must have a Master's degree in Engineering or Science and have at least 1 year of relevant work experience in Plasma Technology and Microelectromechanical Systems Engineering or a related field, or meet the foreign language requirements as announced by the university."
+            }
+        ]
+    },
+    "env_ms": {
+        "major": "ภาควิชาวิศวกรรมสิ่งแวดล้อม",
+        "major_en": "Department of Environmental Engineering",
+        "title": "สาขาวิชาวิศวกรรมสิ่งแวดล้อม",
+        "title_en": "Master of Science Program in Environmental Engineering",
+        "degree": "ปริญญาโท",
+        "degree_en": "Master's Degree",
+        "contact": "053 944192",
+        "img": "images\/env-logo.png",
+        "plans": [
+            {
+                "plan_code": "1",
+                "plan_name": "แผน 1 แบบวิชาการ",
+                "plan_name_en": "Plan 1 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 36 หน่วยกิต",
+                "credit_en": "36 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 25,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 100,000 บาท",
+                "fee_en": "25,000 Baht per semester, Total 100,000 Baht",
+                "qualification": [
+                    "กรณีจบปริญญาตรีสาขาวิศวกรรมสิ่งแวดล้อม สำเร็จการศึกษาปริญญาตรีวิศวกรรมศาสตรบัณฑิต สาขาวิศวกรรมสิ่งแวดล้อม มีผลการเรียนดีเด่น (เกียรตินิยม) หรือ มีประสบการณ์ด้านการวิจัย\/วิชาชีพที่เกี่ยวข้องอย่างน้อย 2 ปีมีหัวข้อวิจัย และได้รับการรับรองอาจารย์ที่ปรึกษาระดับบัณฑิตศึกษาจากภาควิชาวิศวกรรมสิ่งแวดล้อม",
+                    "กรณีไม่ได้จบปริญญาตรีสาขาวิศวกรรมสิ่งแวดล้อม สำเร็จการศึกษาปริญญาตรีวิศวกรรมศาสตรบัณฑิต หรือวิทยาศาสตรบัณฑิต ทุกสาขามีประสบการณ์ด้านการวิจัย\/วิชาชีพที่เกี่ยวข้องอย่างน้อย 5 ปีได้รับการรับรองอาจารย์ที่ปรึกษาระดับบัณฑิตศึกษาจากภาควิชาวิศวกรรมสิ่งแวดล้อม"
+                ],
+                "qualification_en": [
+                    "If you have a Bachelor's degree in Environmental Engineering, you must have an excellent academic record (honors) or at least 2 years of relevant research\/professional experience, have a research topic, and be approved by a graduate advisor from the Department of Environmental Engineering.",
+                    "If you do not have a Bachelor's degree in Environmental Engineering, you must have a Bachelor's degree in Engineering or Science in any field, at least 5 years of relevant research\/professional experience, and be approved by a graduate advisor from the Department of Environmental Engineering."
+                ]
+            },
+            {
+                "plan_code": "2",
+                "plan_name": "แผน 2 แบบวิชาการ",
+                "plan_name_en": "Plan 2 (Academic Track)",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "เรียนคอร์สเวิร์ก 24 หน่วยกิต ปริญญานิพนธ์ 12 หน่วยกิต",
+                "credit_en": "24 credits (Coursework), 12 credits (Thesis)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 25,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 100,000 บาท",
+                "fee_en": "25,000 Baht per semester, Total 100,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิตทุกสาขา หรือปริญญาตรีวิทยาศาสตรบัณฑิตทุกสาขา",
+                "qualification_en": "Applicants must have a Bachelor's degree in Engineering or Science in any field."
+            },
+            {
+                "plan_code": "3",
+                "plan_name": "แผน 3 แบบวิชาชีพ",
+                "plan_name_en": "Plan 3 (Professional Track)",
+                "study_type": "ภาคพิเศษ (ส.-อา.)",
+                "study_type_en": "Special Program (Sat-Sun)",
+                "credit": "เรียนคอร์สเวิร์ก 30 หน่วยกิต ค้นคว้าอิสระ 6 หน่วยกิต",
+                "credit_en": "30 credits (Coursework), 6 credits (Independent Study)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 2 ปี",
+                "duration_en": "2 years",
+                "date_study": "เสาร์–อาทิตย์",
+                "date_study_en": "Saturday-Sunday",
+                "fee": "ภาคการศึกษาละ 40,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 160,000 บาท",
+                "fee_en": "40,000 Baht per semester, Total 160,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาตรีวิศวกรรมศาสตรบัณฑิตทุกสาขา หรือปริญญาตรีวิทยาศาสตรบัณฑิตทุกสาขา",
+                "qualification_en": "Applicants must have a Bachelor's degree in Engineering or Science in any field."
+            }
+        ]
+    },
+    "env_phd": {
+        "major": "ภาควิชาวิศวกรรมสิ่งแวดล้อม",
+        "major_en": "Department of Environmental Engineering",
+        "title": "สาขาวิชาวิศวกรรมสิ่งแวดล้อม",
+        "title_en": "Doctor of Philosophy Program in Environmental Engineering",
+        "degree": "ปริญญาเอก",
+        "degree_en": "Doctoral Degree",
+        "contact": "053 944192",
+        "img": "images\/env-logo.png",
+        "plans": [
+            {
+                "plan_code": "1.1",
+                "plan_name": "แผน 1.1",
+                "plan_name_en": "Plan 1.1",
+                "study_type": "ภาคปกติ (จ.-ศ.)",
+                "study_type_en": "Regular Program (Mon-Fri)",
+                "credit": "ปริญญานิพนธ์ 48 หน่วยกิต",
+                "credit_en": "48 credits (Dissertation)",
+                "duration": "ระยะเวลาการศึกษาตลอดหลักสูตร 3 ปี",
+                "duration_en": "3 years",
+                "date_study": "จันทร์–ศุกร์",
+                "date_study_en": "Monday-Friday",
+                "fee": "ภาคการศึกษาละ 30,000 บาท ค่าธรรมเนียมตลอดหลักสูตร 180,000 บาท",
+                "fee_en": "30,000 Baht per semester, Total 180,000 Baht",
+                "qualification": "สำเร็จการศึกษาระดับปริญญาโท ทางด้านวิทยาศาสตร์ หรือ วิศวกรรมศาสตร์ในสาขาที่เกี่ยวข้องกับสิ่งแวดล้อม โดยมีเกรดเฉลี่ยไม่น้อยกว่า 3.25 หรือในกรณีที่มีเกรดเฉลี่ยน้อยกว่า 3.25 จะต้องเป็นผู้มีประสบการณ์ในวิชาชีพวิศวกรรมหรือวิทยาศาสตร์ที่เกี่ยวข้องกับสิ่งแวดล้อมมาแล้วไม่น้อยกว่า 2 ปี หรือมีผลงานทางวิชาการตีพิมพ์ในวารสารวิชาการระดับนานาชาติ และผ่านการพิจารณาจากคณะกรรมการบริหารหลักสูตรบัณฑิตศึกษา สาขาวิชาวิศวกรรมสิ่งแวดล้อมต้องสอบผ่านภาษาอังกฤษตามประกาศของมหาวิทยาลัยเชียงใหม่ เป็นผู้มีสัญชาติไทยหรือสัญชาติอื่น ที่สามารถศึกษาในหลักสูตรนี้ได้ต้องมีอาจารย์ที่ปรึกษาวิทยานิพนธ์หลักและแนวทางในการทำวิทยานิพนธ์ปริญญาเอกในกรณีที่นักศึกษามีความรู้พื้นฐานทางด้านวิศวกรรมสิ่งแวดล้อมไม่เพียงพอ นักศึกษาจะต้องลงเรียนวิชาในระดับบัณฑิตศึกษาสาขาวิศวกรรมสิ่งแวดล้อม ตามที่คณะกรรมการบริหารหลักสูตรบัณฑิตศึกษาหรืออาจารย์ที่ปรึกษาวิทยานิพนธ์กำหนดส่วนคุณสมบัติอื่นๆ ให้อยู่ในดุลยพินิจของคณะกรรมการบริหารหลักสูตรบัณฑิตศึกษาประจำสาขาวิชาวิศวกรรมสิ่งแวดล้อม",
+                "qualification_en": "Applicants must have a Master's degree in Science or Engineering in a field related to Environmental Engineering, with a GPA of at least 3.25. If the GPA is below 3.25, applicants must have at least 2 years of professional experience in a related field or have published academic work in international journals. Applicants must pass the English proficiency test as required by Chiang Mai University. Applicants must have a primary thesis advisor and a plan for their doctoral dissertation. If the applicant's background in Environmental Engineering is insufficient, they must take graduate-level courses in Environmental Engineering as determined by the Graduate Program Committee or their thesis advisor. Other qualifications are at the discretion of the Graduate Program Committee of the Department of Environmental Engineering."
+            }
+        ]
+    }
+}

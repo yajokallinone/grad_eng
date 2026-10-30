@@ -1,0 +1,611 @@
+<%- include('partials/head') %>
+
+<!-- Hero -->
+<section class="relative bg-cover bg-center py-16 text-white text-center rounded-b-[32px] shadow-xl shadow-indigo-500/15 overflow-hidden" style="background-image: url('/images/banner-research.png');">
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-indigo-950/80 to-pink-950/75"></div>
+    <div class="relative z-10 max-w-[1200px] mx-auto px-4">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol id="research-breadcrumb" class="flex items-center justify-center gap-2 text-xs sm:text-sm text-white/75 flex-wrap">
+                <li><a href="/" class="text-white hover:underline"><%= t('site.nav_home') %></a></li>
+                <li>/</li>
+                <li class="text-indigo-200 font-semibold"><%= t('site.nav_research') %></li>
+            </ol>
+        </nav>
+
+        <h1 class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-white via-indigo-100 to-pink-200 bg-clip-text text-transparent mb-2">
+            <%= t('site.research_title') %>
+        </h1>
+        <p class="text-sm sm:text-base text-indigo-100/95 mb-6"><%= t('site.research_subtitle') %></p>
+
+        <div class="inline-flex flex-wrap justify-center gap-10 bg-slate-950/55 backdrop-blur-md border border-white/25 px-9 py-3.5 rounded-2xl">
+            <div>
+                <span class="block text-2xl font-extrabold text-indigo-300"><%= totalCount.toLocaleString() %></span>
+                <span class="text-xs text-white/90"><%= t('site.research_total_theses') %></span>
+            </div>
+            <div>
+                <span class="block text-2xl font-extrabold text-indigo-300"><%= categories.length %></span>
+                <span class="text-xs text-white/90"><%= t('site.research_categories') %></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Container -->
+<section class="max-w-[1200px] mx-auto px-4 sm:px-6 pb-12">
+
+    <!-- Auto Note -->
+    <div class="bg-white/95 border border-indigo-500/15 border-l-4 border-l-indigo-600 rounded-2xl p-4 my-6 text-xs sm:text-sm text-slate-600 flex items-start gap-2.5 shadow-sm reveal-item">
+        <i class="bi bi-info-circle text-indigo-600 mt-0.5"></i>
+        <span><%= t('site.research_note_auto') %></span>
+    </div>
+
+    <!-- Main Interactive Content -->
+    <div id="view-main" style="display:none;">
+
+        <!-- 2-Level Keyword Box -->
+        <div class="bg-white/95 backdrop-blur-md border border-indigo-500/15 rounded-3xl p-6 mb-6 shadow-md reveal-item">
+            <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
+                <h3 class="text-lg font-extrabold bg-gradient-to-r from-indigo-950 via-indigo-600 to-pink-600 bg-clip-text text-transparent flex items-center gap-2">
+                    <i class="bi bi-tags-fill text-indigo-600"></i>
+                    <span><%= t('site.research_trending_title') %></span>
+                </h3>
+                <button type="button" id="btn-clear-keywords" style="display:none;" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-indigo-600 border border-indigo-500/25 text-xs font-bold hover:bg-gradient-to-r hover:from-indigo-600 hover:to-pink-500 hover:text-white transition-all">
+                    <i class="bi bi-x-circle"></i> <%= t('site.research_back_to_categories') %>
+                </button>
+            </div>
+
+            <!-- Level 1 -->
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-1.5">
+                <i class="bi bi-1-circle-fill text-indigo-600"></i>
+                <span><%= t('site.research_level1_label') %></span>
+            </div>
+            <div id="kw-level1-bar" class="flex flex-wrap gap-2.5"></div>
+
+            <!-- Level 2 -->
+            <div id="kw-level2-wrap" style="display:none;" class="mt-4 pt-4 border-t border-dashed border-indigo-500/20">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-1.5">
+                    <i class="bi bi-2-circle-fill text-indigo-600"></i>
+                    <span><%= t('site.research_level2_label') %></span>
+                </div>
+                <div id="kw-level2-bar" class="flex flex-wrap gap-2"></div>
+            </div>
+        </div>
+
+        <!-- Active Filter Title -->
+        <div class="flex items-center justify-between gap-3 flex-wrap mb-3.5">
+            <h2 id="current-cat-title" class="text-xl font-extrabold text-slate-900 flex items-center gap-2 flex-wrap"></h2>
+        </div>
+
+        <!-- Search & Sort Toolbar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-5 border-b border-indigo-500/15">
+            <div class="flex items-center gap-2 bg-white border border-indigo-500/20 rounded-full px-4 py-2 flex-1 max-w-md focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/10 transition-all">
+                <i class="bi bi-search text-indigo-600"></i>
+                <input type="text" id="thesis-search" placeholder="<%= t('site.research_search_placeholder') %>" class="bg-transparent flex-1 text-sm text-slate-800 focus:outline-none">
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-3 flex-wrap">
+                <span id="result-count-label" class="text-xs sm:text-sm font-bold text-indigo-600 whitespace-nowrap"></span>
+                <select id="sort-select" class="px-4 py-2 border border-indigo-500/20 rounded-full text-xs sm:text-sm text-slate-700 bg-white focus:outline-none focus:border-indigo-500">
+                    <option value="th_asc"><%= t('site.research_sort_th_asc') %></option>
+                    <option value="th_desc"><%= t('site.research_sort_th_desc') %></option>
+                    <option value="en_asc"><%= t('site.research_sort_en_asc') %></option>
+                    <option value="en_desc"><%= t('site.research_sort_en_desc') %></option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Thesis List -->
+        <div id="thesis-list" class="space-y-3.5 mb-7"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" style="display:none;" class="text-center py-16 text-slate-400">
+            <i class="bi bi-search text-5xl block mb-3 text-slate-300"></i>
+            <p><%= t('site.research_no_results') %></p>
+        </div>
+
+        <!-- Pagination -->
+        <div id="pagination-bar" class="flex items-center justify-center gap-1.5 flex-wrap my-8"></div>
+    </div>
+
+    <!-- Loading Box -->
+    <div id="view-loading" class="text-center py-16 text-slate-400">
+        <div class="inline-block w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+        <p class="mt-3 text-sm">Loading...</p>
+    </div>
+
+</section>
+
+<!-- Tailwind Modal: Thesis Detail -->
+<div id="thesisModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl border border-indigo-500/20 shadow-2xl max-w-2xl w-full overflow-hidden animate-[fadeIn_0.2s_ease]">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+            <span id="modal-cat-badge" class="inline-block bg-indigo-500/10 text-indigo-600 px-3.5 py-1 rounded-full text-xs font-bold"></span>
+            <button type="button" id="modal-close-x" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">✕</button>
+        </div>
+        <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+            <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1"><%= t('site.research_modal_title_th') %></div>
+                <div id="modal-title-th" class="text-base font-bold text-slate-900 leading-relaxed"></div>
+            </div>
+            <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1"><%= t('site.research_modal_title_en') %></div>
+                <div id="modal-title-en" class="text-sm italic text-slate-600 leading-relaxed"></div>
+            </div>
+            <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2"><%= t('site.research_modal_advisor') %></div>
+                <div id="modal-advisors" class="flex flex-wrap gap-2"></div>
+            </div>
+        </div>
+        <div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-100 bg-slate-50/60">
+            <button type="button" id="modal-back-btn" class="px-5 py-2 rounded-full border border-indigo-600 text-indigo-600 bg-white text-xs sm:text-sm font-bold hover:bg-indigo-50 transition-colors">
+                <i class="bi bi-funnel"></i> <%= t('site.research_modal_back') %>
+            </button>
+            <button type="button" id="modal-close-btn" class="px-6 py-2 rounded-full bg-gradient-to-r from-indigo-600 to-pink-500 text-white text-xs sm:text-sm font-bold shadow-md hover:opacity-95">
+                <%= t('site.research_modal_close') %>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    'use strict';
+
+    const LOCALE = <%- JSON.stringify(locale) %>;
+    const I18N = {
+        allCat: <%- JSON.stringify(t('site.research_all_categories')) %>,
+        allSub: <%- JSON.stringify(t('site.research_all_subcategories')) %>,
+        resultsUnit: <%- JSON.stringify(t('site.research_results_count')) %>,
+        navHome: <%- JSON.stringify(t('site.nav_home')) %>,
+        navResearch: <%- JSON.stringify(t('site.nav_research')) %>,
+    };
+
+    const PAGE_SIZE = 20;
+
+    let CATEGORIES = [];
+    let THESES = [];
+    let TEACHERS = {};
+    let currentCat = null;
+    let currentSub = null;
+    let currentPage = 1;
+    let currentSort = 'th_asc';
+    let currentSearch = '';
+    let selectedThesis = null;
+
+    const elLoading = document.getElementById('view-loading');
+    const elViewMain = document.getElementById('view-main');
+    const elKwLevel1Bar = document.getElementById('kw-level1-bar');
+    const elKwLevel2Wrap = document.getElementById('kw-level2-wrap');
+    const elKwLevel2Bar = document.getElementById('kw-level2-bar');
+    const elBtnClearKeywords = document.getElementById('btn-clear-keywords');
+    const elCurrentCatTitle = document.getElementById('current-cat-title');
+    const elThesisList = document.getElementById('thesis-list');
+    const elEmptyState = document.getElementById('empty-state');
+    const elPaginationBar = document.getElementById('pagination-bar');
+    const elSearch = document.getElementById('thesis-search');
+    const elSort = document.getElementById('sort-select');
+    const elResultCount = document.getElementById('result-count-label');
+    const elBreadcrumb = document.getElementById('research-breadcrumb');
+
+    const DEFAULT_ICONS = [
+        'bi-robot', 'bi-lightning-charge', 'bi-sun', 'bi-cpu',
+        'bi-building', 'bi-gear-wide-connected', 'bi-diagram-3',
+        'bi-tree', 'bi-gem', 'bi-flower1', 'bi-heart-pulse'
+    ];
+
+    function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = str || '';
+        return div.innerHTML;
+    }
+
+    function highlight(text, query) {
+        if (!text) return '';
+        const safe = escapeHtml(text);
+        if (!query) return safe;
+        const q = query.trim();
+        if (!q) return safe;
+        try {
+            const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const re = new RegExp('(' + escaped + ')', 'gi');
+            return safe.replace(re, '<mark>$1</mark>');
+        } catch (e) {
+            return safe;
+        }
+    }
+
+    async function loadData() {
+        try {
+            const [catRes, thesesRes, teachersRes] = await Promise.all([
+                fetch('/data/categories.json'),
+                fetch('/data/theses.json'),
+                fetch('/data/teachers.json')
+            ]);
+            CATEGORIES = await catRes.json();
+            THESES = await thesesRes.json();
+            TEACHERS = teachersRes.ok ? await teachersRes.json() : {};
+            elLoading.style.display = 'none';
+            elViewMain.style.display = '';
+            renderAll();
+        } catch (e) {
+            elLoading.innerHTML = '<p class="text-rose-500 font-bold">Failed to load research data.</p>';
+            console.error(e);
+        }
+    }
+
+    function resolveAdvisors(advisorCodes) {
+        if (!advisorCodes || advisorCodes.length === 0) return [];
+        return advisorCodes.map(code => {
+            const info = TEACHERS[code];
+            if (!info) return { name: code, major: null };
+            const majorName = LOCALE === 'th' ? (info.major || info.major_en) : (info.major_en || info.major);
+            return { name: info.name || code, major: majorName || null };
+        });
+    }
+
+    function catName(cat) {
+        return LOCALE === 'th' ? (cat.name || cat.name_th || cat.name_en) : (cat.name_en || cat.name || cat.name_th);
+    }
+    function subName(sub) {
+        return LOCALE === 'th' ? (sub.name || sub.name_th || sub.name_en) : (sub.name_en || sub.name || sub.name_th);
+    }
+    function thesisMainCatName(t) {
+        return LOCALE === 'th' ? (t.main_cat || t.main_cat_en) : (t.main_cat_en || t.main_cat);
+    }
+    function thesisSubCatName(t) {
+        return LOCALE === 'th' ? (t.sub_cat || t.sub_cat_en) : (t.sub_cat_en || t.sub_cat);
+    }
+
+    function renderAll() {
+        renderBreadcrumb();
+        renderLevel1Bar();
+        renderLevel2Bar();
+        renderList();
+    }
+
+    function renderBreadcrumb() {
+        let html = `<li><a href="/" class="text-white hover:underline">${escapeHtml(I18N.navHome)}</a></li><li>/</li>`;
+        if (!currentCat) {
+            html += `<li class="text-indigo-200 font-semibold">${escapeHtml(I18N.navResearch)}</li>`;
+        } else {
+            const cat = CATEGORIES.find(c => c.key === currentCat);
+            html += `<li><a href="#" id="crumb-research" class="text-white hover:underline">${escapeHtml(I18N.navResearch)}</a></li><li>/</li>`;
+            if (!currentSub) {
+                html += `<li class="text-indigo-200 font-semibold">${escapeHtml(cat ? catName(cat) : '')}</li>`;
+            } else {
+                const sub = cat ? cat.subcategories.find(s => s.key === currentSub) : null;
+                html += `<li><a href="#" id="crumb-cat" class="text-white hover:underline">${escapeHtml(cat ? catName(cat) : '')}</a></li><li>/</li>`;
+                html += `<li class="text-indigo-200 font-semibold">${escapeHtml(sub ? subName(sub) : '')}</li>`;
+            }
+        }
+        elBreadcrumb.innerHTML = html;
+
+        const crumbResearch = document.getElementById('crumb-research');
+        if (crumbResearch) crumbResearch.addEventListener('click', e => { e.preventDefault(); selectLevel1(null); });
+        const crumbCat = document.getElementById('crumb-cat');
+        if (crumbCat) crumbCat.addEventListener('click', e => { e.preventDefault(); selectLevel2(null); });
+    }
+
+    function pillL1Class(active) {
+        return active
+            ? 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/30 transition-all'
+            : 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-800 border border-indigo-500/20 hover:border-indigo-500 hover:text-indigo-600 hover:-translate-y-0.5 transition-all';
+    }
+
+    function pillL2Class(active) {
+        return active
+            ? 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all'
+            : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-indigo-500/20 hover:border-indigo-500 hover:text-indigo-600 transition-all';
+    }
+
+    function renderLevel1Bar() {
+        elKwLevel1Bar.innerHTML = '';
+
+        const totalCount = THESES.length;
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        const isAll = currentCat === null;
+        allBtn.className = pillL1Class(isAll);
+        allBtn.innerHTML = `
+            <i class="bi bi-grid-fill ${isAll ? 'text-white' : 'text-indigo-600'}"></i>
+            <span>${escapeHtml(I18N.allCat)}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isAll ? 'bg-white/25 text-white' : 'bg-indigo-500/10 text-indigo-600'}">${totalCount.toLocaleString()}</span>
+        `;
+        allBtn.addEventListener('click', () => selectLevel1(null));
+        elKwLevel1Bar.appendChild(allBtn);
+
+        CATEGORIES.forEach((cat, idx) => {
+            const icon = cat.icon || DEFAULT_ICONS[idx % DEFAULT_ICONS.length];
+            const isActive = currentCat === cat.key;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = pillL1Class(isActive);
+            btn.innerHTML = `
+                <i class="bi ${escapeHtml(icon)} ${isActive ? 'text-white' : 'text-indigo-600'}"></i>
+                <span>${escapeHtml(catName(cat))}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isActive ? 'bg-white/25 text-white' : 'bg-indigo-500/10 text-indigo-600'}">${cat.count.toLocaleString()}</span>
+            `;
+            btn.addEventListener('click', () => selectLevel1(cat.key));
+            elKwLevel1Bar.appendChild(btn);
+        });
+
+        elBtnClearKeywords.style.display = currentCat !== null ? '' : 'none';
+    }
+
+    function renderLevel2Bar() {
+        if (!currentCat) {
+            elKwLevel2Wrap.style.display = 'none';
+            elKwLevel2Bar.innerHTML = '';
+            return;
+        }
+        const cat = CATEGORIES.find(c => c.key === currentCat);
+        if (!cat || !cat.subcategories || cat.subcategories.length === 0) {
+            elKwLevel2Wrap.style.display = 'none';
+            elKwLevel2Bar.innerHTML = '';
+            return;
+        }
+
+        elKwLevel2Wrap.style.display = '';
+        elKwLevel2Bar.innerHTML = '';
+
+        const allChip = document.createElement('button');
+        allChip.type = 'button';
+        allChip.className = pillL2Class(currentSub === null);
+        allChip.innerHTML = `<span>${escapeHtml(I18N.allSub)}</span><span class="opacity-80">(${cat.count.toLocaleString()})</span>`;
+        allChip.addEventListener('click', () => selectLevel2(null));
+        elKwLevel2Bar.appendChild(allChip);
+
+        cat.subcategories.forEach(sub => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = pillL2Class(currentSub === sub.key);
+            chip.innerHTML = `<span>${escapeHtml(subName(sub))}</span><span class="opacity-80">(${sub.count.toLocaleString()})</span>`;
+            chip.addEventListener('click', () => selectLevel2(currentSub === sub.key ? null : sub.key));
+            elKwLevel2Bar.appendChild(chip);
+        });
+    }
+
+    function selectLevel1(catKey) {
+        currentCat = (currentCat === catKey && currentSub === null) ? null : catKey;
+        currentSub = null;
+        currentPage = 1;
+        renderAll();
+    }
+
+    function selectLevel2(subKey) {
+        currentSub = subKey;
+        currentPage = 1;
+        renderBreadcrumb();
+        renderLevel2Bar();
+        renderList();
+    }
+
+    function getFilteredTheses() {
+        const q = currentSearch.trim().toLowerCase();
+        return THESES.filter(t => {
+            if (currentCat !== null) {
+                const kws = Array.isArray(t.keywords) && t.keywords.length
+                    ? t.keywords
+                    : [{ main: t.main_cat, sub: t.sub_cat }];
+                if (currentSub !== null) {
+                    if (!kws.some(k => k.main === currentCat && k.sub === currentSub)) return false;
+                } else {
+                    if (!kws.some(k => k.main === currentCat)) return false;
+                }
+            }
+            if (q) {
+                const th = (t.title_th || '').toLowerCase();
+                const en = (t.title_en || '').toLowerCase();
+                if (!th.includes(q) && !en.includes(q)) return false;
+            }
+            return true;
+        });
+    }
+
+    function sortTheses(list) {
+        const sorted = list.slice();
+        sorted.sort((a, b) => {
+            let av, bv;
+            switch (currentSort) {
+                case 'th_asc':
+                    av = a.title_th || ''; bv = b.title_th || '';
+                    return av.localeCompare(bv, 'th');
+                case 'th_desc':
+                    av = a.title_th || ''; bv = b.title_th || '';
+                    return bv.localeCompare(av, 'th');
+                case 'en_asc':
+                    av = (a.title_en || '').toLowerCase(); bv = (b.title_en || '').toLowerCase();
+                    return av.localeCompare(bv);
+                case 'en_desc':
+                    av = (a.title_en || '').toLowerCase(); bv = (b.title_en || '').toLowerCase();
+                    return bv.localeCompare(av);
+                default:
+                    return 0;
+            }
+        });
+        return sorted;
+    }
+
+    function renderActiveTitle() {
+        if (!currentCat) {
+            elCurrentCatTitle.innerHTML = `<i class="bi bi-journal-text text-indigo-600"></i> <span>${escapeHtml(I18N.allCat)}</span>`;
+            return;
+        }
+        const cat = CATEGORIES.find(c => c.key === currentCat);
+        const mainLabel = cat ? catName(cat) : currentCat;
+        if (!currentSub) {
+            elCurrentCatTitle.innerHTML = `<i class="bi bi-tag-fill text-indigo-600"></i> <span>${escapeHtml(mainLabel)}</span>`;
+        } else {
+            const sub = cat ? cat.subcategories.find(s => s.key === currentSub) : null;
+            const subLabel = sub ? subName(sub) : currentSub;
+            elCurrentCatTitle.innerHTML = `
+                <i class="bi bi-tag-fill text-indigo-600"></i>
+                <span>${escapeHtml(mainLabel)}</span>
+                <span class="text-slate-400 font-normal">›</span>
+                <span class="text-indigo-600">${escapeHtml(subLabel)}</span>
+            `;
+        }
+    }
+
+    function renderList() {
+        renderActiveTitle();
+
+        let list = sortTheses(getFilteredTheses());
+        const total = list.length;
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const pageItems = list.slice(start, start + PAGE_SIZE);
+
+        elResultCount.textContent = `${total.toLocaleString()} ${I18N.resultsUnit}`;
+        elThesisList.innerHTML = '';
+
+        if (pageItems.length === 0) {
+            elEmptyState.style.display = '';
+        } else {
+            elEmptyState.style.display = 'none';
+            pageItems.forEach(t => {
+                const row = document.createElement('div');
+                row.className = 'bg-white/95 border border-indigo-500/15 border-l-4 border-l-indigo-600 rounded-2xl p-5 cursor-pointer shadow-sm hover:bg-white hover:border-indigo-500 hover:-translate-y-0.5 hover:translate-x-0.5 hover:shadow-lg transition-all fx-card';
+                const thHtml = highlight(t.title_th, currentSearch);
+                const enHtml = highlight(t.title_en, currentSearch);
+                const advisors = resolveAdvisors(t.advisors);
+                const advisorLine = advisors.length
+                    ? `<div class="mt-2 text-xs text-slate-500 flex items-center gap-1.5 flex-wrap"><i class="bi bi-person-badge text-indigo-600"></i> ${escapeHtml(
+                        advisors.map(a => a.major ? `${a.name} (${a.major})` : a.name).join(', ')
+                      )}</div>`
+                    : '';
+                const kws = Array.isArray(t.keywords) && t.keywords.length
+                    ? t.keywords
+                    : [{ main: t.main_cat, main_en: t.main_cat_en, sub: t.sub_cat, sub_en: t.sub_cat_en }];
+                const uniqueMains = [...new Map(kws.map(k => [k.main, LOCALE === 'th' ? k.main : (k.main_en || k.main)])).values()];
+                const uniqueSubs = [...new Map(kws.map(k => [k.sub, LOCALE === 'th' ? k.sub : (k.sub_en || k.sub)])).values()];
+                const tagsHtml = uniqueMains.map(m => `<span class="inline-flex items-center gap-1 text-xs font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 px-2.5 py-0.5 rounded-full"><i class="bi bi-tag-fill"></i> ${escapeHtml(m)}</span>`).join('')
+                    + uniqueSubs.map(s => `<span class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 bg-indigo-500/10 px-2.5 py-0.5 rounded-full">${escapeHtml(s)}</span>`).join('');
+
+                row.innerHTML = `
+                    <div class="font-bold text-slate-900 text-sm sm:text-base mb-1 leading-snug">${thHtml || '<span class="text-slate-400">—</span>'}</div>
+                    <div class="text-xs sm:text-sm italic text-slate-500 leading-snug">${enHtml || ''}</div>
+                    <div class="flex flex-wrap gap-1.5 mt-2.5">${tagsHtml}</div>
+                    ${advisorLine}
+                `;
+                row.addEventListener('click', () => openThesisModal(t));
+                elThesisList.appendChild(row);
+            });
+        }
+
+        renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages) {
+        elPaginationBar.innerHTML = '';
+        if (totalPages <= 1) return;
+
+        function makeBtn(label, page, opts = {}) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = opts.active
+                ? 'min-w-[38px] h-[38px] px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-bold shadow-md flex items-center justify-center'
+                : 'min-w-[38px] h-[38px] px-3 rounded-xl border border-indigo-500/20 bg-white text-slate-600 text-xs font-semibold hover:border-indigo-500 hover:text-indigo-600 disabled:opacity-40 flex items-center justify-center';
+            btn.innerHTML = label;
+            btn.disabled = !!opts.disabled;
+            if (!opts.disabled) {
+                btn.addEventListener('click', () => {
+                    currentPage = page;
+                    renderList();
+                    window.scrollTo({ top: elViewMain.offsetTop - 20, behavior: 'smooth' });
+                });
+            }
+            return btn;
+        }
+
+        elPaginationBar.appendChild(makeBtn('<i class="bi bi-chevron-left"></i>', currentPage - 1, { disabled: currentPage === 1 }));
+
+        const pagesToShow = new Set([1, totalPages]);
+        for (let p = currentPage - 1; p <= currentPage + 1; p++) {
+            if (p >= 1 && p <= totalPages) pagesToShow.add(p);
+        }
+        const sortedPages = [...pagesToShow].sort((a, b) => a - b);
+
+        let prevPage = null;
+        sortedPages.forEach(p => {
+            if (prevPage !== null && p - prevPage > 1) {
+                const span = document.createElement('span');
+                span.className = 'text-slate-400 px-1';
+                span.textContent = '…';
+                elPaginationBar.appendChild(span);
+            }
+            elPaginationBar.appendChild(makeBtn(String(p), p, { active: p === currentPage }));
+            prevPage = p;
+        });
+
+        elPaginationBar.appendChild(makeBtn('<i class="bi bi-chevron-right"></i>', currentPage + 1, { disabled: currentPage === totalPages }));
+    }
+
+    // Vanilla JS Modal
+    const modalEl = document.getElementById('thesisModal');
+    function showModal() {
+        modalEl.classList.remove('hidden');
+        modalEl.classList.add('flex');
+    }
+    function hideModal() {
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
+    }
+
+    document.getElementById('modal-close-x').addEventListener('click', hideModal);
+    document.getElementById('modal-close-btn').addEventListener('click', hideModal);
+    modalEl.addEventListener('click', (e) => { if (e.target === modalEl) hideModal(); });
+
+    function openThesisModal(t) {
+        selectedThesis = t;
+        document.getElementById('modal-cat-badge').textContent = `${thesisMainCatName(t)} › ${thesisSubCatName(t)}`;
+        document.getElementById('modal-title-th').textContent = t.title_th || '—';
+        document.getElementById('modal-title-en').textContent = t.title_en || '—';
+
+        const advisors = resolveAdvisors(t.advisors);
+        const elAdvisors = document.getElementById('modal-advisors');
+        if (advisors.length === 0) {
+            elAdvisors.innerHTML = '<span class="text-slate-400">—</span>';
+        } else {
+            elAdvisors.innerHTML = advisors.map(a => {
+                const label = a.major ? `${a.name} (${a.major})` : a.name;
+                return `<span class="inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 px-3 py-1 rounded-full text-xs font-medium"><i class="bi bi-person-badge text-indigo-600"></i> ${escapeHtml(label)}</span>`;
+            }).join('');
+        }
+        showModal();
+    }
+
+    document.getElementById('modal-back-btn').addEventListener('click', () => {
+        hideModal();
+        if (selectedThesis) {
+            currentCat = selectedThesis.main_cat;
+            currentSub = selectedThesis.sub_cat;
+            currentPage = 1;
+            renderAll();
+            window.scrollTo({ top: elViewMain.offsetTop - 20, behavior: 'smooth' });
+        }
+    });
+
+    elBtnClearKeywords.addEventListener('click', () => selectLevel1(null));
+
+    let searchDebounce;
+    elSearch.addEventListener('input', () => {
+        clearTimeout(searchDebounce);
+        searchDebounce = setTimeout(() => {
+            currentSearch = elSearch.value;
+            currentPage = 1;
+            renderList();
+        }, 200);
+    });
+
+    elSort.addEventListener('change', () => {
+        currentSort = elSort.value;
+        currentPage = 1;
+        renderList();
+    });
+
+    loadData();
+})();
+</script>
+
+<%- include('partials/footer') %>

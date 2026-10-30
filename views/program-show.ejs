@@ -1,0 +1,105 @@
+<%- include('partials/head') %>
+
+<% if (!program) { %>
+<div class="max-w-xl mx-auto px-4 py-20 text-center">
+    <h1 class="text-2xl font-extrabold text-slate-800 mb-4"><%= t('site.details_not_found') %></h1>
+    <a href="/programs" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-indigo-600 text-white font-bold">← <%= t('site.details_back') %></a>
+</div>
+<% } else { %>
+
+<!-- Header Banner -->
+<section class="relative bg-cover bg-center py-20 text-white rounded-b-[32px] shadow-xl shadow-indigo-500/15 mb-10 overflow-hidden" style="background-image: url('<%= coverImg %>');">
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-indigo-950/80 to-pink-950/75"></div>
+    <div class="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6">
+        <h1 class="text-2xl sm:text-4xl font-extrabold text-white mb-2"><%- translateField(program, 'title') %></h1>
+        <p class="text-base sm:text-lg font-semibold text-indigo-200"><%- translateField(program, 'major') %></p>
+    </div>
+</section>
+
+<!-- Details Card -->
+<section class="max-w-[1200px] mx-auto px-4 sm:px-6 pb-12">
+    <div class="bg-white/95 backdrop-blur-md border border-indigo-500/15 rounded-3xl p-6 sm:p-10 shadow-xl shadow-indigo-500/10 reveal-item">
+
+        <!-- Major Photo + Basic Info -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-9 mb-9 border-b border-indigo-500/15 items-center">
+            <div class="md:col-span-5 lg:col-span-4 relative h-52 rounded-2xl overflow-hidden shadow-lg border-2 border-indigo-500/20 group">
+                <img src="<%= coverImg %>" alt="<%= program.title %>" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute bottom-3 right-3 w-16 h-16 rounded-2xl bg-white/95 p-2 shadow-lg flex items-center justify-center">
+                    <% if (program.img) { %>
+                        <img src="/<%= program.img.replace(/^\//, '') %>" alt="<%= program.title %>" class="max-w-full max-h-full object-contain">
+                    <% } else { %>
+                        <i class="bi bi-mortarboard text-2xl text-indigo-600"></i>
+                    <% } %>
+                </div>
+            </div>
+
+            <div class="md:col-span-7 lg:col-span-8 space-y-5">
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2"><%= t('site.details_degree') %></h3>
+                    <span class="inline-block px-5 py-2 rounded-full text-sm font-bold text-white bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 shadow-md">
+                        <%- translateField(program, 'degree') %>
+                    </span>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5"><%= t('site.details_contact') %></h3>
+                    <p class="text-base sm:text-lg font-bold text-indigo-600"><%- translateField(program, 'contact') || '-' %></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Study Plans -->
+        <h2 class="text-2xl font-extrabold bg-gradient-to-r from-indigo-950 via-indigo-600 to-pink-600 bg-clip-text text-transparent mb-6">
+            <%= t('site.details_plans') %>
+        </h2>
+
+        <% if (program.plans && program.plans.length) { %>
+            <div class="space-y-5">
+                <% program.plans.forEach(plan => { %>
+                    <div class="bg-slate-50 border border-indigo-500/15 border-l-4 border-l-indigo-600 rounded-2xl p-6 hover:bg-white hover:-translate-y-1 hover:shadow-lg transition-all fx-card">
+                        <div class="text-lg font-extrabold text-indigo-600 mb-0.5"><%- translateField(plan, 'plan_name') %></div>
+                        <div class="text-sm font-semibold text-slate-500 mb-5"><%- translateField(plan, 'study_type') %></div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="space-y-4">
+                                <div class="pb-3.5 border-b border-indigo-500/10">
+                                    <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-1"><%= t('site.details_credits') %></div>
+                                    <div class="text-sm text-slate-800 leading-relaxed"><%- translateField(plan, 'credit') %></div>
+                                </div>
+                                <div class="pb-3.5 border-b border-indigo-500/10">
+                                    <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-1"><%= t('site.details_duration') %></div>
+                                    <div class="text-sm text-slate-800 leading-relaxed"><%- translateField(plan, 'duration') %></div>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-1"><%= t('site.details_study_days') %></div>
+                                    <div class="text-sm text-slate-800 leading-relaxed"><%- translateField(plan, 'date_study') %></div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="pb-3.5 border-b border-indigo-500/10">
+                                    <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-1"><%= t('site.details_fee') %></div>
+                                    <div class="text-sm text-slate-800 leading-relaxed"><%- translateField(plan, 'fee') %></div>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 mb-1"><%= t('site.details_qualifications') %></div>
+                                    <div class="text-sm text-slate-800 leading-relaxed"><%- translateField(plan, 'qualification') %></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+        <% } else { %>
+            <p class="text-slate-500"><%= t('site.details_not_found') %></p>
+        <% } %>
+
+        <div class="mt-8">
+            <a href="/programs" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white text-indigo-600 border border-indigo-500/35 font-bold text-sm hover:bg-gradient-to-r hover:from-indigo-600 hover:to-pink-500 hover:text-white hover:border-transparent transition-all">
+                ← <%= t('site.details_back') %>
+            </a>
+        </div>
+    </div>
+</section>
+<% } %>
+
+<%- include('partials/footer') %>

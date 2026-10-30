@@ -1,0 +1,89 @@
+<%- include('partials/head') %>
+
+<!-- Header Banner -->
+<section class="relative bg-cover bg-center py-20 text-white text-center rounded-b-[32px] shadow-xl shadow-indigo-500/15 mb-12 overflow-hidden" style="background-image: url('/images/banner-scholarships.png');">
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-indigo-950/80 to-pink-950/75"></div>
+    <div class="relative z-10 max-w-[1200px] mx-auto px-4">
+        <h1 class="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-white via-indigo-100 to-pink-200 bg-clip-text text-transparent mb-2">
+            <%= th ? 'ทุนการศึกษา' : 'Scholarships' %>
+        </h1>
+        <p class="text-base sm:text-lg text-indigo-100/95">
+            <%= th ? 'ข้อมูลทุนการศึกษาสำหรับนักศึกษาระดับบัณฑิตศึกษา คณะวิศวกรรมศาสตร์' : 'Scholarship information for graduate students at the Faculty of Engineering' %>
+        </p>
+    </div>
+</section>
+
+<!-- Documents Download Card Only -->
+<section class="max-w-4xl mx-auto px-4 sm:px-6 pb-12">
+    <div class="bg-white/95 backdrop-blur-md border border-indigo-500/15 rounded-3xl p-6 sm:p-10 shadow-xl shadow-indigo-500/10 reveal-item">
+        <div class="flex items-center gap-2.5 text-xl sm:text-2xl font-extrabold bg-gradient-to-r from-indigo-950 via-indigo-600 to-pink-600 bg-clip-text text-transparent mb-1">
+            <i class="bi bi-file-earmark-arrow-down text-indigo-600"></i>
+            <span><%= th ? 'เอกสารดาวน์โหลด' : 'Documents' %></span>
+        </div>
+        <p class="text-sm text-slate-500 mb-6">
+            <%= th ? 'แบบฟอร์มและประกาศที่เกี่ยวข้องกับการสมัครทุนการศึกษา' : 'Forms and announcements related to scholarship applications' %>
+        </p>
+
+        <div class="space-y-3.5">
+            <a href="/docs/scholarships/CMUGS_2569_th.pdf" target="_blank" rel="noopener" class="group flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-indigo-500/15 hover:bg-white hover:border-indigo-500 hover:translate-x-1.5 hover:shadow-lg transition-all fx-card">
+                <span class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/15 to-pink-500/15 text-indigo-600 group-hover:from-indigo-600 group-hover:to-pink-500 group-hover:text-white flex items-center justify-center text-xl shrink-0 transition-all">
+                    <i class="bi bi-file-earmark-pdf-fill"></i>
+                </span>
+                <div class="flex-1">
+                    <div class="text-sm sm:text-base font-bold text-slate-900"><%= th ? 'ประกาศมหาวิทยาลัยเชียงใหม่ เรื่อง ทุนบัณฑิตศึกษามหาวิทยาลัยเชียงใหม่ ปีการศึกษา 2569 (ภาษาไทย)' : 'CMU Graduate Scholarship Announcement Academic Year 2026 (Thai Version)' %></div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mt-0.5">PDF • CMUGS_2569_th.pdf</div>
+                </div>
+                <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-indigo-500/10 text-indigo-600 group-hover:bg-gradient-to-r group-hover:from-indigo-600 group-hover:to-pink-500 group-hover:text-white transition-all shrink-0">
+                    <i class="bi bi-download"></i> <%= th ? 'ดาวน์โหลด' : 'Download' %>
+                </span>
+            </a>
+
+            <a href="/docs/scholarships/Announcement_2026_en.pdf" target="_blank" rel="noopener" class="group flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-indigo-500/15 hover:bg-white hover:border-indigo-500 hover:translate-x-1.5 hover:shadow-lg transition-all fx-card">
+                <span class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/15 to-pink-500/15 text-indigo-600 group-hover:from-indigo-600 group-hover:to-pink-500 group-hover:text-white flex items-center justify-center text-xl shrink-0 transition-all">
+                    <i class="bi bi-file-earmark-pdf-fill"></i>
+                </span>
+                <div class="flex-1">
+                    <div class="text-sm sm:text-base font-bold text-slate-900"><%= th ? 'ประกาศทุนบัณฑิตศึกษามหาวิทยาลัยเชียงใหม่ ปีการศึกษา 2569 (ภาษาอังกฤษ - CMU Graduate Scholarship 2026)' : 'Chiang Mai University Announcement: CMU Graduate Scholarship Academic Year 2026 (English Version)' %></div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mt-0.5">PDF • Announcement_2026_en.pdf</div>
+                </div>
+                <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-indigo-500/10 text-indigo-600 group-hover:bg-gradient-to-r group-hover:from-indigo-600 group-hover:to-pink-500 group-hover:text-white transition-all shrink-0">
+                    <i class="bi bi-download"></i> <%= th ? 'ดาวน์โหลด' : 'Download' %>
+                </span>
+            </a>
+
+            <a href="/docs/scholarships/69_tara_th.pdf" target="_blank" rel="noopener" class="group flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-indigo-500/15 hover:bg-white hover:border-indigo-500 hover:translate-x-1.5 hover:shadow-lg transition-all fx-card">
+                <span class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/15 to-pink-500/15 text-indigo-600 group-hover:from-indigo-600 group-hover:to-pink-500 group-hover:text-white flex items-center justify-center text-xl shrink-0 transition-all">
+                    <i class="bi bi-file-earmark-pdf-fill"></i>
+                </span>
+                <div class="flex-1">
+                    <div class="text-sm sm:text-base font-bold text-slate-900"><%= th ? 'ประกาศมหาวิทยาลัยเชียงใหม่ เรื่อง ทุนผู้ช่วยสอนและทุนผู้ช่วยวิจัย (TA/RA) ปีการศึกษา 2569 (ภาษาไทย)' : 'Teaching Assistant and Research Assistant Scholarships (TA/RA) Academic Year 2026 (Thai Version)' %></div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mt-0.5">PDF • 69_tara_th.pdf</div>
+                </div>
+                <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-indigo-500/10 text-indigo-600 group-hover:bg-gradient-to-r group-hover:from-indigo-600 group-hover:to-pink-500 group-hover:text-white transition-all shrink-0">
+                    <i class="bi bi-download"></i> <%= th ? 'ดาวน์โหลด' : 'Download' %>
+                </span>
+            </a>
+
+            <a href="/docs/scholarships/69_tara_en.pdf" target="_blank" rel="noopener" class="group flex items-center gap-4 p-4 sm:p-5 rounded-2xl bg-slate-50 border border-indigo-500/15 hover:bg-white hover:border-indigo-500 hover:translate-x-1.5 hover:shadow-lg transition-all fx-card">
+                <span class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/15 to-pink-500/15 text-indigo-600 group-hover:from-indigo-600 group-hover:to-pink-500 group-hover:text-white flex items-center justify-center text-xl shrink-0 transition-all">
+                    <i class="bi bi-file-earmark-pdf-fill"></i>
+                </span>
+                <div class="flex-1">
+                    <div class="text-sm sm:text-base font-bold text-slate-900"><%= th ? 'ประกาศทุนผู้ช่วยสอนและทุนผู้ช่วยวิจัย (TA/RA) ปีการศึกษา 2569 (ภาษาอังกฤษ - TA/RA Scholarships 2026)' : 'Teaching Assistant and Research Assistant Scholarships (TA/RA) Academic Year 2026 (English Version)' %></div>
+                    <div class="text-xs font-semibold uppercase tracking-wider text-slate-400 mt-0.5">PDF • 69_tara_en.pdf</div>
+                </div>
+                <span class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-indigo-500/10 text-indigo-600 group-hover:bg-gradient-to-r group-hover:from-indigo-600 group-hover:to-pink-500 group-hover:text-white transition-all shrink-0">
+                    <i class="bi bi-download"></i> <%= th ? 'ดาวน์โหลด' : 'Download' %>
+                </span>
+            </a>
+        </div>
+
+        <div class="mt-8">
+            <a href="/" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white text-indigo-600 border border-indigo-500/35 font-bold text-sm hover:bg-gradient-to-r hover:from-indigo-600 hover:to-pink-500 hover:text-white hover:border-transparent transition-all">
+                ← <%= th ? 'กลับไปหน้าแรก' : 'Back to Home' %>
+            </a>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

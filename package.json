@@ -1,0 +1,13 @@
+{
+  "name": "cmu-eng-graduate-node",
+  "version": "1.0.0",
+  "description": "CMU Engineering Graduate Studies Website (Pure Node.js + Tailwind CSS CDN)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
