@@ -44,7 +44,7 @@
                                 <div class="flex items-center justify-between px-1">
                                     <div>
                                         <div class="font-bold text-white text-sm"><%= th ? 'คณะวิศวกรรมศาสตร์ มช.' : 'Faculty of Engineering, CMU' %></div>
-                                        <div class="text-xs text-indigo-200"><%= programCount %> <%= th ? 'หลักสูตร • 10 สาขาวิชา' : 'Programs • 10 Disciplines' %></div>
+                                        <div class="text-xs text-indigo-200"><%= programCount %> <%= th ? 'สาขาวิชาต่างๆ ' : 'Programs' %></div>
                                     </div>
                                     <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-indigo-600 to-pink-500 text-white">ADMISSIONS 2026</span>
                                 </div>
@@ -65,11 +65,11 @@
                                 <span><%= th ? 'หมวดหลักสูตรบัณฑิตศึกษา' : 'GRADUATE PROGRAMS' %></span>
                             </div>
                             <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight bg-gradient-to-r from-white via-indigo-100 to-pink-200 bg-clip-text text-transparent mb-4">
-                                <%= th ? '23 หลักสูตร ป.โท และ ป.เอก ครอบคลุม 10 สาขาวิชา' : '23 Master\'s & Doctoral Programs Across 10 Majors' %>
+                                <%= th ? 'หลักสูตร ป.โท และ ป.เอก ' : ' Master\'s & Doctoral Programs ' %>
                             </h2>
                             <p class="text-base sm:text-lg text-white/85 max-w-xl mb-7 leading-relaxed">
                                 <%= th
-                                    ? 'เลือกเรียนได้ทั้งแผนปกติ (จันทร์–ศุกร์) และแผนพิเศษ (เสาร์–อาทิตย์) พร้อมหลักสูตรนานาชาติและสหวิทยาการที่ตอบโจทย์อนาคต'
+                                    ? 'เลือกเรียนได้ทั้งแผนปกติ (จันทร์–ศุกร์) และแผนพิเศษ (เสาร์–อาทิตย์) ตอบโจทย์อนาคต'
                                     : 'Flexible Regular (Weekday) and Weekend study plans designed for researchers, innovators, and working professionals.' %>
                             </p>
                             <a href="/programs" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-500/40 hover:-translate-y-1 transition-all">
@@ -180,7 +180,7 @@
                 </button>
                 <button type="button" class="hero-tab-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border transition-all text-left bg-slate-900/65 text-white/80 border-white/20 hover:bg-white hover:text-slate-900" data-target="1">
                     <span class="w-8 h-8 rounded-xl bg-indigo-500/25 text-indigo-200 flex items-center justify-center shrink-0"><i class="bi bi-mortarboard-fill"></i></span>
-                    <span class="text-xs font-bold truncate"><%= th ? '23 หลักสูตร 10 สาขาวิชา' : '23 Programs & 10 Majors' %></span>
+                    <span class="text-xs font-bold truncate"><%= th ? ' หลักสูตร / สาขาวิชา' : 'Programs &  Majors' %></span>
                 </button>
                 <button type="button" class="hero-tab-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border transition-all text-left bg-slate-900/65 text-white/80 border-white/20 hover:bg-white hover:text-slate-900" data-target="2">
                     <span class="w-8 h-8 rounded-xl bg-indigo-500/25 text-indigo-200 flex items-center justify-center shrink-0"><i class="bi bi-journal-code"></i></span>
