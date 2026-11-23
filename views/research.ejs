@@ -1,69 +1,56 @@
 <%- include('partials/head') %>
 
-<!-- Hero -->
-<section class="relative bg-cover bg-center py-16 text-white text-center rounded-b-[32px] shadow-xl shadow-indigo-500/15 overflow-hidden" style="background-image: url('/images/banner-research.png');">
-    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-indigo-950/80 to-pink-950/75"></div>
-    <div class="relative z-10 max-w-[1200px] mx-auto px-4">
-        <nav aria-label="breadcrumb" class="mb-3">
-            <ol id="research-breadcrumb" class="flex items-center justify-center gap-2 text-xs sm:text-sm text-white/75 flex-wrap">
-                <li><a href="/" class="text-white hover:underline"><%= t('site.nav_home') %></a></li>
-                <li>/</li>
-                <li class="text-indigo-200 font-semibold"><%= t('site.nav_research') %></li>
-            </ol>
-        </nav>
-
-        <h1 class="text-3xl sm:text-4xl font-extrabold bg-gradient-to-r from-white via-indigo-100 to-pink-200 bg-clip-text text-transparent mb-2">
-            <%= t('site.research_title') %>
-        </h1>
-        <p class="text-sm sm:text-base text-indigo-100/95 mb-6"><%= t('site.research_subtitle') %></p>
-
-        <!-- <div class="inline-flex flex-wrap justify-center gap-10 bg-slate-950/55 backdrop-blur-md border border-white/25 px-9 py-3.5 rounded-2xl">
-            <div>
-                <span class="block text-2xl font-extrabold text-indigo-300"><%= totalCount.toLocaleString() %></span>
-                <span class="text-xs text-white/90"><%= t('site.research_total_theses') %></span>
+<!-- ================= 1. MODERN BENTO HEADER ================= -->
+<section id="research-hero-banner" class="pt-4 pb-6 transition-all duration-300">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div class="bento-card rounded-[32px] p-6 sm:p-8 relative overflow-hidden reveal-item">
+            <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-indigo-600/10 blur-3xl pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                    <nav aria-label="breadcrumb" class="mb-2.5">
+                        <ol id="research-breadcrumb" class="flex items-center gap-2 text-xs font-bold text-slate-400 flex-wrap">
+                            <li><a href="/" class="text-slate-500 hover:text-indigo-600"><%= t('site.nav_home') %></a></li>
+                            <li>/</li>
+                            <li class="text-indigo-600"><%= t('site.nav_research') %></li>
+                        </ol>
+                    </nav>
+                    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-1">
+                        <%= t('site.research_title') %>
+                    </h1>
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium"><%= t('site.research_subtitle') %></p>
+                </div>
             </div>
-            <div>
-                <span class="block text-2xl font-extrabold text-indigo-300"><%= categories.length %></span>
-                <span class="text-xs text-white/90"><%= t('site.research_categories') %></span>
-            </div>
-        </div> -->
+        </div>
     </div>
 </section>
 
-<!-- Main Container -->
+<!-- ================= 2. MAIN INTERACTIVE CONTAINER ================= -->
 <section class="max-w-[1200px] mx-auto px-4 sm:px-6 pb-12">
 
-    <!-- Auto Note -->
-    <!-- <div class="bg-white/95 border border-indigo-500/15 border-l-4 border-l-indigo-600 rounded-2xl p-4 my-6 text-xs sm:text-sm text-slate-600 flex items-start gap-2.5 shadow-sm reveal-item">
-        <i class="bi bi-info-circle text-indigo-600 mt-0.5"></i>
-        <span><%= t('site.research_note_auto') %></span>
-    </div> -->
-
-    <!-- Main Interactive Content -->
     <div id="view-main" style="display:none;">
 
-        <!-- 2-Level Keyword Box -->
-        <div class="bg-white/95 backdrop-blur-md border border-indigo-500/15 rounded-3xl p-6 mb-6 shadow-md reveal-item mt-2">
-            <div class="flex items-center justify-between gap-3 flex-wrap mb-3">
-                <h3 class="text-lg font-extrabold bg-gradient-to-r from-indigo-950 via-indigo-600 to-pink-600 bg-clip-text text-transparent flex items-center gap-2">
-                    <i class="bi bi-tags-fill text-indigo-600"></i>
+        <!-- 2-Level Keyword Bento Console -->
+        <div class="bento-card rounded-3xl p-6 mb-7 reveal-item">
+            <div class="flex items-center justify-between gap-3 flex-wrap mb-4 pb-3 border-b border-slate-100">
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm"><i class="bi bi-tags-fill"></i></span>
                     <span><%= t('site.research_trending_title') %></span>
                 </h3>
-                <button type="button" id="btn-clear-keywords" style="display:none;" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white text-indigo-600 border border-indigo-500/25 text-xs font-bold hover:bg-gradient-to-r hover:from-indigo-600 hover:to-pink-500 hover:text-white transition-all">
+                <button type="button" id="btn-clear-keywords" style="display:none;" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200/70 text-xs font-extrabold hover:bg-indigo-600 hover:text-white transition-all">
                     <i class="bi bi-x-circle"></i> <%= t('site.research_back_to_categories') %>
                 </button>
             </div>
 
             <!-- Level 1 -->
-            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-1.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2.5 flex items-center gap-1.5">
                 <i class="bi bi-1-circle-fill text-indigo-600"></i>
                 <span><%= t('site.research_level1_label') %></span>
             </div>
-            <div id="kw-level1-bar" class="flex flex-wrap gap-2.5"></div>
+            <div id="kw-level1-bar" class="flex flex-wrap gap-2"></div>
 
             <!-- Level 2 -->
-            <div id="kw-level2-wrap" style="display:none;" class="mt-4 pt-4 border-t border-dashed border-indigo-500/20">
-                <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5 flex items-center gap-1.5">
+            <div id="kw-level2-wrap" style="display:none;" class="mt-4 pt-4 border-t border-dashed border-indigo-200/70">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-2.5 flex items-center gap-1.5">
                     <i class="bi bi-2-circle-fill text-indigo-600"></i>
                     <span><%= t('site.research_level2_label') %></span>
                 </div>
@@ -71,20 +58,19 @@
             </div>
         </div>
 
-        <!-- Active Filter Title -->
-        <div class="flex items-center justify-between gap-3 flex-wrap mb-3.5">
-            <h2 id="current-cat-title" class="text-xl font-extrabold text-slate-900 flex items-center gap-2 flex-wrap"></h2>
-        </div>
-
-        <!-- Search & Sort Toolbar -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-5 border-b border-indigo-500/15">
-            <div class="flex items-center gap-2 bg-white border border-indigo-500/20 rounded-full px-4 py-2 flex-1 max-w-md focus-within:border-indigo-500 focus-within:ring-4 focus-within:ring-indigo-500/10 transition-all">
-                <i class="bi bi-search text-indigo-600"></i>
-                <input type="text" id="thesis-search" placeholder="<%= t('site.research_search_placeholder') %>" class="bg-transparent flex-1 text-sm text-slate-800 focus:outline-none">
+        <!-- Unified Command Toolbar: Active Category + Search + Sort -->
+        <div class="bento-card rounded-2xl p-4 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-center gap-3 flex-wrap">
+                <h2 id="current-cat-title" class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2 flex-wrap"></h2>
+                <span id="result-count-label" class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-extrabold whitespace-nowrap shadow-sm"></span>
             </div>
-            <div class="flex items-center justify-between sm:justify-end gap-3 flex-wrap">
-                <span id="result-count-label" class="text-xs sm:text-sm font-bold text-indigo-600 whitespace-nowrap"></span>
-                <select id="sort-select" class="px-4 py-2 border border-indigo-500/20 rounded-full text-xs sm:text-sm text-slate-700 bg-white focus:outline-none focus:border-indigo-500">
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1 lg:max-w-xl justify-end">
+                <div class="flex items-center gap-2.5 bg-slate-50/90 border border-slate-200/90 rounded-xl px-3.5 py-2 flex-1 focus-within:bg-white focus-within:border-indigo-600 focus-within:ring-4 focus-within:ring-indigo-500/10 transition-all">
+                    <i class="bi bi-search text-indigo-600"></i>
+                    <input type="text" id="thesis-search" placeholder="<%= t('site.research_search_programs_placeholder') || t('site.research_search_placeholder') %>" class="bg-transparent flex-1 text-sm text-slate-800 placeholder-slate-400 focus:outline-none font-medium">
+                </div>
+                <select id="sort-select" class="px-3.5 py-2 border border-slate-200/90 rounded-xl text-xs sm:text-sm font-bold text-slate-700 bg-slate-50/90 focus:bg-white focus:outline-none focus:border-indigo-600">
                     <option value="th_asc"><%= t('site.research_sort_th_asc') %></option>
                     <option value="th_desc"><%= t('site.research_sort_th_desc') %></option>
                     <option value="en_asc"><%= t('site.research_sort_en_asc') %></option>
@@ -93,53 +79,64 @@
             </div>
         </div>
 
-        <!-- Thesis List -->
-        <div id="thesis-list" class="space-y-3.5 mb-7"></div>
-
-        <!-- Empty State -->
-        <div id="empty-state" style="display:none;" class="text-center py-16 text-slate-400">
-            <i class="bi bi-search text-5xl block mb-3 text-slate-300"></i>
-            <p><%= t('site.research_no_results') %></p>
+        <!-- ================= CASCADING ACCORDION VIEW ================= -->
+        <div class="mb-4 flex items-center justify-between gap-3 px-1">
+            <div>
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                    <i class="bi bi-diagram-3-fill text-indigo-600"></i>
+                    <span><%= t('site.research_all_programs') || 'หลักสูตรทั้งหมด' %></span>
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">
+                    <%= th ? 'คลิกที่แถบหลักสูตรเพื่อคลี่ดูหัวข้องานวิจัยและวิทยานิพนธ์ของสาขานั้น' : 'Click on a program to expand and explore its theses and research topics' %>
+                </p>
+            </div>
+            <button type="button" id="btn-collapse-all" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 px-3 py-1.5 rounded-lg hover:bg-indigo-50 transition-colors">
+                <i class="bi bi-arrows-collapse"></i> <span><%= th ? 'ย่อทั้งหมด' : 'Collapse All' %></span>
+            </button>
         </div>
 
-        <!-- Pagination -->
-        <div id="pagination-bar" class="flex items-center justify-center gap-1.5 flex-wrap my-8"></div>
+        <!-- Cascading Container (Rows populated via JS) -->
+        <div id="cascading-list" class="space-y-3 mb-8"></div>
+
+        <!-- Empty State (No Major / Theses Match) -->
+        <div id="empty-state" style="display:none;" class="text-center py-16 bento-card rounded-3xl text-slate-400">
+            <i class="bi bi-search text-4xl block mb-3 text-indigo-300"></i>
+            <p class="font-bold"><%= t('site.research_no_results') %></p>
+        </div>
+
     </div>
 
     <!-- Loading Box -->
     <div id="view-loading" class="text-center py-16 text-slate-400">
         <div class="inline-block w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
-        <p class="mt-3 text-sm">Loading...</p>
+        <p class="mt-3 text-sm font-medium">Loading...</p>
     </div>
 
 </section>
 
 <!-- Tailwind Modal: Thesis Detail -->
 <div id="thesisModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
-    <div class="bg-white rounded-3xl border border-indigo-500/20 shadow-2xl max-w-2xl w-full overflow-hidden animate-[fadeIn_0.2s_ease]">
-        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
-            <span id="modal-cat-badge" class="inline-block bg-indigo-500/10 text-indigo-600 px-3.5 py-1 rounded-full text-xs font-bold"></span>
-            <button type="button" id="modal-close-x" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center">✕</button>
+    <div class="bg-white rounded-3xl border border-indigo-200/80 shadow-2xl max-w-2xl w-full overflow-hidden">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-indigo-50/50">
+            <span id="modal-cat-badge" class="inline-block bg-indigo-600 text-white px-3.5 py-1 rounded-full text-xs font-extrabold shadow-sm"></span>
+            <button type="button" id="modal-close-x" class="w-8 h-8 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 flex items-center justify-center transition-colors">✕</button>
         </div>
-        <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
-            <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1"><%= t('site.research_modal_title_th') %></div>
-                <div id="modal-title-th" class="text-base font-bold text-slate-900 leading-relaxed"></div>
+        <div class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+            <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/70">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-600 mb-1"><%= t('site.research_modal_title_th') %></div>
+                <div id="modal-title-th" class="text-base font-extrabold text-slate-900 leading-relaxed"></div>
             </div>
-            <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1"><%= t('site.research_modal_title_en') %></div>
+            <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/70">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 mb-1"><%= t('site.research_modal_title_en') %></div>
                 <div id="modal-title-en" class="text-sm italic text-slate-600 leading-relaxed"></div>
             </div>
-            <div>
-                <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2"><%= t('site.research_modal_advisor') %></div>
+            <div class="p-4 rounded-2xl bg-indigo-50/50 border border-indigo-200/60">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 mb-2"><%= t('site.research_modal_major') || t('site.research_modal_advisor') %></div>
                 <div id="modal-advisors" class="flex flex-wrap gap-2"></div>
             </div>
         </div>
         <div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-100 bg-slate-50/60">
-            <button type="button" id="modal-back-btn" class="px-5 py-2 rounded-full border border-indigo-600 text-indigo-600 bg-white text-xs sm:text-sm font-bold hover:bg-indigo-50 transition-colors">
-                <i class="bi bi-funnel"></i> <%= t('site.research_modal_back') %>
-            </button>
-            <button type="button" id="modal-close-btn" class="px-6 py-2 rounded-full bg-gradient-to-r from-indigo-600 to-pink-500 text-white text-xs sm:text-sm font-bold shadow-md hover:opacity-95">
+            <button type="button" id="modal-close-btn" class="px-6 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
                 <%= t('site.research_modal_close') %>
             </button>
         </div>
@@ -157,16 +154,146 @@
         resultsUnit: <%- JSON.stringify(t('site.research_results_count')) %>,
         navHome: <%- JSON.stringify(t('site.nav_home')) %>,
         navResearch: <%- JSON.stringify(t('site.nav_research')) %>,
+        allPrograms: <%- JSON.stringify(t('site.research_all_programs') || 'หลักสูตรทั้งหมด') %>,
+        programsUnit: <%- JSON.stringify(t('site.research_programs_count') || 'หลักสูตร') %>,
+        exploreTheses: <%- JSON.stringify(t('site.research_explore_theses') || 'คลิกดูหัวข้องานวิจัย') %>,
+        programInfo: <%- JSON.stringify(t('site.research_program_info') || 'ข้อมูลหลักสูตร') %>,
+        thesesUnit: <%- JSON.stringify(t('site.research_theses_unit') || 'เรื่อง') %>,
+        backToPrograms: <%- JSON.stringify(t('site.research_back_to_programs') || '← ดูทุกหลักสูตร') %>,
     };
 
-    const PAGE_SIZE = 20;
+    const PAGE_SIZE = 15;
+
+    // Master list of 12 academic majors in CMU Engineering
+    const DEPARTMENTS = [
+        {
+            key: 'วิศวกรรมไฟฟ้า',
+            name_th: 'สาขาวิชาวิศวกรรมไฟฟ้า',
+            name_en: 'Electrical Engineering',
+            dept_th: 'ภาควิชาวิศวกรรมไฟฟ้า',
+            dept_en: 'Department of Electrical Engineering',
+            code: 'electrical_engineering_meng',
+            icon: 'bi-lightning-charge-fill',
+            sampleTags: ['EV', 'Smart Grid', 'Power Electronics', 'Wireless', 'Semiconductor']
+        },
+        {
+            key: 'วิศวกรรมคอมพิวเตอร์',
+            name_th: 'สาขาวิชาวิศวกรรมคอมพิวเตอร์',
+            name_en: 'Computer Engineering',
+            dept_th: 'ภาควิชาวิศวกรรมคอมพิวเตอร์',
+            dept_en: 'Department of Computer Engineering',
+            code: 'computer_engineering_meng',
+            icon: 'bi-cpu-fill',
+            sampleTags: ['AI & ML', 'Deep Learning', 'IoT', 'Software & Cloud']
+        },
+        {
+            key: 'วิทยาการข้อมูล',
+            name_th: 'สาขาวิชาวิทยาการข้อมูล',
+            name_en: 'Data Science',
+            dept_th: 'ศูนย์การศึกษาสหวิทยาการ',
+            dept_en: 'Interdisciplinary Studies Center',
+            code: 'data_science_meng',
+            icon: 'bi-bar-chart-steps',
+            sampleTags: ['Big Data', 'Predictive AI', 'Data Analytics', 'NLP']
+        },
+        {
+            key: 'วิศวกรรมโยธา',
+            name_th: 'สาขาวิชาวิศวกรรมโยธา',
+            name_en: 'Civil Engineering',
+            dept_th: 'ภาควิชาวิศวกรรมโยธา',
+            dept_en: 'Department of Civil Engineering',
+            code: 'civil_engineering_meng',
+            icon: 'bi-building-fill',
+            sampleTags: ['Structural Eng', 'Concrete', 'Geotechnical', 'BIM']
+        },
+        {
+            key: 'วิศวกรรมเครื่องกล',
+            name_th: 'สาขาวิชาวิศวกรรมเครื่องกล',
+            name_en: 'Mechanical Engineering',
+            dept_th: 'ภาควิชาวิศวกรรมเครื่องกล',
+            dept_en: 'Department of Mechanical Engineering',
+            code: 'me_master',
+            icon: 'bi-gear-wide-connected',
+            sampleTags: ['Robotics', 'Thermodynamics', 'CFD', 'Automotive']
+        },
+        {
+            key: 'วิศวกรรมอุตสาหการ',
+            name_th: 'สาขาวิชาวิศวกรรมอุตสาหการ',
+            name_en: 'Industrial Engineering',
+            dept_th: 'ภาควิชาวิศวกรรมอุตสาหการ',
+            dept_en: 'Department of Industrial Engineering',
+            code: 'industial_engineering_master',
+            icon: 'bi-tools',
+            sampleTags: ['Quality Control', 'Optimization', 'Supply Chain', 'Lean']
+        },
+        {
+            key: 'วิศวกรรมสิ่งแวดล้อม',
+            name_th: 'สาขาวิชาวิศวกรรมสิ่งแวดล้อม',
+            name_en: 'Environmental Engineering',
+            dept_th: 'ภาควิชาวิศวกรรมสิ่งแวดล้อม',
+            dept_en: 'Department of Environmental Engineering',
+            code: 'env_ms',
+            icon: 'bi-tree-fill',
+            sampleTags: ['Water Treatment', 'Air Pollution', 'PM2.5', 'Wastewater']
+        },
+        {
+            key: 'วิศวกรรมเหมืองแร่',
+            name_th: 'สาขาวิชาวิศวกรรมเหมืองแร่และปิโตรเลียม',
+            name_en: 'Mining and Petroleum Engineering',
+            dept_th: 'ภาควิชาวิศวกรรมเหมืองแร่และปิโตรเลียม',
+            dept_en: 'Department of Mining and Petroleum Engineering',
+            code: 'geo_resource_engineering_meng',
+            icon: 'bi-gem',
+            sampleTags: ['Georesources', 'Mineral Processing', 'Rock Mechanics']
+        },
+        {
+            key: 'วิศวกรรมพลังงาน',
+            name_th: 'สาขาวิชาวิศวกรรมพลังงาน',
+            name_en: 'Energy Engineering',
+            dept_th: 'ภาควิชาวิศวกรรมเครื่องกล',
+            dept_en: 'Department of Mechanical Engineering',
+            code: 'energy_master',
+            icon: 'bi-sun-fill',
+            sampleTags: ['Solar Energy', 'Biomass', 'Renewable Energy', 'Efficiency']
+        },
+        {
+            key: 'วิศวกรรมเกษตร',
+            name_th: 'สาขาวิชาวิศวกรรมเกษตร',
+            name_en: 'Agricultural Engineering',
+            dept_th: 'ภาควิชาวิศวกรรมเครื่องกล',
+            dept_en: 'Department of Mechanical Engineering',
+            code: 'agricultural_engineering_meng',
+            icon: 'bi-flower1',
+            sampleTags: ['Smart Farming', 'Agricultural Machinery', 'Drying System']
+        },
+        {
+            key: 'วิศวกรรมโลจิสติกส์และการจัดการโซ่อุปทาน',
+            name_th: 'สาขาวิชาวิศวกรรมโลจิสติกส์และการจัดการโซ่อุปทาน',
+            name_en: 'Logistics and Supply Chain Management',
+            dept_th: 'ภาควิชาวิศวกรรมอุตสาหการ',
+            dept_en: 'Department of Industrial Engineering',
+            code: 'logging_engineering_meng',
+            icon: 'bi-box-seam-fill',
+            sampleTags: ['Warehouse', 'Routing Optimization', 'Inventory']
+        },
+        {
+            key: 'วิศวกรรมเทคโนโลยีพลาสมาและระบบกลไฟฟ้าจุลภาค',
+            name_th: 'สาขาวิชาวิศวกรรมเทคโนโลยีพลาสมาและระบบกลไฟฟ้าจุลภาค',
+            name_en: 'Plasma Technology and MEMS Engineering',
+            dept_th: 'ศูนย์การศึกษาสหวิทยาการ',
+            dept_en: 'Interdisciplinary Studies Center',
+            code: 'plasma_microelectromechanical_systems_engineering_meng',
+            icon: 'bi-radioactive',
+            sampleTags: ['Plasma Physics', 'MEMS', 'Nanotechnology', 'Thin Film']
+        }
+    ];
 
     let CATEGORIES = [];
     let THESES = [];
-    let TEACHERS = {};
     let currentCat = null;
     let currentSub = null;
-    let currentPage = 1;
+    let expandedMajor = null; // String of currently expanded major, or null
+    let majorPages = {};     // Map of majorKey -> currentPage
     let currentSort = 'th_asc';
     let currentSearch = '';
     let selectedThesis = null;
@@ -178,13 +305,13 @@
     const elKwLevel2Bar = document.getElementById('kw-level2-bar');
     const elBtnClearKeywords = document.getElementById('btn-clear-keywords');
     const elCurrentCatTitle = document.getElementById('current-cat-title');
-    const elThesisList = document.getElementById('thesis-list');
-    const elEmptyState = document.getElementById('empty-state');
-    const elPaginationBar = document.getElementById('pagination-bar');
-    const elSearch = document.getElementById('thesis-search');
-    const elSort = document.getElementById('sort-select');
     const elResultCount = document.getElementById('result-count-label');
     const elBreadcrumb = document.getElementById('research-breadcrumb');
+    const elSearch = document.getElementById('thesis-search');
+    const elSort = document.getElementById('sort-select');
+    const elCascadingList = document.getElementById('cascading-list');
+    const elEmptyState = document.getElementById('empty-state');
+    const elBtnCollapseAll = document.getElementById('btn-collapse-all');
 
     const DEFAULT_ICONS = [
         'bi-robot', 'bi-lightning-charge', 'bi-sun', 'bi-cpu',
@@ -215,14 +342,12 @@
 
     async function loadData() {
         try {
-            const [catRes, thesesRes, teachersRes] = await Promise.all([
+            const [catRes, thesesRes] = await Promise.all([
                 fetch('/data/categories.json'),
-                fetch('/data/theses.json'),
-                fetch('/data/teachers.json')
+                fetch('/data/theses.json')
             ]);
             CATEGORIES = await catRes.json();
             THESES = await thesesRes.json();
-            TEACHERS = teachersRes.ok ? await teachersRes.json() : {};
             elLoading.style.display = 'none';
             elViewMain.style.display = '';
             renderAll();
@@ -232,35 +357,8 @@
         }
     }
 
-    function inferFallbackMajor(t) {
-        const m = t.main_cat;
-        const s = t.sub_cat;
-        if (m === 'AI') {
-            if (s === 'Big Data' || s === 'Machine Learning' || s === 'พยากรณ์') {
-                return LOCALE === 'th' ? 'วิทยาการข้อมูล' : 'Data Science';
-            }
-            return LOCALE === 'th' ? 'วิศวกรรมคอมพิวเตอร์' : 'Computer Engineering';
-        }
-        const map = {
-            'ซอฟต์แวร์': ['วิศวกรรมคอมพิวเตอร์', 'Computer Engineering'],
-            'หุ่นยนต์': ['วิศวกรรมคอมพิวเตอร์', 'Computer Engineering'],
-            'การแพทย์': ['วิศวกรรมคอมพิวเตอร์', 'Computer Engineering'],
-            'พลังงาน': ['วิศวกรรมพลังงาน', 'Energy Engineering'],
-            'สิ่งแวดล้อม': ['วิศวกรรมสิ่งแวดล้อม', 'Environmental Engineering'],
-            'โรงงาน': ['วิศวกรรมอุตสาหการ', 'Industrial Engineering'],
-            'โลจิสติกส์': ['วิศวกรรมโลจิสติกส์และการจัดการโซ่อุปทาน', 'Logistics and Supply Chain Management Engineering'],
-            'ก่อสร้าง': ['วิศวกรรมโยธา', 'Civil Engineering'],
-            'ไฟฟ้า': ['วิศวกรรมไฟฟ้า', 'Electrical Engineering'],
-            'ยานยนต์': ['วิศวกรรมเครื่องกล', 'Mechanical Engineering'],
-            'เหมืองแร่': ['วิศวกรรมเหมืองแร่', 'Mining Engineering'],
-            'เกษตร': ['วิศวกรรมเกษตร', 'Agricultural Engineering'],
-        };
-        const pair = map[m] || ['วิศวกรรมเครื่องกล', 'Mechanical Engineering'];
-        return LOCALE === 'th' ? pair[0] : pair[1];
-    }
-
     function getProgramUrl(majorName = '') {
-        const m = majorName.toLowerCase();
+        const m = (majorName || '').toLowerCase();
         if (m.includes('พลาสมา') || m.includes('plasma')) return '/programs/plasma_microelectromechanical_systems_engineering_meng';
         if (m.includes('บริหารการก่อสร้าง') || m.includes('cm eng')) return '/programs/construction_engineering_meng';
         if (m.includes('โยธา') || m.includes('civil') || m.includes('cevil')) return '/programs/civil_engineering_meng';
@@ -284,18 +382,7 @@
         if (directMajor) {
             return [...new Set(directMajor.split(',').map(s => s.trim()).filter(Boolean))];
         }
-        const majors = new Set();
-        (t.advisors || []).forEach(code => {
-            const info = TEACHERS[code];
-            if (info) {
-                const mName = LOCALE === 'th' ? (info.major || info.major_en) : (info.major_en || info.major);
-                if (mName) majors.add(mName);
-            }
-        });
-        if (majors.size === 0) {
-            majors.add(inferFallbackMajor(t));
-        }
-        return [...majors];
+        return ['วิศวกรรมเครื่องกล'];
     }
 
     function catName(cat) {
@@ -311,46 +398,91 @@
         return LOCALE === 'th' ? (t.sub_cat || t.sub_cat_en) : (t.sub_cat_en || t.sub_cat);
     }
 
+    function updateHeroBannerVisibility() {
+        const elHeroBanner = document.getElementById('research-hero-banner');
+        if (!elHeroBanner) return;
+        const isSearchingOrFiltered = Boolean(currentSearch.trim() || currentCat || expandedMajor);
+        if (isSearchingOrFiltered) {
+            elHeroBanner.style.display = 'none';
+        } else {
+            elHeroBanner.style.display = '';
+        }
+    }
+
     function renderAll() {
+        updateHeroBannerVisibility();
         renderBreadcrumb();
         renderLevel1Bar();
         renderLevel2Bar();
-        renderList();
+        renderActiveTitle();
+        renderCascadingList();
     }
 
     function renderBreadcrumb() {
-        let html = `<li><a href="/" class="text-white hover:underline">${escapeHtml(I18N.navHome)}</a></li><li>/</li>`;
-        if (!currentCat) {
-            html += `<li class="text-indigo-200 font-semibold">${escapeHtml(I18N.navResearch)}</li>`;
+        let html = `<li><a href="/" class="text-slate-500 hover:text-indigo-600">${escapeHtml(I18N.navHome)}</a></li><li>/</li>`;
+        
+        if (!currentCat && !expandedMajor) {
+            html += `<li class="text-indigo-600">${escapeHtml(I18N.navResearch)}</li>`;
         } else {
-            const cat = CATEGORIES.find(c => c.key === currentCat);
-            html += `<li><a href="#" id="crumb-research" class="text-white hover:underline">${escapeHtml(I18N.navResearch)}</a></li><li>/</li>`;
-            if (!currentSub) {
-                html += `<li class="text-indigo-200 font-semibold">${escapeHtml(cat ? catName(cat) : '')}</li>`;
-            } else {
-                const sub = cat ? cat.subcategories.find(s => s.key === currentSub) : null;
-                html += `<li><a href="#" id="crumb-cat" class="text-white hover:underline">${escapeHtml(cat ? catName(cat) : '')}</a></li><li>/</li>`;
-                html += `<li class="text-indigo-200 font-semibold">${escapeHtml(sub ? subName(sub) : '')}</li>`;
+            html += `<li><a href="#" id="crumb-research" class="text-slate-500 hover:text-indigo-600">${escapeHtml(I18N.navResearch)}</a></li><li>/</li>`;
+
+            if (currentCat) {
+                const cat = CATEGORIES.find(c => c.key === currentCat);
+                if (!currentSub && !expandedMajor) {
+                    html += `<li class="text-indigo-600">${escapeHtml(cat ? catName(cat) : '')}</li>`;
+                } else {
+                    html += `<li><a href="#" id="crumb-cat" class="text-slate-500 hover:text-indigo-600">${escapeHtml(cat ? catName(cat) : '')}</a></li><li>/</li>`;
+                    if (currentSub) {
+                        const sub = cat ? cat.subcategories.find(s => s.key === currentSub) : null;
+                        if (!expandedMajor) {
+                            html += `<li class="text-indigo-600">${escapeHtml(sub ? subName(sub) : '')}</li>`;
+                        } else {
+                            html += `<li><a href="#" id="crumb-sub" class="text-slate-500 hover:text-indigo-600">${escapeHtml(sub ? subName(sub) : '')}</a></li><li>/</li>`;
+                        }
+                    }
+                }
+            }
+
+            if (expandedMajor) {
+                const dept = DEPARTMENTS.find(d => d.key === expandedMajor);
+                const title = dept ? (LOCALE === 'th' ? dept.name_th : dept.name_en) : expandedMajor;
+                html += `<li class="text-indigo-600 font-black">${escapeHtml(title)}</li>`;
             }
         }
         elBreadcrumb.innerHTML = html;
 
         const crumbResearch = document.getElementById('crumb-research');
-        if (crumbResearch) crumbResearch.addEventListener('click', e => { e.preventDefault(); selectLevel1(null); });
+        if (crumbResearch) crumbResearch.addEventListener('click', e => {
+            e.preventDefault();
+            expandedMajor = null;
+            selectLevel1(null);
+        });
+
         const crumbCat = document.getElementById('crumb-cat');
-        if (crumbCat) crumbCat.addEventListener('click', e => { e.preventDefault(); selectLevel2(null); });
+        if (crumbCat) crumbCat.addEventListener('click', e => {
+            e.preventDefault();
+            expandedMajor = null;
+            selectLevel2(null);
+        });
+
+        const crumbSub = document.getElementById('crumb-sub');
+        if (crumbSub) crumbSub.addEventListener('click', e => {
+            e.preventDefault();
+            expandedMajor = null;
+            renderAll();
+        });
     }
 
     function pillL1Class(active) {
         return active
-            ? 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white shadow-md shadow-indigo-500/30 transition-all'
-            : 'inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-800 border border-indigo-500/20 hover:border-indigo-500 hover:text-indigo-600 hover:-translate-y-0.5 transition-all';
+            ? 'inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow-md shadow-indigo-600/25 transition-all'
+            : 'inline-flex items-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-50/90 text-slate-700 border border-slate-200/80 hover:border-indigo-400 hover:bg-white hover:text-indigo-600 transition-all';
     }
 
     function pillL2Class(active) {
         return active
-            ? 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-sm transition-all'
-            : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-slate-600 border border-indigo-500/20 hover:border-indigo-500 hover:text-indigo-600 transition-all';
+            ? 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition-all'
+            : 'inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-slate-600 border border-slate-200/80 hover:border-indigo-400 hover:text-indigo-600 transition-all';
     }
 
     function renderLevel1Bar() {
@@ -364,7 +496,7 @@
         allBtn.innerHTML = `
             <i class="bi bi-grid-fill ${isAll ? 'text-white' : 'text-indigo-600'}"></i>
             <span>${escapeHtml(I18N.allCat)}</span>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isAll ? 'bg-white/25 text-white' : 'bg-indigo-500/10 text-indigo-600'}">${totalCount.toLocaleString()}</span>
+            <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold ${isAll ? 'bg-white/20 text-white' : 'bg-indigo-50 text-indigo-600'}">${totalCount.toLocaleString()}</span>
         `;
         allBtn.addEventListener('click', () => selectLevel1(null));
         elKwLevel1Bar.appendChild(allBtn);
@@ -378,7 +510,7 @@
             btn.innerHTML = `
                 <i class="bi ${escapeHtml(icon)} ${isActive ? 'text-white' : 'text-indigo-600'}"></i>
                 <span>${escapeHtml(catName(cat))}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${isActive ? 'bg-white/25 text-white' : 'bg-indigo-500/10 text-indigo-600'}">${cat.count.toLocaleString()}</span>
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold ${isActive ? 'bg-white/20 text-white' : 'bg-indigo-50 text-indigo-600'}">${cat.count.toLocaleString()}</span>
             `;
             btn.addEventListener('click', () => selectLevel1(cat.key));
             elKwLevel1Bar.appendChild(btn);
@@ -423,21 +555,26 @@
     function selectLevel1(catKey) {
         currentCat = (currentCat === catKey && currentSub === null) ? null : catKey;
         currentSub = null;
-        currentPage = 1;
         renderAll();
     }
 
     function selectLevel2(subKey) {
         currentSub = subKey;
-        currentPage = 1;
-        renderBreadcrumb();
-        renderLevel2Bar();
-        renderList();
+        renderAll();
     }
 
-    function getFilteredTheses() {
+    function getFilteredTheses(restrictMajor = null) {
         const q = currentSearch.trim().toLowerCase();
+        const targetMajor = restrictMajor;
+
         return THESES.filter(t => {
+            if (targetMajor) {
+                const majors = resolveMajors(t);
+                if (!majors.some(m => m.includes(targetMajor) || targetMajor.includes(m))) {
+                    return false;
+                }
+            }
+
             if (currentCat !== null) {
                 const kws = Array.isArray(t.keywords) && t.keywords.length
                     ? t.keywords
@@ -448,6 +585,7 @@
                     if (!kws.some(k => k.main === currentCat)) return false;
                 }
             }
+
             if (q) {
                 const th = (t.title_th || '').toLowerCase();
                 const en = (t.title_en || '').toLowerCase();
@@ -455,6 +593,7 @@
                 const majEn = (t.major_en || '').toLowerCase();
                 if (!th.includes(q) && !en.includes(q) && !majTh.includes(q) && !majEn.includes(q)) return false;
             }
+
             return true;
         });
     }
@@ -484,124 +623,266 @@
     }
 
     function renderActiveTitle() {
+        let catText = '';
         if (!currentCat) {
-            elCurrentCatTitle.innerHTML = `<i class="bi bi-journal-text text-indigo-600"></i> <span>${escapeHtml(I18N.allCat)}</span>`;
-            return;
-        }
-        const cat = CATEGORIES.find(c => c.key === currentCat);
-        const mainLabel = cat ? catName(cat) : currentCat;
-        if (!currentSub) {
-            elCurrentCatTitle.innerHTML = `<i class="bi bi-tag-fill text-indigo-600"></i> <span>${escapeHtml(mainLabel)}</span>`;
+            catText = I18N.allCat;
         } else {
-            const sub = cat ? cat.subcategories.find(s => s.key === currentSub) : null;
-            const subLabel = sub ? subName(sub) : currentSub;
-            elCurrentCatTitle.innerHTML = `
-                <i class="bi bi-tag-fill text-indigo-600"></i>
-                <span>${escapeHtml(mainLabel)}</span>
-                <span class="text-slate-400 font-normal">›</span>
-                <span class="text-indigo-600">${escapeHtml(subLabel)}</span>
-            `;
+            const cat = CATEGORIES.find(c => c.key === currentCat);
+            const mainLabel = cat ? catName(cat) : currentCat;
+            if (!currentSub) {
+                catText = mainLabel;
+            } else {
+                const sub = cat ? cat.subcategories.find(s => s.key === currentSub) : null;
+                const subLabel = sub ? subName(sub) : currentSub;
+                catText = `${mainLabel} › <span class="text-indigo-600">${subLabel}</span>`;
+            }
         }
+
+        elCurrentCatTitle.innerHTML = `<i class="bi bi-diagram-3-fill text-indigo-600"></i> <span>${catText}</span>`;
+        const allFilteredTheses = getFilteredTheses(null);
+        const matchingDepts = DEPARTMENTS.filter(dept => {
+            return allFilteredTheses.some(t => {
+                const majors = resolveMajors(t);
+                return majors.some(m => m.includes(dept.key) || dept.key.includes(m));
+            });
+        });
+        elResultCount.textContent = `${matchingDepts.length} ${I18N.programsUnit} (${allFilteredTheses.length.toLocaleString()} ${I18N.thesesUnit})`;
     }
 
-    function renderList() {
-        renderActiveTitle();
+    // ================= 3. RENDER CASCADING ACCORDION VIEW =================
+    function renderCascadingList() {
+        elCascadingList.innerHTML = '';
+        const allFilteredTheses = getFilteredTheses(null);
+        let totalVisibleTheses = 0;
+        let visibleDeptCount = 0;
 
-        let list = sortTheses(getFilteredTheses());
-        const total = list.length;
-        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
-        if (currentPage > totalPages) currentPage = totalPages;
-        const start = (currentPage - 1) * PAGE_SIZE;
-        const pageItems = list.slice(start, start + PAGE_SIZE);
+        DEPARTMENTS.forEach(dept => {
+            const deptTheses = allFilteredTheses.filter(t => {
+                const majors = resolveMajors(t);
+                return majors.some(m => m.includes(dept.key) || dept.key.includes(m));
+            });
 
-        elResultCount.textContent = `${total.toLocaleString()} ${I18N.resultsUnit}`;
-        elThesisList.innerHTML = '';
+            const count = deptTheses.length;
 
-        if (pageItems.length === 0) {
+            // ถ้าสาขาไหนไม่มีงานวิจัย (count === 0) ไม่ต้องแสดง
+            if (count === 0) {
+                return;
+            }
+
+            visibleDeptCount++;
+            totalVisibleTheses += count;
+
+            const isExpanded = expandedMajor === dept.key;
+            const deptTitle = LOCALE === 'th' ? dept.name_th : dept.name_en;
+            const deptSub = LOCALE === 'th' ? dept.dept_th : dept.dept_en;
+            const programUrl = getProgramUrl(dept.key);
+
+            const item = document.createElement('div');
+            item.className = `cascading-item bento-card rounded-2xl overflow-hidden transition-all duration-300 border ${isExpanded ? 'border-indigo-500 shadow-md shadow-indigo-600/10 ring-2 ring-indigo-500/10' : 'border-slate-200/90 hover:border-indigo-400'}`;
+            item.id = `cascade-item-${dept.code}`;
+
+            // 1. Cascading Header Row
+            const headerRow = document.createElement('div');
+            headerRow.className = 'cascading-header p-3.5 sm:p-4 flex items-center justify-between gap-3 sm:gap-4 cursor-pointer select-none bg-white hover:bg-slate-50/80 transition-colors';
+            headerRow.innerHTML = `
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl ${isExpanded ? 'bg-indigo-600 text-white shadow-sm' : 'bg-indigo-50 text-indigo-700'} flex items-center justify-center text-base sm:text-lg shrink-0 transition-colors">
+                        <i class="bi ${escapeHtml(dept.icon)}"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wide truncate">${escapeHtml(deptSub)}</div>
+                        <h4 class="text-sm sm:text-base font-black text-slate-900 truncate leading-snug ${isExpanded ? 'text-indigo-600' : ''}">${escapeHtml(deptTitle)}</h4>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <!-- Sample Tags on desktop -->
+                    <div class="hidden lg:flex items-center gap-1">
+                        ${dept.sampleTags.slice(0, 3).map(tag => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(tag)}</span>`).join('')}
+                    </div>
+
+                    <!-- Theses Count Badge -->
+                    <span class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-xs font-black shadow-sm ${count > 0 ? (isExpanded ? 'bg-indigo-600 text-white' : 'bg-indigo-50 text-indigo-700 border border-indigo-200/80') : 'bg-slate-100 text-slate-400'}">
+                        <i class="bi bi-file-earmark-text text-[10px]"></i>
+                        <span>${count.toLocaleString()} ${I18N.thesesUnit}</span>
+                    </span>
+
+                    <!-- Quick Link to Program Info -->
+                    <a href="${escapeHtml(programUrl)}" onclick="event.stopPropagation();" title="${escapeHtml(I18N.programInfo)}" class="inline-flex items-center justify-center gap-1 w-8 h-8 sm:w-auto sm:px-3 sm:py-1 rounded-xl bg-slate-100 hover:bg-indigo-50 text-indigo-700 text-xs font-bold border border-slate-200/80 transition-colors shrink-0">
+                        <i class="bi bi-mortarboard-fill"></i>
+                        <span class="hidden sm:inline">${escapeHtml(I18N.programInfo)}</span>
+                        <i class="bi bi-arrow-up-right text-[10px]"></i>
+                    </a>
+
+                    <!-- Chevron Toggle -->
+                    <div class="w-8 h-8 rounded-xl bg-slate-100 text-slate-500 flex items-center justify-center text-sm font-bold chevron-btn transition-transform duration-300 ${isExpanded ? 'rotate-180 bg-indigo-50 text-indigo-600' : ''}">
+                        <i class="bi bi-chevron-down"></i>
+                    </div>
+                </div>
+            `;
+
+            // Toggle Expand / Collapse
+            headerRow.addEventListener('click', () => {
+                if (expandedMajor === dept.key) {
+                    expandedMajor = null;
+                } else {
+                    expandedMajor = dept.key;
+                    if (!majorPages[dept.key]) majorPages[dept.key] = 1;
+                }
+                renderAll();
+                if (expandedMajor === dept.key) {
+                    setTimeout(() => {
+                        const targetEl = document.getElementById(`cascade-item-${dept.code}`);
+                        if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                    }, 50);
+                }
+            });
+
+            item.appendChild(headerRow);
+
+            // 2. Cascaded Body Panel (Show only when expanded)
+            if (isExpanded) {
+                const bodyPanel = document.createElement('div');
+                bodyPanel.className = 'cascading-body border-t border-slate-100 p-4 sm:p-6 bg-slate-50/60';
+
+                // Sorted list of theses for this department
+                const sortedDeptTheses = sortTheses(deptTheses);
+                const total = sortedDeptTheses.length;
+                const page = majorPages[dept.key] || 1;
+                const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+                const start = (page - 1) * PAGE_SIZE;
+                const pageItems = sortedDeptTheses.slice(start, start + PAGE_SIZE);
+
+                if (total === 0) {
+                    bodyPanel.innerHTML = `
+                        <div class="text-center py-8 text-slate-400">
+                            <i class="bi bi-search text-2xl block mb-2 text-indigo-300"></i>
+                            <p class="text-xs sm:text-sm font-bold">${escapeHtml(I18N.allCat)}: ${escapeHtml(I18N.resultsUnit)} 0</p>
+                        </div>
+                    `;
+                } else {
+                    let thesesRowsHtml = '';
+                    pageItems.forEach((t, idx) => {
+                        const thHtml = highlight(t.title_th, currentSearch);
+                        const enHtml = highlight(t.title_en, currentSearch);
+                        const kws = Array.isArray(t.keywords) && t.keywords.length
+                            ? t.keywords
+                            : [{ main: t.main_cat, main_en: t.main_cat_en, sub: t.sub_cat, sub_en: t.sub_cat_en }];
+                        const uniqueSubs = [...new Map(kws.map(k => [k.sub, LOCALE === 'th' ? k.sub : (k.sub_en || k.sub)])).values()].slice(0, 3);
+                        const tagsHtml = uniqueSubs.map(s => `<span class="inline-flex items-center text-[10px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-md">${escapeHtml(s)}</span>`).join(' ');
+
+                        thesesRowsHtml += `
+                            <div class="thesis-row bg-white rounded-xl p-3.5 sm:p-4 border border-slate-200/80 hover:border-indigo-400 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 cursor-pointer group shadow-sm hover:shadow" data-thesis-id="${escapeHtml(t.id)}">
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                        <span class="text-[10px] font-black text-slate-400 px-1.5 py-0.5 rounded bg-slate-100">#${start + idx + 1}</span>
+                                        ${tagsHtml}
+                                    </div>
+                                    <div class="text-sm font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug mb-0.5">
+                                        ${thHtml || '<span class="text-slate-400">—</span>'}
+                                    </div>
+                                    <div class="text-xs italic text-slate-500 leading-snug">
+                                        ${enHtml || ''}
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-end gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                                    <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white text-xs font-bold transition-colors">
+                                        <span>${LOCALE === 'th' ? 'ดูรายละเอียด' : 'Details'}</span>
+                                        <i class="bi bi-arrows-angle-expand text-[10px]"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        `;
+                    });
+
+                    // Sub-Pagination
+                    let paginationHtml = '';
+                    if (totalPages > 1) {
+                        paginationHtml = `
+                            <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-200/70 flex-wrap">
+                                <div class="text-xs font-bold text-slate-500">
+                                    ${LOCALE === 'th' ? `แสดง ${start + 1}–${Math.min(start + PAGE_SIZE, total)} จาก ${total.toLocaleString()} เรื่อง` : `Showing ${start + 1}–${Math.min(start + PAGE_SIZE, total)} of ${total.toLocaleString()}`}
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" class="btn-prev-page px-3 py-1 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:border-indigo-400 hover:text-indigo-600 disabled:opacity-40" ${page <= 1 ? 'disabled' : ''}>
+                                        <i class="bi bi-chevron-left"></i>
+                                    </button>
+                                    <span class="text-xs font-bold text-indigo-600 px-2">${page} / ${totalPages}</span>
+                                    <button type="button" class="btn-next-page px-3 py-1 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-600 hover:border-indigo-400 hover:text-indigo-600 disabled:opacity-40" ${page >= totalPages ? 'disabled' : ''}>
+                                        <i class="bi bi-chevron-right"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }
+
+                    bodyPanel.innerHTML = `
+                        <div class="flex items-center justify-between gap-3 mb-3.5 pb-2.5 border-b border-slate-200/70 flex-wrap">
+                            <div class="text-xs font-black text-slate-600 flex items-center gap-2">
+                                <i class="bi bi-collection-fill text-indigo-600"></i>
+                                <span>${LOCALE === 'th' ? `หัวข้องานวิจัยและวิทยานิพนธ์ (${total.toLocaleString()} เรื่อง)` : `Theses & Research Topics (${total.toLocaleString()})`}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <a href="${escapeHtml(programUrl)}" class="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-colors">
+                                    <i class="bi bi-mortarboard-fill"></i>
+                                    <span>${escapeHtml(I18N.programInfo)}</span>
+                                    <i class="bi bi-arrow-up-right text-[10px]"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 mb-3">
+                            ${thesesRowsHtml}
+                        </div>
+
+                        ${paginationHtml}
+                    `;
+
+                    // Attach thesis modal triggers
+                    const thesisRows = bodyPanel.querySelectorAll('.thesis-row');
+                    thesisRows.forEach(row => {
+                        row.addEventListener('click', () => {
+                            const id = row.getAttribute('data-thesis-id');
+                            const found = THESES.find(t => String(t.id) === String(id));
+                            if (found) openThesisModal(found);
+                        });
+                    });
+
+                    // Attach pagination buttons
+                    const btnPrev = bodyPanel.querySelector('.btn-prev-page');
+                    if (btnPrev) {
+                        btnPrev.addEventListener('click', () => {
+                            if (page > 1) {
+                                majorPages[dept.key] = page - 1;
+                                renderCascadingList();
+                            }
+                        });
+                    }
+                    const btnNext = bodyPanel.querySelector('.btn-next-page');
+                    if (btnNext) {
+                        btnNext.addEventListener('click', () => {
+                            if (page < totalPages) {
+                                majorPages[dept.key] = page + 1;
+                                renderCascadingList();
+                            }
+                        });
+                    }
+                }
+
+                item.appendChild(bodyPanel);
+            }
+
+            elCascadingList.appendChild(item);
+        });
+
+        if (totalVisibleTheses === 0) {
             elEmptyState.style.display = '';
         } else {
             elEmptyState.style.display = 'none';
-            pageItems.forEach(t => {
-                const row = document.createElement('div');
-                row.className = 'bg-white/95 border border-indigo-500/15 border-l-4 border-l-indigo-600 rounded-2xl p-5 cursor-pointer shadow-sm hover:bg-white hover:border-indigo-500 hover:-translate-y-0.5 hover:translate-x-0.5 hover:shadow-lg transition-all fx-card';
-                const thHtml = highlight(t.title_th, currentSearch);
-                const enHtml = highlight(t.title_en, currentSearch);
-                const majors = resolveMajors(t);
-                const majorLinksHtml = majors.map(m => {
-                    const url = getProgramUrl(m);
-                    return `<a href="${escapeHtml(url)}" onclick="event.stopPropagation();" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-500/20 hover:bg-indigo-600 hover:text-white transition-all"><i class="bi bi-mortarboard-fill"></i> <span>${escapeHtml(m)}</span> <i class="bi bi-arrow-up-right text-[10px]"></i></a>`;
-                }).join(' ');
-                const majorLine = majors.length
-                    ? `<div class="mt-2.5 text-xs text-slate-600 font-semibold flex items-center gap-1.5 flex-wrap"><span>${LOCALE === 'th' ? 'สาขาวิชา:' : 'Major:'}</span> ${majorLinksHtml}</div>`
-                    : '';
-                const kws = Array.isArray(t.keywords) && t.keywords.length
-                    ? t.keywords
-                    : [{ main: t.main_cat, main_en: t.main_cat_en, sub: t.sub_cat, sub_en: t.sub_cat_en }];
-                const uniqueMains = [...new Map(kws.map(k => [k.main, LOCALE === 'th' ? k.main : (k.main_en || k.main)])).values()];
-                const uniqueSubs = [...new Map(kws.map(k => [k.sub, LOCALE === 'th' ? k.sub : (k.sub_en || k.sub)])).values()];
-                const tagsHtml = uniqueMains.map(m => `<span class="inline-flex items-center gap-1 text-xs font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 px-2.5 py-0.5 rounded-full"><i class="bi bi-tag-fill"></i> ${escapeHtml(m)}</span>`).join('')
-                    + uniqueSubs.map(s => `<span class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 bg-indigo-500/10 px-2.5 py-0.5 rounded-full">${escapeHtml(s)}</span>`).join('');
-
-                row.innerHTML = `
-                    <div class="font-bold text-slate-900 text-sm sm:text-base mb-1 leading-snug">${thHtml || '<span class="text-slate-400">—</span>'}</div>
-                    <div class="text-xs sm:text-sm italic text-slate-500 leading-snug">${enHtml || ''}</div>
-                    <div class="flex flex-wrap gap-1.5 mt-2.5">${tagsHtml}</div>
-                    ${majorLine}
-                `;
-                row.addEventListener('click', () => openThesisModal(t));
-                elThesisList.appendChild(row);
-            });
         }
-
-        renderPagination(totalPages);
     }
 
-    function renderPagination(totalPages) {
-        elPaginationBar.innerHTML = '';
-        if (totalPages <= 1) return;
-
-        function makeBtn(label, page, opts = {}) {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = opts.active
-                ? 'min-w-[38px] h-[38px] px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-bold shadow-md flex items-center justify-center'
-                : 'min-w-[38px] h-[38px] px-3 rounded-xl border border-indigo-500/20 bg-white text-slate-600 text-xs font-semibold hover:border-indigo-500 hover:text-indigo-600 disabled:opacity-40 flex items-center justify-center';
-            btn.innerHTML = label;
-            btn.disabled = !!opts.disabled;
-            if (!opts.disabled) {
-                btn.addEventListener('click', () => {
-                    currentPage = page;
-                    renderList();
-                    window.scrollTo({ top: elViewMain.offsetTop - 20, behavior: 'smooth' });
-                });
-            }
-            return btn;
-        }
-
-        elPaginationBar.appendChild(makeBtn('<i class="bi bi-chevron-left"></i>', currentPage - 1, { disabled: currentPage === 1 }));
-
-        const pagesToShow = new Set([1, totalPages]);
-        for (let p = currentPage - 1; p <= currentPage + 1; p++) {
-            if (p >= 1 && p <= totalPages) pagesToShow.add(p);
-        }
-        const sortedPages = [...pagesToShow].sort((a, b) => a - b);
-
-        let prevPage = null;
-        sortedPages.forEach(p => {
-            if (prevPage !== null && p - prevPage > 1) {
-                const span = document.createElement('span');
-                span.className = 'text-slate-400 px-1';
-                span.textContent = '…';
-                elPaginationBar.appendChild(span);
-            }
-            elPaginationBar.appendChild(makeBtn(String(p), p, { active: p === currentPage }));
-            prevPage = p;
-        });
-
-        elPaginationBar.appendChild(makeBtn('<i class="bi bi-chevron-right"></i>', currentPage + 1, { disabled: currentPage === totalPages }));
-    }
-
-    // Vanilla JS Modal
+    // Modal
     const modalEl = document.getElementById('thesisModal');
     function showModal() {
         modalEl.classList.remove('hidden');
@@ -629,39 +910,33 @@
         } else {
             elAdvisors.innerHTML = majors.map(m => {
                 const url = getProgramUrl(m);
-                return `<a href="${escapeHtml(url)}" class="inline-flex items-center gap-1.5 bg-indigo-50 text-indigo-700 border border-indigo-500/20 px-3.5 py-1.5 rounded-full text-xs font-semibold hover:bg-indigo-600 hover:text-white transition-all"><i class="bi bi-mortarboard-fill"></i> <span>${escapeHtml(m)}</span> <i class="bi bi-arrow-up-right text-[10px]"></i></a>`;
+                return `<a href="${escapeHtml(url)}" class="inline-flex items-center gap-1.5 bg-white text-indigo-700 border border-indigo-200 px-3.5 py-1.5 rounded-xl text-xs font-bold hover:bg-indigo-600 hover:text-white transition-all shadow-sm"><i class="bi bi-mortarboard-fill"></i> <span>${escapeHtml(m)}</span> <i class="bi bi-arrow-up-right text-[10px]"></i></a>`;
             }).join('');
         }
         showModal();
     }
 
-    document.getElementById('modal-back-btn').addEventListener('click', () => {
-        hideModal();
-        if (selectedThesis) {
-            currentCat = selectedThesis.main_cat;
-            currentSub = selectedThesis.sub_cat;
-            currentPage = 1;
-            renderAll();
-            window.scrollTo({ top: elViewMain.offsetTop - 20, behavior: 'smooth' });
-        }
+    elBtnClearKeywords.addEventListener('click', () => {
+        selectLevel1(null);
     });
 
-    elBtnClearKeywords.addEventListener('click', () => selectLevel1(null));
+    elBtnCollapseAll.addEventListener('click', () => {
+        expandedMajor = null;
+        renderAll();
+    });
 
     let searchDebounce;
     elSearch.addEventListener('input', () => {
         clearTimeout(searchDebounce);
         searchDebounce = setTimeout(() => {
             currentSearch = elSearch.value;
-            currentPage = 1;
-            renderList();
+            renderAll();
         }, 200);
     });
 
     elSort.addEventListener('change', () => {
         currentSort = elSort.value;
-        currentPage = 1;
-        renderList();
+        renderAll();
     });
 
     loadData();

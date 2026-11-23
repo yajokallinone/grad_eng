@@ -1,5 +1,7 @@
+const fs = require('fs');
+const path = require('path');
 const express = require('express');
-const { programs, categories, theses, majorCovers } = require('../config/datasets');
+const { programs, laboratories, categories, theses, majorCovers } = require('../config/datasets');
 
 const router = express.Router();
 
@@ -179,6 +181,8 @@ router.get('/research', (req, res) => {
     activeNav: 'research',
     categories,
     totalCount: theses.length,
+    programs,
+    majorCovers,
   });
 });
 
@@ -187,6 +191,23 @@ router.get('/scholarships', (req, res) => {
   res.render('scholarships', {
     pageTitle: res.locals.th ? 'ทุนการศึกษา' : 'Scholarships',
     activeNav: 'scholarships',
+  });
+});
+
+// Route: Laboratory 360° Showcase (/laboratory)
+router.get('/laboratory', (req, res) => {
+  let labs = laboratories;
+  try {
+    const raw = fs.readFileSync(path.join(__dirname, '../data/laboratories.json'), 'utf8');
+    labs = JSON.parse(raw);
+  } catch (err) {
+    labs = laboratories;
+  }
+
+  res.render('laboratory', {
+    pageTitle: 'Laboratory 360°',
+    activeNav: 'laboratory',
+    laboratories: labs,
   });
 });
 

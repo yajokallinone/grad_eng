@@ -25,65 +25,65 @@
                     },
                     colors: {
                         brand: {
-                            50: '#fdf2f3',
-                            100: '#fbe4e6',
-                            200: '#f6cdd1',
-                            300: '#eea6ae',
-                            400: '#d96b77',
-                            500: '#7a2029',
-                            600: '#5b171e',
-                            700: '#4a1218',
-                            800: '#3b0e13',
-                            900: '#2d0a0e',
-                            950: '#1c0508',
+                            50: '#f4f3fa',
+                            100: '#eae8f6',
+                            200: '#d7d4ed',
+                            300: '#b8b3e0',
+                            400: '#938cce',
+                            500: '#7972bc',
+                            600: '#6861ac',
+                            700: '#564f93',
+                            800: '#474279',
+                            900: '#3b3763',
+                            950: '#24213e',
                         },
                         indigo: {
-                            50: '#fdf2f3',
-                            100: '#fbe4e6',
-                            200: '#f6cdd1',
-                            300: '#eea6ae',
-                            400: '#d96b77',
-                            500: '#7a2029',
-                            600: '#5b171e',
-                            700: '#4a1218',
-                            800: '#3b0e13',
-                            900: '#2d0a0e',
-                            950: '#1c0508',
+                            50: '#f4f3fa',
+                            100: '#eae8f6',
+                            200: '#d7d4ed',
+                            300: '#b8b3e0',
+                            400: '#938cce',
+                            500: '#7972bc',
+                            600: '#6861ac',
+                            700: '#564f93',
+                            800: '#474279',
+                            900: '#3b3763',
+                            950: '#24213e',
                         },
                         violet: {
-                            50: '#fdf2f3',
-                            100: '#fbe4e6',
-                            200: '#f6cdd1',
-                            300: '#eea6ae',
-                            400: '#d96b77',
-                            500: '#701d25',
-                            600: '#5b171e',
-                            700: '#4a1218',
-                            800: '#3b0e13',
-                            900: '#2d0a0e',
-                            950: '#1c0508',
+                            50: '#f5f3fb',
+                            100: '#ebe8f7',
+                            200: '#d9d4ef',
+                            300: '#bcb4e3',
+                            400: '#9a8fd4',
+                            500: '#7c72c3',
+                            600: '#6861ac',
+                            700: '#564f93',
+                            800: '#474279',
+                            900: '#3b3763',
+                            950: '#24213e',
                         },
                         pink: {
-                            50: '#fdf3f4',
-                            100: '#fce6e8',
-                            200: '#f8d0d4',
-                            300: '#f1aab2',
-                            400: '#e07582',
-                            500: '#85232d',
-                            600: '#6b1b24',
-                            700: '#5b171e',
-                            800: '#451116',
-                            900: '#330c11',
-                            950: '#1f070a',
+                            50: '#f6f4fb',
+                            100: '#ede9f7',
+                            200: '#dcd5f0',
+                            300: '#c2b6e5',
+                            400: '#a392d6',
+                            500: '#8574c5',
+                            600: '#6861ac',
+                            700: '#564f93',
+                            800: '#474279',
+                            900: '#3b3763',
+                            950: '#24213e',
                         },
                         fuchsia: {
-                            50: '#fdf2f3',
-                            100: '#fbe4e6',
-                            500: '#701d25',
-                            600: '#5b171e',
-                            700: '#4a1218',
-                            900: '#2d0a0e',
-                            950: '#1c0508',
+                            50: '#f4f3fa',
+                            100: '#eae8f6',
+                            500: '#7972bc',
+                            600: '#6861ac',
+                            700: '#564f93',
+                            900: '#3b3763',
+                            950: '#24213e',
                         }
                     }
                 }
@@ -93,33 +93,27 @@
 
     <style>
         body {
-            background-color: #fcfafa;
+            background-color: #f8f9fc;
             background-image:
-                radial-gradient(at 0% 0%, rgba(91, 23, 30, 0.08) 0px, transparent 45%),
-                radial-gradient(at 100% 15%, rgba(133, 35, 45, 0.07) 0px, transparent 45%),
-                radial-gradient(at 50% 90%, rgba(91, 23, 30, 0.05) 0px, transparent 50%);
+                radial-gradient(at 0% 0%, rgba(104, 97, 172, 0.07) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(124, 114, 195, 0.06) 0px, transparent 50%);
             background-attachment: fixed;
         }
 
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-
-        @keyframes shimmerSweep {
-            0% { transform: translateX(-130%) skewX(-18deg); }
-            100% { transform: translateX(230%) skewX(-18deg); }
+            50% { transform: translateY(-8px); }
         }
 
         .animate-float-slow {
-            animation: floatSlow 7s ease-in-out infinite;
+            animation: floatSlow 6s ease-in-out infinite;
         }
 
         .reveal-on-scroll {
             opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(16px);
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .reveal-on-scroll.is-visible {
@@ -127,35 +121,28 @@
             transform: translateY(0);
         }
 
-        .fx-card {
-            position: relative;
-            overflow: hidden;
+        /* Modern Bento Card Surface */
+        .bento-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(104, 97, 172, 0.14);
+            box-shadow: 0 4px 20px -2px rgba(36, 33, 62, 0.05), 0 2px 6px -1px rgba(104, 97, 172, 0.04);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .fx-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 45%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
-            transform: translateX(-140%) skewX(-18deg);
-            pointer-events: none;
-        }
-
-        .fx-card:hover::after {
-            animation: shimmerSweep 0.85s ease forwards;
+        .bento-card:hover {
+            border-color: rgba(104, 97, 172, 0.45);
+            box-shadow: 0 16px 36px -6px rgba(104, 97, 172, 0.16), 0 4px 12px -2px rgba(36, 33, 62, 0.06);
         }
 
         mark {
             background: #fef08a;
             color: inherit;
-            padding: 0 2px;
-            border-radius: 3px;
+            padding: 0 3px;
+            border-radius: 4px;
         }
     </style>
 </head>
-<body class="font-sans text-slate-900 antialiased overflow-x-hidden min-h-screen flex flex-col">
+<body class="font-sans text-slate-900 antialiased overflow-x-hidden min-h-screen flex flex-col selection:bg-indigo-600 selection:text-white">
     <%- include('navbar') %>
     <main class="flex-1">

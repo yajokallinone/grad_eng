@@ -1,10 +1,15 @@
     </main>
 
-    <!-- Footer -->
-    <footer class="relative mt-16 bg-gradient-to-br from-slate-900 via-indigo-950 to-fuchsia-950 text-white/90 py-9 text-sm overflow-hidden">
-        <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-600 via-violet-500 to-pink-500"></div>
-        <div class="max-w-[1200px] mx-auto px-4 text-center">
-            <p class="font-medium tracking-wide m-0"><%= t('site.footer_copyright') %></p>
+    <!-- Modern Full-Width Footer Bar -->
+    <footer class="mt-16 w-full bg-[#1e1b4b] text-white border-t border-indigo-900/60">
+        <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
+                    <img src="/images/logo.png" alt="CMU Engineering" class="w-full h-full object-contain">
+                </div>
+                <span class="font-bold text-sm text-indigo-100"><%= t('site.nav_title') %></span>
+            </div>
+            <p class="font-medium text-xs sm:text-sm text-indigo-200/80 m-0"><%= t('site.footer_copyright') %></p>
         </div>
     </footer>
 
@@ -14,7 +19,7 @@
         const elements = document.querySelectorAll('.reveal-item');
         elements.forEach((el, index) => {
             el.classList.add('reveal-on-scroll');
-            el.style.transitionDelay = `${Math.min((index % 6) * 55, 280)}ms`;
+            el.style.transitionDelay = `${Math.min((index % 6) * 50, 250)}ms`;
         });
 
         if ('IntersectionObserver' in window) {

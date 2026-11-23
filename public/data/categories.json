@@ -153,59 +153,104 @@
         ]
     },
     {
-        "key": "ไฟฟ้า",
-        "name": "ไฟฟ้า",
-        "name_en": "Electrical",
-        "icon": "bi-lightning-charge",
-        "count": 154,
+        "key": "Electronics",
+        "name": "Electronics",
+        "name_en": "Electronics",
+        "icon": "bi-cpu",
+        "count": 435,
         "subcategories": [
             {
-                "key": "ระบบไฟฟ้า",
-                "name": "ระบบไฟฟ้า",
-                "name_en": "Power System",
-                "count": 72
+                "key": "EV",
+                "name": "EV",
+                "name_en": "EV",
+                "count": 31
             },
             {
-                "key": "มอเตอร์ไฟฟ้า",
-                "name": "มอเตอร์ไฟฟ้า",
-                "name_en": "Electric Motor",
-                "count": 22
+                "key": "Electronics",
+                "name": "Electronics",
+                "name_en": "Electronics",
+                "count": 74
             },
             {
-                "key": "แรงดันสูง",
-                "name": "แรงดันสูง",
-                "name_en": "High Voltage",
-                "count": 18
+                "key": "Electrical",
+                "name": "Electrical",
+                "name_en": "Electrical",
+                "count": 181
             },
             {
-                "key": "สมาร์ทกริด",
-                "name": "สมาร์ทกริด",
-                "name_en": "Smart Grid",
-                "count": 16
+                "key": "Semiconductor",
+                "name": "Semiconductor",
+                "name_en": "Semiconductor",
+                "count": 65
             },
             {
-                "key": "วงจรไฟฟ้า",
-                "name": "วงจรไฟฟ้า",
-                "name_en": "Circuit",
-                "count": 16
+                "key": "Telecommunication",
+                "name": "Telecommunication",
+                "name_en": "Telecommunication",
+                "count": 23
             },
             {
-                "key": "อินเวอร์เตอร์",
-                "name": "อินเวอร์เตอร์",
-                "name_en": "Inverter",
-                "count": 15
+                "key": "Optical",
+                "name": "Optical",
+                "name_en": "Optical",
+                "count": 19
             },
             {
-                "key": "สายอากาศ",
-                "name": "สายอากาศ",
-                "name_en": "Antenna",
-                "count": 15
+                "key": "Wireless",
+                "name": "Wireless",
+                "name_en": "Wireless",
+                "count": 157
+            }
+        ]
+    },
+    {
+        "key": "Electrical",
+        "name": "Electrical",
+        "name_en": "Electrical",
+        "icon": "bi-lightning-charge",
+        "count": 563,
+        "subcategories": [
+            {
+                "key": "EV",
+                "name": "EV",
+                "name_en": "EV",
+                "count": 31
             },
             {
-                "key": "หม้อแปลง",
-                "name": "หม้อแปลง",
-                "name_en": "Transformer",
-                "count": 8
+                "key": "Electronics",
+                "name": "Electronics",
+                "name_en": "Electronics",
+                "count": 74
+            },
+            {
+                "key": "Electrical",
+                "name": "Electrical",
+                "name_en": "Electrical",
+                "count": 293
+            },
+            {
+                "key": "Semiconductor",
+                "name": "Semiconductor",
+                "name_en": "Semiconductor",
+                "count": 65
+            },
+            {
+                "key": "Telecommunication",
+                "name": "Telecommunication",
+                "name_en": "Telecommunication",
+                "count": 89
+            },
+            {
+                "key": "Optical",
+                "name": "Optical",
+                "name_en": "Optical",
+                "count": 19
+            },
+            {
+                "key": "Wireless",
+                "name": "Wireless",
+                "name_en": "Wireless",
+                "count": 157
             }
         ]
     },

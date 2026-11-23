@@ -1,0 +1,646 @@
+<%- include('partials/head') %>
+
+<!-- Three.js, GSAP + ScrollTrigger, Lenis Smooth Scroll CDNs -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+
+<style>
+    #webgl-360-container {
+        cursor: grab;
+        touch-action: none;
+    }
+    #webgl-360-container:active {
+        cursor: grabbing;
+    }
+
+    /* Fullscreen mode for any 360 viewer card */
+    .stage-fullscreen {
+        position: fixed !important;
+        inset: 0 !important;
+        z-index: 9999 !important;
+        height: 100vh !important;
+        max-height: 100vh !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+    }
+    .stage-fullscreen .viewport-360-wrapper {
+        height: calc(100vh - 64px) !important;
+        border-radius: 0 !important;
+    }
+
+    .dept-selector-btn {
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .dept-selector-btn.is-active {
+        border-color: #6861ac;
+        background-color: #6861ac;
+        color: #ffffff;
+        box-shadow: 0 10px 22px -4px rgba(104, 97, 172, 0.35);
+        transform: translateY(-2px);
+    }
+    .dept-selector-btn.is-active .dept-count-badge {
+        background-color: rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+    }
+
+    .lab-pill-btn {
+        transition: all 0.2s ease;
+    }
+    .lab-pill-btn.is-active {
+        background-color: #6861ac;
+        color: #ffffff;
+        border-color: #6861ac;
+        box-shadow: 0 4px 12px rgba(104, 97, 172, 0.25);
+    }
+
+    .lab-item-card {
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lab-item-card:hover {
+        border-color: #6861ac;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px -6px rgba(104, 97, 172, 0.15);
+    }
+    .lab-item-card.is-active {
+        border-color: #6861ac;
+        background-color: #f8f7fc;
+    }
+</style>
+
+<!-- ================= 1. PAGE TITLE & DESCRIPTION ================= -->
+<section class="pt-4 pb-6">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-indigo-50 border border-indigo-200/80 text-xs font-extrabold uppercase tracking-wider text-indigo-700 mb-2">
+                    <i class="bi bi-badge-vr-fill"></i>
+                    <span>360° VIRTUAL TOUR</span>
+                </span>
+                <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    <%= th ? 'ห้องปฏิบัติการ (Laboratory)' : 'Engineering Laboratories' %>
+                </h1>
+            </div>
+            <p class="text-sm text-slate-500 font-medium max-w-md">
+                <%= th ? 'คลิกเลือกภาควิชาและห้องปฏิบัติการ เพื่อหมุนดูมุมมอง 360 องศาแบบสมจริง' : 'Select a department and laboratory to explore panoramic 360° views' %>
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= 2. 4-DEPARTMENT SELECTOR BUTTONS (TOP) ================= -->
+<section class="max-w-[1200px] mx-auto px-4 sm:px-6 pb-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <% laboratories.forEach((dept, deptIdx) => { %>
+            <button type="button"
+                    data-dept-idx="<%= deptIdx %>"
+                    class="dept-selector-btn group text-left bg-white border-2 border-slate-200/80 rounded-2xl p-4 flex items-center justify-between gap-3 cursor-pointer hover:border-indigo-400 <%= deptIdx === 0 ? 'is-active' : '' %>">
+                <div class="min-w-0">
+                    <div class="text-[11px] font-extrabold uppercase tracking-wider opacity-80 mb-0.5">
+                        0<%= deptIdx + 1 %> • <%= dept.deptKey.toUpperCase() %>
+                    </div>
+                    <div class="text-xs sm:text-sm font-extrabold truncate">
+                        <%= th ? dept.department : dept.department_en %>
+                    </div>
+                </div>
+                <span class="dept-count-badge px-2.5 py-1 rounded-xl bg-indigo-50 text-indigo-700 text-xs font-extrabold shrink-0">
+                    <%= dept.labs.length %> <%= th ? 'Lab' : 'Labs' %>
+                </span>
+            </button>
+        <% }) %>
+    </div>
+</section>
+
+<!-- ================= 3. 360° VIEWER STAGE (ROW BY ROW) ================= -->
+<section class="max-w-[1200px] mx-auto px-4 sm:px-6 pb-10" id="main-360-section">
+    <!-- Active Lab Header Card + Sub-Labs Bar -->
+    <div class="bg-white border border-slate-200/90 rounded-[24px] shadow-sm overflow-hidden mb-6">
+        <!-- Top Bar: Dept + Lab Name + Next/Prev Lab -->
+        <div class="px-5 py-4 bg-white border-b border-slate-100 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <i class="bi bi-globe2 text-lg"></i>
+                </div>
+                <div class="min-w-0">
+                    <div id="active-dept-name" class="text-xs font-extrabold text-indigo-600 truncate">
+                        <%= th ? laboratories[0].department : laboratories[0].department_en %>
+                    </div>
+                    <h2 class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight truncate flex items-center gap-2">
+                        <span id="active-lab-title-text"><%= th ? laboratories[0].labs[0].name : laboratories[0].labs[0].name_en %></span>
+                        <span id="active-scenes-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-50 text-indigo-700 border border-indigo-200/60"></span>
+                    </h2>
+                </div>
+            </div>
+
+            <!-- Next / Prev Lab Controls -->
+            <div class="flex items-center gap-2">
+                <button type="button" id="btn-prev-lab" aria-label="Previous Laboratory" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-700 hover:text-white text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-sm">
+                    <i class="bi bi-chevron-left"></i>
+                    <span class="hidden sm:inline"><%= th ? 'แลปก่อนหน้า' : 'Prev Lab' %></span>
+                </button>
+                <button type="button" id="btn-next-lab" aria-label="Next Laboratory" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-700 hover:text-white text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-sm">
+                    <span class="hidden sm:inline"><%= th ? 'แลปถัดไป' : 'Next Lab' %></span>
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Sub-Bar: Multiple Labs Pill Selector -->
+        <div id="sub-labs-bar" class="px-5 py-2.5 bg-slate-50 flex items-center gap-2 overflow-x-auto">
+            <span class="text-xs font-extrabold text-slate-400 uppercase tracking-wider shrink-0 mr-1">
+                <i class="bi bi-layers-fill text-indigo-600"></i> <%= th ? 'ห้องปฏิบัติการ:' : 'Lab:' %>
+            </span>
+            <div id="sub-labs-list" class="flex items-center gap-2 flex-wrap"></div>
+        </div>
+    </div>
+
+    <!-- 360 Viewers Container (Row by Row: Photo 1 in Row 1, Photo 2 in Row 2) -->
+    <div id="viewers-stack-container" class="space-y-6"></div>
+</section>
+
+<script>
+(function () {
+    'use strict';
+
+    const LOCALE = <%- JSON.stringify(locale) %>;
+    const DEPTS = <%- JSON.stringify(laboratories) %>;
+
+    // Flatten all laboratories for global next/prev cycling
+    const ALL_LABS = [];
+    DEPTS.forEach((dept, dIdx) => {
+        dept.labs.forEach((lab, lIdx) => {
+            ALL_LABS.push({
+                deptIndex: dIdx,
+                labIndex: lIdx,
+                deptKey: dept.deptKey,
+                department: dept.department,
+                department_en: dept.department_en,
+                id: lab.id,
+                name: lab.name,
+                name_en: lab.name_en,
+                image360: lab.image360 || (lab.scenes && lab.scenes[0] && lab.scenes[0].image360),
+                scenes: lab.scenes
+            });
+        });
+    });
+
+    const totalCountEl = document.getElementById('total-labs-count');
+    if (totalCountEl) {
+        totalCountEl.textContent = `${ALL_LABS.length} ${LOCALE === 'th' ? 'ห้องปฏิบัติการ' : 'Laboratories'}`;
+    }
+
+    let currentDeptIndex = 0;
+    let currentLabIndex = 0;
+    let activeViewers = [];
+
+    function getLabScenes(lab) {
+        if (!lab) return [];
+        if (Array.isArray(lab.scenes) && lab.scenes.length > 0) {
+            return lab.scenes;
+        }
+        return [{
+            name: LOCALE === 'th' ? 'มุมมอง 360°' : '360° Panorama',
+            name_en: '360° Panorama',
+            image360: lab.image360,
+            minPitch: lab.minPitch,
+            maxPitch: lab.maxPitch,
+            minYaw: lab.minYaw,
+            maxYaw: lab.maxYaw,
+            initPitch: lab.initPitch,
+            initYaw: lab.initYaw
+        }];
+    }
+
+    // 1. Lenis Smooth Scroll + GSAP ScrollTrigger
+    gsap.registerPlugin(ScrollTrigger);
+    let lenis = null;
+    if (typeof Lenis !== 'undefined') {
+        lenis = new Lenis({ duration: 1.05, smoothWheel: true });
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+    }
+
+    // 2. Texture Loader with offscreen canvas scaling
+    const imageCache = {};
+
+    function loadLabTexture(url, callback, loaderEl) {
+        if (loaderEl) {
+            loaderEl.classList.remove('opacity-0', 'pointer-events-none');
+            loaderEl.classList.add('opacity-100');
+        }
+
+        function createTexFromSource(source) {
+            const tex = new THREE.CanvasTexture(source);
+            tex.minFilter = THREE.LinearFilter;
+            tex.magFilter = THREE.LinearFilter;
+            tex.generateMipmaps = false;
+            return tex;
+        }
+
+        if (imageCache[url]) {
+            if (loaderEl) {
+                loaderEl.classList.remove('opacity-100');
+                loaderEl.classList.add('opacity-0', 'pointer-events-none');
+            }
+            callback(createTexFromSource(imageCache[url]));
+            return;
+        }
+
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+            if (loaderEl) {
+                loaderEl.classList.remove('opacity-100');
+                loaderEl.classList.add('opacity-0', 'pointer-events-none');
+            }
+            const targetWidth = 4096;
+            const targetHeight = 2048;
+
+            let canvas;
+            if (img.width > targetWidth || img.height > targetHeight) {
+                canvas = document.createElement('canvas');
+                canvas.width = targetWidth;
+                canvas.height = targetHeight;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+            } else {
+                canvas = document.createElement('canvas');
+                canvas.width = img.width;
+                canvas.height = img.height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0);
+            }
+
+            imageCache[url] = canvas;
+            callback(createTexFromSource(canvas));
+        };
+        img.onerror = (err) => {
+            if (loaderEl) {
+                loaderEl.classList.remove('opacity-100');
+                loaderEl.classList.add('opacity-0', 'pointer-events-none');
+            }
+            console.error('Failed to load 360 photo:', url, err);
+        };
+        img.src = url;
+    }
+
+    // 3. Factory function for creating an independent 360 viewer row
+    function create360Viewer(canvasBox, sceneData, loaderEl, hintEl, cardEl) {
+        let renderer, camera, scene, sphereMesh;
+        let isPointerDown = false;
+        let startX = 0, startY = 0;
+        let startLon = 0, startLat = 0;
+        let lon = typeof sceneData.initYaw === 'number' ? sceneData.initYaw : 0;
+        let lat = typeof sceneData.initPitch === 'number' ? sceneData.initPitch : 0;
+        let targetLon = lon, targetLat = lat;
+        let fov = 72, targetFov = 72;
+        let autoRotate = true;
+        let animId = null;
+
+        const minPitch = typeof sceneData.minPitch === 'number' ? sceneData.minPitch : -80;
+        const maxPitch = typeof sceneData.maxPitch === 'number' ? sceneData.maxPitch : 80;
+        const minYaw = typeof sceneData.minYaw === 'number' ? sceneData.minYaw : null;
+        const maxYaw = typeof sceneData.maxYaw === 'number' ? sceneData.maxYaw : null;
+
+        const width = canvasBox.clientWidth || 900;
+        const height = canvasBox.clientHeight || 480;
+
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(fov, width / height, 1, 1100);
+        camera.target = new THREE.Vector3(0, 0, 0);
+
+        const geometry = new THREE.SphereGeometry(500, 72, 48);
+        geometry.scale(-1, 1, 1);
+
+        const material = new THREE.MeshBasicMaterial({ color: 0xffffff });
+        sphereMesh = new THREE.Mesh(geometry, material);
+        scene.add(sphereMesh);
+
+        renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(width, height);
+        canvasBox.innerHTML = '';
+        canvasBox.appendChild(renderer.domElement);
+
+        loadLabTexture(sceneData.image360, (tex) => {
+            sphereMesh.material.map = tex;
+            sphereMesh.material.needsUpdate = true;
+        }, loaderEl);
+
+        function onPointerDown(e) {
+            isPointerDown = true;
+            autoRotate = false;
+            startX = e.clientX;
+            startY = e.clientY;
+            startLon = targetLon;
+            startLat = targetLat;
+            if (hintEl) hintEl.style.opacity = '0';
+        }
+
+        function onPointerMove(e) {
+            if (!isPointerDown) return;
+            const dx = e.clientX - startX;
+            const dy = e.clientY - startY;
+
+            let nextLon = startLon - dx * 0.22;
+            if (minYaw !== null && maxYaw !== null) {
+                nextLon = Math.max(minYaw, Math.min(maxYaw, nextLon));
+            }
+            targetLon = nextLon;
+            targetLat = Math.max(minPitch, Math.min(maxPitch, startLat + dy * 0.22));
+        }
+
+        function onPointerUp() {
+            isPointerDown = false;
+        }
+
+        function onResize() {
+            if (!renderer || !camera) return;
+            const w = canvasBox.clientWidth || 900;
+            const h = canvasBox.clientHeight || 480;
+            camera.aspect = w / h;
+            camera.updateProjectionMatrix();
+            renderer.setSize(w, h);
+        }
+
+        canvasBox.addEventListener('pointerdown', onPointerDown);
+        window.addEventListener('pointermove', onPointerMove);
+        window.addEventListener('pointerup', onPointerUp);
+        window.addEventListener('resize', onResize);
+
+        function animate() {
+            animId = requestAnimationFrame(animate);
+
+            if (autoRotate && !isPointerDown) {
+                targetLon += 0.08;
+            }
+
+            lon += (targetLon - lon) * 0.1;
+            lat += (targetLat - lat) * 0.1;
+            fov += (targetFov - fov) * 0.12;
+
+            if (Math.abs(camera.fov - fov) > 0.05) {
+                camera.fov = fov;
+                camera.updateProjectionMatrix();
+            }
+
+            const phi = THREE.MathUtils.degToRad(90 - lat);
+            const theta = THREE.MathUtils.degToRad(lon);
+
+            camera.target.x = 500 * Math.sin(phi) * Math.cos(theta);
+            camera.target.y = 500 * Math.cos(phi);
+            camera.target.z = 500 * Math.sin(phi) * Math.sin(theta);
+            camera.lookAt(camera.target);
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+
+        return {
+            toggleAutoRotate: () => { autoRotate = !autoRotate; },
+            zoomIn: () => { targetFov = Math.max(35, targetFov - 10); },
+            zoomOut: () => { targetFov = Math.min(95, targetFov + 10); },
+            reset: () => {
+                const initPitch = typeof sceneData.initPitch === 'number' ? sceneData.initPitch : 0;
+                const initYaw = typeof sceneData.initYaw === 'number' ? sceneData.initYaw : 0;
+                targetLat = Math.max(minPitch, Math.min(maxPitch, initPitch));
+                targetLon = minYaw !== null && maxYaw !== null
+                    ? Math.max(minYaw, Math.min(maxYaw, initYaw))
+                    : initYaw;
+                targetFov = 72;
+                autoRotate = true;
+            },
+            toggleFullscreen: () => {
+                if (!cardEl) return;
+                cardEl.classList.toggle('stage-fullscreen');
+                setTimeout(onResize, 60);
+            },
+            dispose: () => {
+                if (animId) cancelAnimationFrame(animId);
+                canvasBox.removeEventListener('pointerdown', onPointerDown);
+                window.removeEventListener('pointermove', onPointerMove);
+                window.removeEventListener('pointerup', onPointerUp);
+                window.removeEventListener('resize', onResize);
+                if (geometry) geometry.dispose();
+                if (material) material.dispose();
+                if (renderer) {
+                    renderer.dispose();
+                    if (renderer.domElement && renderer.domElement.parentNode) {
+                        renderer.domElement.parentNode.removeChild(renderer.domElement);
+                    }
+                }
+            }
+        };
+    }
+
+    // 4. Render Lab Viewers (Row by Row: Photo 1 in Row 1, Photo 2 in Row 2)
+    const viewersStack = document.getElementById('viewers-stack-container');
+    const activeDeptName = document.getElementById('active-dept-name');
+    const activeLabTitleText = document.getElementById('active-lab-title-text');
+    const activeScenesCountBadge = document.getElementById('active-scenes-count-badge');
+    const subLabsList = document.getElementById('sub-labs-list');
+    const subLabsBar = document.getElementById('sub-labs-bar');
+
+    function renderLabViewerRows(lab) {
+        // Dispose existing active viewers
+        activeViewers.forEach(v => v.dispose());
+        activeViewers = [];
+        viewersStack.innerHTML = '';
+
+        const scenes = getLabScenes(lab);
+
+        if (activeScenesCountBadge) {
+            if (scenes.length > 1) {
+                activeScenesCountBadge.textContent = LOCALE === 'th' ? `${scenes.length} ภาพ 360° (แสดงเรียงแถว)` : `${scenes.length} 360° Views`;
+                activeScenesCountBadge.classList.remove('hidden');
+            } else {
+                activeScenesCountBadge.textContent = '360° Panorama';
+                activeScenesCountBadge.classList.remove('hidden');
+            }
+        }
+
+        scenes.forEach((sc, sIdx) => {
+            const card = document.createElement('div');
+            card.className = 'viewer-scene-card bg-white border border-slate-200/90 rounded-[28px] shadow-xl shadow-indigo-950/5 overflow-hidden';
+
+            const labNumText = `Lab ${currentLabIndex + 1}`;
+            const sceneDisplayName = (LOCALE === 'th' ? sc.name : sc.name_en) || `${LOCALE === 'th' ? `ภาพที่ ${sIdx + 1}` : `Photo ${sIdx + 1}`} (${labNumText})`;
+            const sceneSubLabel = scenes.length > 1
+                ? (LOCALE === 'th' ? `ภาพที่ ${sIdx + 1} (${labNumText})` : `Photo ${sIdx + 1} (${labNumText})`)
+                : (LOCALE === 'th' ? `ภาพ 360° (${labNumText})` : `360° View (${labNumText})`);
+
+            card.innerHTML = `
+                <div class="px-5 py-3.5 bg-white border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-xs font-extrabold border border-indigo-200/60 shrink-0">
+                            0${sIdx + 1}
+                        </span>
+                        <div class="min-w-0">
+                            <span class="text-[11px] font-extrabold text-indigo-600 uppercase tracking-wider block">
+                                ${sceneSubLabel}
+                            </span>
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 truncate">
+                                ${sceneDisplayName}
+                            </h3>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <button type="button" class="btn-rotate-card px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5 cursor-pointer">
+                            <i class="bi bi-arrow-repeat"></i>
+                            <span class="hidden sm:inline">${LOCALE === 'th' ? 'หมุนอัตโนมัติ' : 'Auto Rotate'}</span>
+                        </button>
+                        <div class="inline-flex items-center bg-slate-100 rounded-xl p-0.5 border border-slate-200/70">
+                            <button type="button" class="btn-zoomin-card w-7 h-7 rounded-lg text-slate-700 hover:bg-white hover:text-indigo-600 flex items-center justify-center cursor-pointer" title="Zoom In">
+                                <i class="bi bi-zoom-in text-xs"></i>
+                            </button>
+                            <button type="button" class="btn-zoomout-card w-7 h-7 rounded-lg text-slate-700 hover:bg-white hover:text-indigo-600 flex items-center justify-center cursor-pointer" title="Zoom Out">
+                                <i class="bi bi-zoom-out text-xs"></i>
+                            </button>
+                            <button type="button" class="btn-reset-card w-7 h-7 rounded-lg text-slate-700 hover:bg-white hover:text-indigo-600 flex items-center justify-center cursor-pointer" title="Reset View">
+                                <i class="bi bi-arrow-counterclockwise text-xs"></i>
+                            </button>
+                        </div>
+                        <button type="button" class="btn-fs-card px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors inline-flex items-center gap-1.5 cursor-pointer shadow-sm">
+                            <i class="bi bi-arrows-fullscreen text-xs"></i>
+                            <span class="hidden sm:inline">${LOCALE === 'th' ? 'เต็มจอ' : 'Fullscreen'}</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="relative h-[460px] sm:h-[540px] bg-slate-900 select-none overflow-hidden viewport-360-wrapper">
+                    <div class="canvas-360-box absolute inset-0 cursor-grab active:cursor-grabbing"></div>
+                    <div class="card-loader absolute inset-0 z-20 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center transition-opacity duration-300 opacity-0 pointer-events-none">
+                        <div class="flex flex-col items-center gap-2 p-4 rounded-2xl bg-slate-900/80 text-white border border-white/10 shadow-xl">
+                            <div class="w-8 h-8 border-3 border-indigo-400 border-t-transparent rounded-full animate-spin"></div>
+                            <span class="text-xs font-bold tracking-wide">${LOCALE === 'th' ? 'กำลังโหลดภาพ 360°...' : 'Loading 360°...'}</span>
+                        </div>
+                    </div>
+                    <div class="card-hint absolute bottom-4 left-1/2 -translate-x-1/2 z-10 pointer-events-none transition-opacity duration-500">
+                        <div class="px-4 py-2 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-xs font-bold flex items-center gap-2 shadow-lg border border-white/15">
+                            <i class="bi bi-hand-index-thumb"></i>
+                            <span>${LOCALE === 'th' ? 'คลิกค้างแล้วลากซ้าย-ขวา-บน-ล่าง เพื่อหมุนดู 360°' : 'Click and drag to look around in 360°'}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            viewersStack.appendChild(card);
+
+            const canvasBox = card.querySelector('.canvas-360-box');
+            const loaderEl = card.querySelector('.card-loader');
+            const hintEl = card.querySelector('.card-hint');
+
+            const viewer = create360Viewer(canvasBox, sc, loaderEl, hintEl, card);
+            activeViewers.push(viewer);
+
+            card.querySelector('.btn-rotate-card').addEventListener('click', viewer.toggleAutoRotate);
+            card.querySelector('.btn-zoomin-card').addEventListener('click', viewer.zoomIn);
+            card.querySelector('.btn-zoomout-card').addEventListener('click', viewer.zoomOut);
+            card.querySelector('.btn-reset-card').addEventListener('click', viewer.reset);
+            card.querySelector('.btn-fs-card').addEventListener('click', viewer.toggleFullscreen);
+        });
+    }
+
+    function renderSubLabsPills(deptIdx, activeLabIdx) {
+        const dept = DEPTS[deptIdx];
+        subLabsList.innerHTML = '';
+
+        if (!subLabsBar) return;
+        if (dept.labs.length <= 1) {
+            subLabsBar.classList.add('hidden');
+        } else {
+            subLabsBar.classList.remove('hidden');
+        }
+
+        dept.labs.forEach((lab, lIdx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const isActive = lIdx === activeLabIdx;
+            btn.className = `lab-pill-btn px-3.5 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                isActive
+                    ? 'is-active bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                    : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-400 hover:text-indigo-600'
+            }`;
+            const labDisplayName = LOCALE === 'th' ? lab.name : lab.name_en;
+            btn.innerHTML = `<span class="opacity-75 mr-1">Lab ${lIdx + 1}:</span> <span>${labDisplayName}</span>`;
+
+            btn.addEventListener('click', () => {
+                selectLab(deptIdx, lIdx);
+            });
+            subLabsList.appendChild(btn);
+        });
+    }
+
+    function selectLab(deptIdx, labIdx) {
+        if (deptIdx < 0 || deptIdx >= DEPTS.length) return;
+        const dept = DEPTS[deptIdx];
+        if (labIdx < 0 || labIdx >= dept.labs.length) return;
+
+        currentDeptIndex = deptIdx;
+        currentLabIndex = labIdx;
+        const lab = dept.labs[labIdx];
+
+        // Update Text
+        if (activeDeptName) {
+            activeDeptName.textContent = LOCALE === 'th' ? dept.department : dept.department_en;
+        }
+        if (activeLabTitleText) {
+            activeLabTitleText.textContent = LOCALE === 'th' ? lab.name : lab.name_en;
+        }
+
+        // Update Top Department Selector Active States
+        document.querySelectorAll('.dept-selector-btn').forEach((btn, i) => {
+            btn.classList.toggle('is-active', i === deptIdx);
+        });
+
+        // Update Sub-Labs Pills
+        renderSubLabsPills(deptIdx, labIdx);
+
+        // Render viewers in stacked rows!
+        renderLabViewerRows(lab);
+    }
+
+    // Top Dept Buttons Click Handler
+    document.querySelectorAll('.dept-selector-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const dIdx = Number(btn.dataset.deptIdx);
+            selectLab(dIdx, 0);
+        });
+    });
+
+    // Global Prev / Next Switchers across all laboratories
+    function findGlobalIndex(dIdx, lIdx) {
+        return ALL_LABS.findIndex(item => item.deptIndex === dIdx && item.labIndex === lIdx);
+    }
+
+    const prevLabBtn = document.getElementById('btn-prev-lab');
+    if (prevLabBtn) {
+        prevLabBtn.addEventListener('click', () => {
+            const curGlobal = findGlobalIndex(currentDeptIndex, currentLabIndex);
+            const prevGlobal = (curGlobal - 1 + ALL_LABS.length) % ALL_LABS.length;
+            const target = ALL_LABS[prevGlobal];
+            selectLab(target.deptIndex, target.labIndex);
+        });
+    }
+
+    const nextLabBtn = document.getElementById('btn-next-lab');
+    if (nextLabBtn) {
+        nextLabBtn.addEventListener('click', () => {
+            const curGlobal = findGlobalIndex(currentDeptIndex, currentLabIndex);
+            const nextGlobal = (curGlobal + 1) % ALL_LABS.length;
+            const target = ALL_LABS[nextGlobal];
+            selectLab(target.deptIndex, target.labIndex);
+        });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        selectLab(0, 0);
+    });
+})();
+</script>
+
+<%- include('partials/footer') %>

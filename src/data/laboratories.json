@@ -1,0 +1,137 @@
+[
+  {
+    "deptKey": "civil",
+    "department": "ภาควิชาวิศวกรรมโยธา",
+    "department_en": "Department of Civil Engineering",
+    "labs": [
+      {
+        "id": "civil-1",
+        "name": "ห้องปฏิบัติการชลศาสตร์อัจฉริยะ (LAB น้ำ)",
+        "name_en": "Smart Hydraulics Laboratory",
+        "scenes": [
+          {
+            "name": "ภาพที่ 1 ",
+            "name_en": "Photo 1 ",
+            "image360": "/images/labs/ce_1.jpg",
+            "minPitch": 0,
+            "maxPitch": 10,
+            "minYaw": null,
+            "maxYaw": null,
+            "initPitch": 0,
+            "initYaw": 0
+          },
+          {
+            "name": "ภาพที่ 2 ",
+            "name_en": "Photo 2",
+            "image360": "/images/labs/ce_1_2.jpg",
+            "minPitch": -20,
+            "maxPitch": 25,
+            "minYaw": null,
+            "maxYaw": null,
+            "initPitch": 0,
+            "initYaw": 0
+          }
+        ],
+        "minPitch": 0,
+        "maxPitch": 10,
+        "minYaw": null,
+        "maxYaw": null,
+        "initPitch": 0,
+        "initYaw": 0
+      },
+      {
+        "id": "civil-2",
+        "name": "LAB โครงสร้าง",
+        "name_en": "Structural Engineering Laboratory",
+        "image360": "/images/labs/ce_2.jpg",
+        "minPitch": -20,
+        "maxPitch": 25,
+        "minYaw": null,
+        "maxYaw": null,
+        "initPitch": 0,
+        "initYaw": 0
+      }
+    ]
+  },
+  {
+    "deptKey": "electrical",
+    "department": "ภาควิชาวิศวกรรมไฟฟ้า",
+    "department_en": "Department of Electrical Engineering",
+    "labs": [
+      {
+        "id": "electrical-1",
+        "name": "ห้องปฏิบัติการเครื่องจักรกลไฟฟ้า",
+        "name_en": "Electrical Machines Laboratory",
+        "image360": "/images/labs/ee_1.jpg",
+        "minPitch": -30,
+        "maxPitch": 35,
+        "minYaw": null,
+        "maxYaw": null,
+        "initPitch": 0,
+        "initYaw": 0
+      },
+      {
+        "id": "electrical-2",
+        "name": "ห้องปฏิบัติการโครงข่ายไฟฟ้าอัจฉริยะ",
+        "name_en": "Smart Grid Laboratory",
+        "image360": "/images/labs/ee_2.jpg",
+        "minPitch": -30,
+        "maxPitch": -20,
+        "minYaw": null,
+        "maxYaw": null,
+        "initPitch": 0,
+        "initYaw": 0
+      }
+    ]
+  },
+  {
+    "deptKey": "environmental",
+    "department": "ภาควิชาวิศวกรรมสิ่งแวดล้อม",
+    "department_en": "Department of Environmental Engineering",
+    "labs": [
+      {
+        "id": "environmental-1",
+        "name": "ห้องปฏิบัติการวิเคราะห์น้ำและสารอันตราย",
+        "name_en": "Laboratory for Water and Hazardous Substance Analysis",
+        "image360": "/images/labs/env_1.jpg",
+        "minPitch": -35,
+        "maxPitch": 0,
+        "minYaw": -90,
+        "maxYaw": 90,
+        "initPitch": 0,
+        "initYaw": 0
+      },
+      {
+        "id": "environmental-2",
+        "name": "โรงนำร่องระบบน้ำและน้ำเสีย",
+        "name_en": "Water and Wastewater System Pilot Plant",
+        "image360": "/images/labs/env_2.jpg",
+        "minPitch": -35,
+        "maxPitch": 40,
+        "minYaw": null,
+        "maxYaw": null,
+        "initPitch": 0,
+        "initYaw": 0
+      }
+    ]
+  },
+  {
+    "deptKey": "plasma",
+    "department": "สาขาวิชาวิศวกรรมเทคโนโลยีพลาสมาและระบบกลไฟฟ้าจุลภาค",
+    "department_en": "Plasma and Microelectromechanical Systems Engineering",
+    "labs": [
+      {
+        "id": "plasma-1",
+        "name": "ศูนย์วิจัยเทคโนโลยีระบบจุลภาคอัจฉริยะ",
+        "name_en": "Smart Microsystems Technology Research Center : (STMR Center)",
+        "image360": "/images/labs/pls_1.jpg",
+        "minPitch": -20,
+        "maxPitch": 25,
+        "minYaw": null,
+        "maxYaw": null,
+        "initPitch": 0,
+        "initYaw": 0
+      }
+    ]
+  }
+]

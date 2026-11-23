@@ -28,14 +28,15 @@ graduate-node/
 ├── package.json                   # Dependencies: express, ejs, cookie-parser, dotenv
 ├── src/
 │   ├── config/
-│   │   └── datasets.js            # โหลดไฟล์ JSON หลักเข้าหน่วยความจำ (programs, i18n, categories, theses) และเก็บ mapping รูปปก majorCovers
+│   │   └── datasets.js            # โหลดไฟล์ JSON หลักเข้าหน่วยความจำ (programs, i18n, laboratories, categories, theses) และเก็บ mapping รูปปก majorCovers
 │   ├── middleware/
 │   │   └── i18n.js                # Middleware จัดการภาษา (TH/EN) จาก ?lang= หรือ Cookie 'locale' และผูกตัวแปรลง res.locals
 │   ├── routes/
-│   │   ├── pageRoutes.js          # Routes สำหรับหน้าเว็บหลัก (/, /programs, /programs/:code, /research, /scholarships)
+│   │   ├── pageRoutes.js          # Routes สำหรับหน้าเว็บหลัก (/, /programs, /programs/:code, /research, /scholarships, /laboratory)
 │   │   └── apiRoutes.js           # Routes สำหรับ API (POST /api/chatbot/send-message)
 │   └── data/
 │       ├── programs.json          # ข้อมูลหลักสูตรบัณฑิตศึกษาทั้ง 23 หลักสูตร (แผนการเรียน, หน่วยกิต, วันเรียน, ค่าเทอม, คุณสมบัติ)
+│       ├── laboratories.json      # ข้อมูลห้องปฏิบัติการ 360° ของ 4 ภาควิชา (Civil, Electrical, Environmental, Plasma) พร้อมตั้งค่าขอบเขตการหมุน (minPitch, maxPitch, minYaw, maxYaw, initPitch, initYaw) แยกตามแต่ละห้อง
 │       └── i18n.json              # คำแปล UI สองภาษา (th, en)
 ├── public/
 │   ├── data/
@@ -43,20 +44,23 @@ graduate-node/
 │   │   ├── theses.json            # ข้อมูลวิทยานิพนธ์ทั้งหมด 2,044 รายการ (มีฟิลด์ major และ major_en ครบ 100% ทุกรายการ)
 │   │   ├── teachers.json          # ข้อมูลรหัสอาจารย์และสาขาวิชา
 │   │   └── majors.json            # ข้อมูลรายชื่อสาขาวิชาอ้างอิง
-│   ├── docs/scholarships/         # ไฟล์ PDF ประกาศทุนการศึกษา (CMUGS_2569_th.pdf, Announcement_2026_en.pdf, TA_RA_2569_th.pdf, TA_RA_2026_en.pdf)
-│   ├── images/                    # รูปภาพแบนเนอร์, โลโก้คณะ (logo.png), โลโก้ภาควิชา และรูปปกหลักสูตร (images/programs/*)
+│   ├── docs/scholarships/         # ไฟล์ PDF ประกาศทุนการศึกษา (CMUGS_2569_th.pdf, Announcement_2026_en.pdf, 69_tara_th.pdf, 69_tara_en.pdf)
+│   ├── images/
+│   │   ├── labs/                  # ไฟล์รูปภาพ 360° Equirectangular พาโนรามาของห้องปฏิบัติการ (civil-1-360.jpg, civil-2-360.jpg, ee_1.jpg, ee_2.jpg, env_1.jpg, env_2.jpg, pls_1.jpg)
+│   │   └── programs/              # รูปภาพแบนเนอร์, โลโก้คณะ (logo.png), โลโก้ภาควิชา และรูปปกหลักสูตร
 │   └── js/
 │       └── chatbot.js             # สคริปต์ Floating AI Chatbot Widget (ปัจจุบันถูกคอมเมนต์ซ่อนไว้ใน footer.ejs)
 └── views/
     ├── partials/
-    │   ├── head.ejs               # <head>, Tailwind Config (ธีมสีเลือดหมู #5b171e), Global CSS Animations, และ include('navbar')
-    │   ├── navbar.ejs             # แถบเมนูหลัก, โลโก้คณะ (/images/logo.png), ปุ่มสลับภาษา TH/EN
-    │   └── footer.ejs             # ส่วนท้ายเว็บ, Scroll Reveal Observer script, และจุดเรียก chatbot.js (ซ่อนอยู่)
-    ├── home.ejs                   # หน้าแรก (Hero Carousel 4 สไลด์, การ์ด 3 หมวดหลัก, กริด 10 ภาควิชา/สาขา, และกล่องดาวน์โหลดเอกสารทุน)
-    ├── programs.ejs               # หน้ารวมหลักสูตร + ตัวกรอง Sidebar (ระดับปริญญา, เวลาเรียน/วันเรียน, ค่าเทอม/เทอม, ภาควิชา, ค้นหาคำ)
-    ├── program-show.ejs           # หน้ารายละเอียดแต่ละหลักสูตร (/programs/:code)
-    ├── research.ejs               # หน้าค้นหางานวิจัย/วิทยานิพนธ์ (กรอง Keyword 2 ระดับ, ค้นหา, เรียงลำดับ, แสดงป้ายสาขาวิชาที่ลิงก์ไปหน้าหลักสูตร)
-    └── scholarships.ejs           # หน้าดาวน์โหลดเอกสารประกาศทุนการศึกษา
+    │   ├── head.ejs               # <head>, Tailwind Config (ธีมสีม่วง มช. #6861ac), Global CSS, และ include('navbar')
+    │   ├── navbar.ejs             # แถบเมนูลอยทรงแคปซูล (Floating Capsule Navbar), โลโก้คณะ, ปุ่มสลับภาษา TH/EN
+    │   └── footer.ejs             # ส่วนท้ายเว็บ, Scroll Reveal Observer script
+    ├── home.ejs                   # หน้าแรก (Clean & Modern Hero, กล่องสถิติภาพรวม 4 มิติ, การ์ด 4 เส้นทางหลักรวม Virtual Lab 360°, รายชื่อภาควิชาแบบ Compact Grid, และเอกสารดาวน์โหลดทุนการศึกษา)
+    ├── programs.ejs               # หน้ารวมหลักสูตร + ตัวกรอง Tactile Filter Pills (ระดับ, เวลาเรียน, ค่าเทอม, ภาควิชา)
+    ├── program-show.ejs           # หน้ารายละเอียดหลักสูตร + แท็บสลับแผนการเรียน (Plan Tab Switcher)
+    ├── research.ejs               # หน้าค้นหางานวิจัย/วิทยานิพนธ์ (กรอง Keyword 2 ระดับ, Toolbar ค้นหาและเรียงลำดับ)
+    ├── scholarships.ejs           # หน้าดาวน์โหลดเอกสารประกาศทุนการศึกษา (2-Column Document Bento Cards)
+    └── laboratory.ejs             # หน้าห้องปฏิบัติการ 360 องศา (Three.js WebGL Viewer + GSAP ScrollTrigger + Lenis) ไม่มีภาพนิ่งกวนสายตา รองรับหลายห้องต่อภาควิชา และจำกัดองศาการหมุนเฉพาะแต่ละรูป
 ```
 
 ---
@@ -90,17 +94,27 @@ graduate-node/
   - ปุ่ม Radio ทุกตัวสามารถคลิกซ้ำเพื่อยกเลิกการเลือกได้ และปุ่ม `#btn-reset-filters` ล้างค่าทั้งหมดได้ทันทีโดยไม่ต้องรีโหลดหน้า
 
 ### 3.3 หน้างานวิจัยและวิทยานิพนธ์ (`/research`)
-- ไฟล์: `views/research.ejs` และ `public/data/theses.json`
-- โหลดข้อมูลแบบ Client-side จาก `/data/categories.json`, `/data/theses.json`, และ `/data/teachers.json`
+- ไฟล์: `views/research.ejs`, `public/data/categories.json`, และ `public/data/theses.json`
+- **โครงสร้างการแสดงผลแบบ Cascading (Cascading Accordion List Architecture):**
+  - แสดงผลรายชื่อ **หลักสูตร/ภาควิชาครบทั้ง 12 สาขาวิชาในรูปแบบ Cascading Accordion** เรียงต่อกันลงมาอย่างเป็นระเบียบ ไม่ใช้ Card ขนาดใหญ่ ช่วยประหยัดพื้นที่หน้าจอสูงสุด
+  - แต่ละแถบหลักสูตรมี ไอคอนภาควิชา, ชื่อสาขาวิชา (TH/EN), ชื่อภาควิชา, แท็กตัวอย่าง, Badge แสดงจำนวนหัวข้องานวิจัย (คำนวณแบบ Dynamic ตาม Keyword และคำค้นหา), ปุ่มลัด "ข้อมูลหลักสูตร" (`/programs/:code`), และปุ่มลูกศรคลี่ดูหัวข้อ
+  - เมื่อคลิกที่แถบหลักสูตรใด แถวนั้นจะ **Cascade คลี่รายการหัวข้องานวิจัยของหลักสูตรนั้นลงมาทันที** พร้อมการค้นหา การเรียงลำดับ การแบ่งหน้าย่อยในตัว และคลิกเปิด Modal ดูรายละเอียดได้โดยไม่ต้องเปลี่ยนหน้า
+  - **ซ่อนสาขาที่ไม่มีผลงานวิจัยอัตโนมัติ:** เมื่อพิมพ์ค้นหาหรือเลือกคำสำคัญ หากสาขาใดไม่มีผลงานวิจัยที่ตรงเงื่อนไข (`count === 0`) ระบบจะไม่แสดงแถบของสาขานั้นเลย เพื่อความกระชับและไม่รกหน้าจอ (จะแสดงเฉพาะสาขาที่มีผลงานจริงเท่านั้น)
+  - มีปุ่ม "ย่อทั้งหมด (Collapse All)" สำหรับพับเก็บทุกแถบได้อย่างรวดเร็ว
+  - ซ่อน Hero Banner ด้านบนโดยอัตโนมัติเมื่อมีการค้นหาหรือเลือกตัวกรอง เพื่อคืนพื้นที่หน้าจอให้กับเนื้อหาผลลัพธ์
+- **การปรับปรุงคำสำคัญหมวดไฟฟ้า (Electrical & Electronics):**
+  - **Level 1:** เพิ่ม/ปรับเป็น `Electronics` และ `Electrical`
+  - **Level 2:** รองรับ 7 หมวดหมู่ย่อยครบถ้วน ได้แก่ `EV`, `Electronics`, `Electrical`, `Semiconductor`, `Telecommunication`, `Optical`, และ `Wireless`
+  - มีการจัดทำ Pattern Matching และแท็ก Keyword เพิ่มเติมใน `public/data/theses.json` อย่างแม่นยำ
 - **การแสดงผลสาขาวิชา (ไม่แสดงชื่ออาจารย์):**
   - ทั้งในการ์ดรายการวิทยานิพนธ์ (`#thesis-list`) และใน Modal รายละเอียด (`#thesisModal`) จะ **ไม่แสดงชื่ออาจารย์ที่ปรึกษา** แต่แสดงเฉพาะ **สาขาวิชา (`major` / `major_en`)**
-  - ข้อมูลใน `public/data/theses.json` ทั้ง 2,044 รายการ มีฟิลด์ `major` และ `major_en` ครบ 100% (รายการที่เคยไม่มีสาขาของอาจารย์ถูกเติมด้วยสาขาที่เกี่ยวข้องตามหมวดงานวิจัยเรียบร้อยแล้ว)
+  - ข้อมูลใน `public/data/theses.json` ทั้ง 2,044 รายการ มีฟิลด์ `major` และ `major_en` ครบ 100%
 - **ลิงก์เชื่อมโยงสาขาวิชาไปยังหน้าหลักสูตร (`getProgramUrl`):**
   - ป้ายชื่อสาขาวิชาในหน้างานวิจัยและใน Modal เป็นลิงก์ `<a href="/programs/:code">` ที่คลิกเพื่อเปิดหน้ารายละเอียดของหลักสูตรนั้นได้ทันที
 
 ### 3.4 โทนสีและอัตลักษณ์ (Theme & Branding)
-- **สีหลัก (Primary Color):** `#5b171e` (สีเลือดหมูประจำคณะวิศวกรรมศาสตร์ มช.)
-- กำหนดค่าผ่าน `tailwind.config.theme.extend.colors` ใน `views/partials/head.ejs` โดยปรับพาเลตต์สี `brand`, `indigo`, `violet`, `pink`, และ `fuchsia` ให้เป็นเฉดสีเลือดหมู (`#5b171e` ที่ระดับ `600`) เพื่อให้คลาสสีทั้งหมดของเว็บไซต์คุมโทนเดียวกัน
+- **สีหลัก (Primary Color):** `#6861ac` (สีม่วงดอกรักประจำมหาวิทยาลัยเชียงใหม่)
+- กำหนดค่าผ่าน `tailwind.config.theme.extend.colors` ใน `views/partials/head.ejs` โดยปรับพาเลตต์สี `brand`, `indigo`, `violet`, `pink`, และ `fuchsia` ให้เป็นเฉดสีม่วง มช. (`#6861ac` ที่ระดับ `600`) เพื่อให้คลาสสีทั้งหมดของเว็บไซต์คุมโทนเดียวกัน
 - **โลโก้เว็บไซต์:** ใช้ไฟล์ `public/images/logo.png` (โลโก้ช้างชูเฟือง ENGINEERING CHIANG MAI UNIVERSITY) แสดงผลที่ Navbar (`views/partials/navbar.ejs`) และ Favicon (`views/partials/head.ejs`)
 
 ### 3.5 ระบบ AI Chatbot (สถานะปัจจุบัน: ซ่อนไว้)

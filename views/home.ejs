@@ -1,416 +1,305 @@
 <%- include('partials/head') %>
 
-<!-- ================= 1. MULTI-BANNER HERO CAROUSEL (Tailwind + Vanilla JS) ================= -->
-<section class="pt-6 pb-4">
+<!-- ================= 1. CLEAN & MODERN HERO ================= -->
+<section class="pt-4 pb-8">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div id="hero-carousel" class="relative rounded-[32px] overflow-hidden shadow-2xl shadow-indigo-600/20 bg-slate-900 border border-white/40 reveal-item">
+        <div class="bento-card rounded-[32px] p-6 sm:p-12 relative overflow-hidden reveal-item">
+            <!-- Subtle Decorative Ambient Light -->
+            <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-indigo-600/10 blur-3xl pointer-events-none"></div>
 
-            <!-- Slides Wrapper -->
-            <div class="relative min-h-[480px] sm:min-h-[520px]">
+            <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <!-- Left Content (7 cols) -->
+                <div class="lg:col-span-7">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-200/80 text-xs font-extrabold text-indigo-700 mb-4">
+                        <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+                        <span><%= th ? 'คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่' : 'Faculty of Engineering, Chiang Mai University' %></span>
+                    </div>
 
-                <!-- Slide 0: Graduate Admissions -->
-                <div class="hero-slide transition-opacity duration-700 opacity-100 relative z-10 min-h-[480px] sm:min-h-[520px] flex items-center px-6 sm:px-14 pt-12 pb-28 text-white" data-slide="0">
-                    <div class="absolute inset-0 bg-cover bg-center scale-105 transition-transform duration-1000" style="background-image: url('/images/hero-grad-campus.png');"></div>
-                    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-indigo-950/75 to-indigo-600/30"></div>
+                    <h1 class="text-3xl sm:text-5xl font-black leading-tight tracking-tight text-slate-900 mb-4">
+                        <%= th ? 'การศึกษาต่อระดับบัณฑิตศึกษา' : 'Graduate Engineering Studies' %>
+                        <span class="block text-indigo-600 text-2xl sm:text-4xl mt-1"><%= th ? 'ปริญญาโท และ ปริญญาเอก' : 'Master\'s & Doctoral Programs' %></span>
+                    </h1>
 
-                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full">
-                        <div class="lg:col-span-7">
-                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-bold uppercase tracking-wider text-indigo-100 mb-4">
-                                <span class="w-2 h-2 rounded-full bg-pink-400 shadow-[0_0_10px_#d96b77]"></span>
-                                <span><%= t('site.hero_label') %></span>
-                            </div>
-                            <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight bg-gradient-to-r from-white via-indigo-100 to-pink-200 bg-clip-text text-transparent mb-4">
-                                <%= t('site.hero_title') %>
-                            </h1>
-                            <p class="text-base sm:text-lg text-white/85 max-w-xl mb-7 leading-relaxed">
-                                <%= th
-                                    ? 'ศูนย์รวมข้อมูลหลักสูตรปริญญาโท-เอก งานวิจัยวิทยานิพนธ์ และทุนการศึกษา คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่'
-                                    : 'Explore Master\'s & Doctoral programs, thesis research repository, and scholarships at the Faculty of Engineering, Chiang Mai University.' %>
-                            </p>
-                            <div class="flex flex-wrap gap-3.5">
-                                <a href="/programs" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-500/40 hover:-translate-y-1 hover:shadow-pink-500/50 transition-all">
-                                    <span><%= t('site.home_find_program') %></span>
-                                    <i class="bi bi-arrow-right"></i>
-                                </a>
-                                <a href="/scholarships" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-white/15 backdrop-blur-md border border-white/30 text-white font-bold text-sm sm:text-base hover:bg-white/25 hover:-translate-y-1 transition-all">
-                                    <i class="bi bi-award-fill"></i>
-                                    <span><%= th ? 'ดูทุนการศึกษา' : 'Scholarships' %></span>
-                                </a>
-                            </div>
-                        </div>
-                        <div class="hidden lg:block lg:col-span-5">
-                            <div class="bg-slate-900/55 backdrop-blur-xl border border-white/20 rounded-3xl p-4 shadow-2xl animate-float-slow">
-                                <img src="/images/hero-grad-campus.png" alt="CMU Engineering" class="w-full h-52 object-cover rounded-2xl mb-3 border border-white/20">
-                                <div class="flex items-center justify-between px-1">
-                                    <div>
-                                        <div class="font-bold text-white text-sm"><%= th ? 'คณะวิศวกรรมศาสตร์ มช.' : 'Faculty of Engineering, CMU' %></div>
-                                        <div class="text-xs text-indigo-200"><%= th ? 'สาขาวิชาต่างๆ ' : 'Programs' %></div>
-                                    </div>
-                                    <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-indigo-600 to-pink-500 text-white">ADMISSIONS</span>
-                                </div>
-                            </div>
-                        </div>
+                    <p class="text-sm sm:text-base text-slate-600 mb-7 leading-relaxed max-w-xl">
+                        <%= th
+                            ? 'ศูนย์รวมข้อมูลหลักสูตร 23 สาขา ทั้งแผนปกติและแผนพิเศษ พร้อมคลังผลงานวิจัยวิทยานิพนธ์ และทุนการศึกษาเพื่อสนับสนุนนักศึกษาบัณฑิตศึกษาอย่างครบวงจร'
+                            : 'Explore 23 Master\'s & Doctoral degree programs, research thesis repository across engineering disciplines, and graduate scholarships.' %>
+                    </p>
+
+                    <!-- Primary Actions -->
+                    <div class="flex flex-wrap items-center gap-3">
+                        <a href="https://admission.reg.cmu.ac.th/gpas/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-lg shadow-indigo-600/25 hover:-translate-y-0.5 transition-all">
+                            <i class="bi bi-box-arrow-up-right"></i>
+                            <span><%= th ? 'การเข้าศึกษาต่อ' : 'Admissions' %></span>
+                        </a>
+                        <a href="/programs" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-extrabold text-sm hover:-translate-y-0.5 shadow-sm transition-all">
+                            <i class="bi bi-mortarboard-fill"></i>
+                            <span><%= th ? 'ค้นหาหลักสูตร' : 'Explore Programs' %></span>
+                            <i class="bi bi-arrow-right"></i>
+                        </a>
+                        <a href="/research" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white hover:bg-indigo-50 text-indigo-700 border border-indigo-200 font-extrabold text-sm hover:-translate-y-0.5 shadow-sm transition-all">
+                            <i class="bi bi-search"></i>
+                            <span><%= th ? 'สืบค้นงานวิจัย' : 'Research & Theses' %></span>
+                        </a>
+                        <a href="/scholarships" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 font-bold text-sm transition-all">
+                            <i class="bi bi-award"></i>
+                            <span><%= th ? 'ทุนการศึกษา' : 'Scholarships' %></span>
+                        </a>
+                        <a href="/laboratory" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-slate-50 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 font-bold text-sm transition-all">
+                            <i class="bi bi-badge-vr text-indigo-600 text-base"></i>
+                            <span><%= th ? 'เยี่ยมชม Lab 360°' : 'Virtual Lab 360°' %></span>
+                        </a>
                     </div>
                 </div>
 
-                <!-- Slide 1: Graduate Programs -->
-                <div class="hero-slide transition-opacity duration-700 opacity-0 pointer-events-none absolute inset-0 min-h-[480px] sm:min-h-[520px] flex items-center px-6 sm:px-14 pt-12 pb-28 text-white" data-slide="1">
-                    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/images/banner-programs.png');"></div>
-                    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-indigo-950/75 to-indigo-600/30"></div>
+                <!-- Right Stat Grid (5 cols) -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-3.5">
+                    <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 hover:border-indigo-300 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg mb-3">
+                            <i class="bi bi-mortarboard-fill"></i>
+                        </div>
+                        <div class="text-2xl sm:text-3xl font-black text-slate-900 leading-none mb-1"><%= programCount %></div>
+                        <div class="text-xs font-bold text-slate-500"><%= th ? 'หลักสูตร ป.โท-เอก' : 'Graduate Programs' %></div>
+                    </div>
 
-                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full">
-                        <div class="lg:col-span-7">
-                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-bold uppercase tracking-wider text-indigo-100 mb-4">
-                                <span class="w-2 h-2 rounded-full bg-pink-400"></span>
-                                <span><%= th ? 'หมวดหลักสูตรบัณฑิตศึกษา' : 'GRADUATE PROGRAMS' %></span>
-                            </div>
-                            <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight bg-gradient-to-r from-white via-indigo-100 to-pink-200 bg-clip-text text-transparent mb-4">
-                                <%= th ? 'หลักสูตร ป.โท และ ป.เอก ' : ' Master\'s & Doctoral Programs ' %>
-                            </h2>
-                            <p class="text-base sm:text-lg text-white/85 max-w-xl mb-7 leading-relaxed">
-                                <%= th
-                                    ? 'เลือกเรียนได้ทั้งแผนปกติ (จันทร์–ศุกร์) และแผนพิเศษ (เสาร์–อาทิตย์) ตอบโจทย์อนาคต'
-                                    : 'Flexible Regular (Weekday) and Weekend study plans designed for researchers, innovators, and working professionals.' %>
-                            </p>
-                            <a href="/programs" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-500/40 hover:-translate-y-1 transition-all">
-                                <span><%= th ? 'ดูหลักสูตรทั้งหมด' : 'Browse All Programs' %></span>
-                                <i class="bi bi-grid-fill"></i>
-                            </a>
+                    <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 hover:border-indigo-300 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg mb-3">
+                            <i class="bi bi-building"></i>
                         </div>
-                        <div class="hidden lg:block lg:col-span-5">
-                            <div class="bg-slate-900/55 backdrop-blur-xl border border-white/20 rounded-3xl p-4 shadow-2xl animate-float-slow">
-                                <img src="/images/banner-programs.png" alt="Graduate Programs" class="w-full h-52 object-cover rounded-2xl mb-3 border border-white/20">
-                                <div class="flex items-center justify-between px-1">
-                                    <div>
-                                        <div class="font-bold text-white text-sm"><%= th ? 'ปริญญาโท & ปริญญาเอก' : 'Master\'s & Ph.D. Degrees' %></div>
-                                        <div class="text-xs text-indigo-200"><%= th ? 'วิศวกรรมศาสตร์และเทคโนโลยีขั้นสูง' : 'Advanced Engineering & Tech' %></div>
-                                    </div>
-                                    <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-indigo-600 to-pink-500 text-white"><%= th ? 'หลักสูตร' : 'Programs' %></span>
-                                </div>
-                            </div>
+                        <div class="text-2xl sm:text-3xl font-black text-slate-900 leading-none mb-1"><%= departmentCards.length %></div>
+                        <div class="text-xs font-bold text-slate-500"><%= th ? 'ภาควิชาและศูนย์' : 'Academic Departments' %></div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 hover:border-indigo-300 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg mb-3">
+                            <i class="bi bi-journal-text"></i>
                         </div>
+                        <div class="text-2xl sm:text-3xl font-black text-slate-900 leading-none mb-1"><%= totalTheses.toLocaleString() %>+</div>
+                        <div class="text-xs font-bold text-slate-500"><%= th ? 'หัวข้องานวิจัยวิทยานิพนธ์' : 'Thesis Publications' %></div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-slate-50/80 border border-slate-200/80 hover:border-indigo-300 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg mb-3">
+                            <i class="bi bi-award-fill"></i>
+                        </div>
+                        <div class="text-lg sm:text-xl font-black text-slate-900 leading-tight mb-1">CMUGS & TA/RA</div>
+                        <div class="text-xs font-bold text-slate-500"><%= th ? 'ทุนสนับสนุนการศึกษา' : 'Scholarships & Grants' %></div>
                     </div>
                 </div>
-
-                <!-- Slide 2: Research & Theses -->
-                <div class="hero-slide transition-opacity duration-700 opacity-0 pointer-events-none absolute inset-0 min-h-[480px] sm:min-h-[520px] flex items-center px-6 sm:px-14 pt-12 pb-28 text-white" data-slide="2">
-                    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/images/banner-research.png');"></div>
-                    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-indigo-950/75 to-indigo-600/30"></div>
-
-                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full">
-                        <div class="lg:col-span-7">
-                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-bold uppercase tracking-wider text-indigo-100 mb-4">
-                                <span class="w-2 h-2 rounded-full bg-pink-400"></span>
-                                <span><%= th ? 'หมวดงานวิจัยและวิทยานิพนธ์' : 'RESEARCH & THESES' %></span>
-                            </div>
-                            <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight bg-gradient-to-r from-white via-indigo-100 to-pink-200 bg-clip-text text-transparent mb-4">
-                                <%= th ? 'คลังงานวิจัยและวิทยานิพนธ์' : 'Explore  Graduate Research & Theses' %>
-                            </h2>
-                            <p class="text-base sm:text-lg text-white/85 max-w-xl mb-7 leading-relaxed">
-                                <%= th
-                                    ? 'ค้นหาหัวข้อวิทยานิพนธ์และอาจารย์ที่ปรึกษาด้วยระบบจัดหมวดหมู่คำสำคัญ 2 ระดับ ครอบคลุม AI, พลังงานสะอาด, โยธา, หุ่นยนต์ และสิ่งแวดล้อม'
-                                    : 'Discover thesis topics and academic advisors through our 2-level keyword classification across AI, Clean Energy, Civil, and Robotics.' %>
-                            </p>
-                            <a href="/research" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-500/40 hover:-translate-y-1 transition-all">
-                                <span><%= th ? 'สืบค้นงานวิจัยและวิทยานิพนธ์' : 'Explore Research Database' %></span>
-                                <i class="bi bi-search"></i>
-                            </a>
-                        </div>
-                        <div class="hidden lg:block lg:col-span-5">
-                            <div class="bg-slate-900/55 backdrop-blur-xl border border-white/20 rounded-3xl p-4 shadow-2xl animate-float-slow">
-                                <img src="/images/banner-research.png" alt="Research Repository" class="w-full h-52 object-cover rounded-2xl mb-3 border border-white/20">
-                                <div class="flex items-center justify-between px-1">
-                                    <div>
-                                        <div class="font-bold text-white text-sm"><%= th ? 'ฐานข้อมูลวิทยานิพนธ์' : 'Thesis Repository' %></div>
-                                        <div class="text-xs text-indigo-200"><%= categories.length %> <%= th ? 'หมวดคำสำคัญหลัก' : 'Main Research Clusters' %></div>
-                                    </div>
-                                    <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-indigo-600 to-pink-500 text-white"></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Slide 3: Scholarships -->
-                <div class="hero-slide transition-opacity duration-700 opacity-0 pointer-events-none absolute inset-0 min-h-[480px] sm:min-h-[520px] flex items-center px-6 sm:px-14 pt-12 pb-28 text-white" data-slide="3">
-                    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/images/banner-scholarships.png');"></div>
-                    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-indigo-950/75 to-indigo-600/30"></div>
-
-                    <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center w-full">
-                        <div class="lg:col-span-7">
-                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-xs font-bold uppercase tracking-wider text-indigo-100 mb-4">
-                                <span class="w-2 h-2 rounded-full bg-pink-400"></span>
-                                <span><%= th ? 'หมวดทุนการศึกษา' : 'SCHOLARSHIPS & FUNDING' %></span>
-                            </div>
-                            <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight bg-gradient-to-r from-white via-indigo-100 to-pink-200 bg-clip-text text-transparent mb-4">
-                                <%= th ? 'ทุนบัณฑิตศึกษา มช. & ทุนผู้ช่วยสอน/วิจัย (TA/RA)' : 'CMU Graduate Scholarships & TA/RA Assistantships' %>
-                            </h2>
-                            <p class="text-base sm:text-lg text-white/85 max-w-xl mb-7 leading-relaxed">
-                                <%= th
-                                    ? 'ดาวน์โหลดเอกสารประกาศทุนบัณฑิตศึกษามหาวิทยาลัยเชียงใหม่ (CMUGS 2569) และทุนผู้ช่วยสอนและผู้ช่วยวิจัย (TA/RA) ประจำปีการศึกษา 2569'
-                                    : 'Download official announcements for CMU Graduate Scholarships (CMUGS 2026) and Teaching/Research Assistantships (TA/RA).' %>
-                            </p>
-                            <a href="/scholarships" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-indigo-600 via-violet-600 to-pink-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-indigo-500/40 hover:-translate-y-1 transition-all">
-                                <span><%= th ? 'ดาวน์โหลดประกาศทุน' : 'Download Scholarship PDFs' %></span>
-                                <i class="bi bi-file-earmark-arrow-down-fill"></i>
-                            </a>
-                        </div>
-                        <div class="hidden lg:block lg:col-span-5">
-                            <div class="bg-slate-900/55 backdrop-blur-xl border border-white/20 rounded-3xl p-4 shadow-2xl animate-float-slow">
-                                <img src="/images/banner-scholarships.png" alt="Scholarships Banner" class="w-full h-52 object-cover rounded-2xl mb-3 border border-white/20">
-                                <div class="flex items-center justify-between px-1">
-                                    <div>
-                                        <div class="font-bold text-white text-sm"><%= th ? 'ทุนการศึกษา' : 'Scholarships' %></div>
-                                        <div class="text-xs text-indigo-200">CMUGS • TA/RA</div>
-                                    </div>
-                                    <span class="px-3.5 py-1 rounded-full text-xs font-extrabold bg-gradient-to-r from-indigo-600 to-pink-500 text-white">4 PDF <%= th ? 'เอกสาร' : 'Docs' %></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
             </div>
-
-            <!-- Interactive Slide Tabs -->
-            <div class="relative lg:absolute lg:bottom-4 lg:inset-x-6 z-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 p-3 lg:p-0 bg-slate-950 lg:bg-transparent">
-                <button type="button" class="hero-tab-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border transition-all text-left bg-white text-slate-900 border-white shadow-lg" data-target="0">
-                    <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 to-pink-500 text-white flex items-center justify-center shrink-0"><i class="bi bi-stars"></i></span>
-                    <span class="text-xs font-bold truncate"><%= th ? 'การเข้าศึกษาต่อ ป.โท-เอก' : 'Graduate Admissions' %></span>
-                </button>
-                <button type="button" class="hero-tab-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border transition-all text-left bg-slate-900/65 text-white/80 border-white/20 hover:bg-white hover:text-slate-900" data-target="1">
-                    <span class="w-8 h-8 rounded-xl bg-indigo-500/25 text-indigo-200 flex items-center justify-center shrink-0"><i class="bi bi-mortarboard-fill"></i></span>
-                    <span class="text-xs font-bold truncate"><%= th ? ' หลักสูตร / สาขาวิชา' : 'Programs &  Majors' %></span>
-                </button>
-                <button type="button" class="hero-tab-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border transition-all text-left bg-slate-900/65 text-white/80 border-white/20 hover:bg-white hover:text-slate-900" data-target="2">
-                    <span class="w-8 h-8 rounded-xl bg-indigo-500/25 text-indigo-200 flex items-center justify-center shrink-0"><i class="bi bi-journal-code"></i></span>
-                    <span class="text-xs font-bold truncate"><%= th ? 'งานวิจัยและวิทยานิพนธ์' : 'Research & Theses' %></span>
-                </button>
-                <button type="button" class="hero-tab-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border transition-all text-left bg-slate-900/65 text-white/80 border-white/20 hover:bg-white hover:text-slate-900" data-target="3">
-                    <span class="w-8 h-8 rounded-xl bg-indigo-500/25 text-indigo-200 flex items-center justify-center shrink-0"><i class="bi bi-award-fill"></i></span>
-                    <span class="text-xs font-bold truncate"><%= th ? 'ทุนการศึกษา CMUGS & TA/RA' : 'Scholarships & TA/RA' %></span>
-                </button>
-            </div>
-
         </div>
     </div>
 </section>
 
-<!-- ================= 2. 3-CATEGORY VISUAL BANNER CARDS ================= -->
-<section class="py-10">
+<!-- ================= 2. FOUR CORE PATHWAYS (CLEAN MINIMAL CARDS) ================= -->
+<section class="py-6">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div class="mb-7">
-            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-500/10 px-3 py-1 rounded-full mb-2">
-                <i class="bi bi-compass-fill"></i> <%= th ? 'สำรวจหมวดหมู่ทั้งหมด' : 'EXPLORE SECTIONS' %>
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                <%= th ? 'รวมข้อมูลสำคัญสำหรับนักศึกษาบัณฑิตศึกษา' : 'Everything You Need for Graduate Studies' %>
-            </h2>
-            
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <!-- Programs Banner Card -->
-            <a href="/programs" class="group relative h-80 rounded-[26px] overflow-hidden p-7 flex flex-col justify-end text-white shadow-lg hover:-translate-y-2 hover:shadow-2xl hover:shadow-indigo-500/25 transition-all duration-300 fx-card reveal-item">
-                <img src="/images/banner-programs.png" alt="Programs" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-b from-slate-950/15 via-indigo-950/65 to-slate-950/95"></div>
-                <div class="absolute top-5 inset-x-5 flex items-center justify-between z-10">
-                    <span class="bg-white/95 text-indigo-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow"><%= th ? 'สาขาต่างๆ ' : 'Program Majors' %></span>
-                    <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-pink-500 text-white flex items-center justify-center text-xl shadow-lg"><i class="bi bi-mortarboard-fill"></i></span>
-                </div>
-                <div class="relative z-10">
-                    <h3 class="text-2xl font-extrabold mb-1.5"><%= t('site.nav_programs') %></h3>
-                    <p class="text-sm text-white/85 mb-3 leading-relaxed">
-                        <%= th ? 'หลักสูตรปริญญาโทและปริญญาเอก แผน ก/ข แผนปกติและแผนพิเศษ พร้อมข้อมูลหน่วยกิตและค่าธรรมเนียมครบถ้วน' : 'Master\'s and Doctoral degree programs with full curriculum, credit, study day, and tuition details.' %>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- 1. Programs -->
+            <a href="/programs" class="group bento-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between hover:-translate-y-1 hover:border-indigo-400 transition-all reveal-item">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg mb-3.5 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <i class="bi bi-mortarboard-fill"></i>
+                    </div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors mb-2">
+                        <%= th ? 'หลักสูตรบัณฑิตศึกษา' : 'Graduate Programs' %>
+                    </h2>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4 line-clamp-3">
+                        <%= th
+                            ? 'หลักสูตร ป.โท และ ป.เอก ทั้ง 23 สาขา เลือกเรียนได้ทั้งแผนปกติ (จันทร์–ศุกร์) และแผนพิเศษ (เสาร์–อาทิตย์ / ภาคค่ำ)'
+                            : 'Explore 23 Master\'s & Ph.D. curriculums with regular weekday and flexible weekend study schedules.' %>
                     </p>
-                    <span class="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-300 group-hover:text-pink-200 group-hover:gap-2.5 transition-all">
-                        <%= th ? 'ค้นหาหลักสูตรที่ใช่' : 'Explore Programs' %> <i class="bi bi-arrow-right"></i>
-                    </span>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indigo-600 group-hover:text-indigo-800">
+                    <span><%= th ? 'ดูรายละเอียดหลักสูตร' : 'Browse Programs' %></span>
+                    <i class="bi bi-arrow-right transition-transform group-hover:translate-x-1"></i>
                 </div>
             </a>
 
-            <!-- Research Banner Card -->
-            <a href="/research" class="group relative h-80 rounded-[26px] overflow-hidden p-7 flex flex-col justify-end text-white shadow-lg hover:-translate-y-2 hover:shadow-2xl hover:shadow-indigo-500/25 transition-all duration-300 fx-card reveal-item">
-                <img src="/images/banner-research.png" alt="Research" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-b from-slate-950/15 via-indigo-950/65 to-slate-950/95"></div>
-                <div class="absolute top-5 inset-x-5 flex items-center justify-between z-10">
-                    <span class="bg-white/95 text-indigo-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow"> <%= th ? 'ผลงานวิจัย' : 'Theses' %></span>
-                    <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-pink-500 text-white flex items-center justify-center text-xl shadow-lg"><i class="bi bi-cpu-fill"></i></span>
-                </div>
-                <div class="relative z-10">
-                    <h3 class="text-2xl font-extrabold mb-1.5"><%= t('site.nav_research') %></h3>
-                    <p class="text-sm text-white/85 mb-3 leading-relaxed">
-                        <%= th ? 'คลังข้อมูลวิทยานิพนธ์และงานวิจัย' : 'Searchable thesis database' %>
+            <!-- 2. Research & Theses -->
+            <a href="/research" class="group bento-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between hover:-translate-y-1 hover:border-indigo-400 transition-all reveal-item">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg mb-3.5 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <i class="bi bi-diagram-3-fill"></i>
+                    </div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors mb-2">
+                        <%= th ? 'งานวิจัยและวิทยานิพนธ์' : 'Research & Theses' %>
+                    </h2>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4 line-clamp-3">
+                        <%= th
+                            ? 'ค้นหาหัวข้องานวิจัยวิทยานิพนธ์กว่า 2,044 รายการ ในรูปแบบ Cascading คลี่ดูได้ทันที พร้อมหมวด AI, EV, พลังงาน และไฟฟ้า'
+                            : 'Discover over 2,044 graduate research publications organized in cascading format with AI, EV, and Energy keywords.' %>
                     </p>
-                    <span class="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-300 group-hover:text-pink-200 group-hover:gap-2.5 transition-all">
-                        <%= th ? 'ดูทั้งหมด' : 'Explore' %> <i class="bi bi-arrow-right"></i>
-                    </span>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indigo-600 group-hover:text-indigo-800">
+                    <span><%= th ? 'สืบค้นงานวิจัย' : 'Explore Theses' %></span>
+                    <i class="bi bi-arrow-right transition-transform group-hover:translate-x-1"></i>
                 </div>
             </a>
 
-            <!-- Scholarships Banner Card -->
-            <a href="/scholarships" class="group relative h-80 rounded-[26px] overflow-hidden p-7 flex flex-col justify-end text-white shadow-lg hover:-translate-y-2 hover:shadow-2xl hover:shadow-indigo-500/25 transition-all duration-300 fx-card reveal-item">
-                <img src="/images/banner-scholarships.png" alt="Scholarships" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
-                <div class="absolute inset-0 bg-gradient-to-b from-slate-950/15 via-indigo-950/65 to-slate-950/95"></div>
-                <div class="absolute top-5 inset-x-5 flex items-center justify-between z-10">
-                    <span class="bg-white/95 text-indigo-950 text-xs font-extrabold px-3.5 py-1.5 rounded-full shadow"><%= th ? 'ทุนต่างๆ ' : 'CMU Scholarships' %></span>
-                    <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 to-pink-500 text-white flex items-center justify-center text-xl shadow-lg"><i class="bi bi-award-fill"></i></span>
-                </div>
-                <div class="relative z-10">
-                    <h3 class="text-2xl font-extrabold mb-1.5"><%= t('site.nav_scholarships') %></h3>
-                    <p class="text-sm text-white/85 mb-3 leading-relaxed">
-                        <%= th ? 'ดาวน์โหลดเอกสารประกาศทุนบัณฑิตศึกษามหาวิทยาลัยเชียงใหม่ ' : 'Download official PDF announcements for CMU Graduate Scholarships.' %>
+            <!-- 3. Scholarships -->
+            <a href="/scholarships" class="group bento-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between hover:-translate-y-1 hover:border-indigo-400 transition-all reveal-item">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg mb-3.5 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                        <i class="bi bi-award-fill"></i>
+                    </div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors mb-2">
+                        <%= th ? 'ทุนการศึกษาและผู้ช่วยวิจัย' : 'Scholarships & Funding' %>
+                    </h2>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4 line-clamp-3">
+                        <%= th
+                            ? 'ทุนบัณฑิตศึกษามหาวิทยาลัยเชียงใหม่ (CMUGS 2569) และทุนผู้ช่วยสอน/วิจัย (TA/RA) พร้อมดาวน์โหลดไฟล์ประกาศทางการ'
+                            : 'Official scholarship announcements for CMU Graduate Studies (CMUGS 2026) and Teaching/Research Assistantships (TA/RA).' %>
                     </p>
-                    <span class="inline-flex items-center gap-1.5 text-sm font-bold text-indigo-300 group-hover:text-pink-200 group-hover:gap-2.5 transition-all">
-                        <%= th ? 'ดูเอกสารดาวน์โหลด' : 'View Documents' %> <i class="bi bi-arrow-right"></i>
-                    </span>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indigo-600 group-hover:text-indigo-800">
+                    <span><%= th ? 'ดูข้อมูลทุนและเอกสาร' : 'View Scholarships' %></span>
+                    <i class="bi bi-arrow-right transition-transform group-hover:translate-x-1"></i>
+                </div>
+            </a>
+
+            <!-- 4. Virtual Lab 360° (With Sample 360 Photo Preview) -->
+            <a href="/laboratory" class="group bento-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between hover:-translate-y-1 hover:border-indigo-400 transition-all reveal-item overflow-hidden relative">
+                <div>
+                    <!-- 360 Lab Preview Sample Image -->
+                    <div class="relative h-28 sm:h-32 rounded-2xl overflow-hidden mb-3.5 bg-slate-950 border border-slate-200/80 shadow-inner">
+                        <img src="/images/labs/plasma-1-360.jpg" alt="Virtual Lab 360°" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
+                        
+                        <!-- 360 VR Badge -->
+                        <div class="absolute top-2.5 left-2.5">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-indigo-600 text-white shadow-md">
+                                <i class="bi bi-badge-vr-fill"></i> 360° VR
+                            </span>
+                        </div>
+                        
+                        <!-- Floating Rotate Icon -->
+                        <div class="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-white/20 backdrop-blur-md text-white flex items-center justify-center text-[11px] border border-white/30 shadow">
+                            <i class="bi bi-arrow-repeat animate-spin" style="animation-duration: 8s;"></i>
+                        </div>
+                    </div>
+
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors mb-1.5">
+                        <%= th ? 'เยี่ยมชมห้องปฏิบัติการ 360°' : 'Virtual Lab 360°' %>
+                    </h2>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4 line-clamp-3">
+                        <%= th
+                            ? 'สัมผัสบรรยากาศห้องแล็บวิจัยจริง 4 ภาควิชาในรูปแบบ 360 องศาเสมือนจริง (Three.js WebGL) หมุนสำรวจได้รอบทิศทาง'
+                            : 'Explore immersive 360° panoramic virtual tours of advanced engineering laboratories across departments.' %>
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indigo-600 group-hover:text-indigo-800">
+                    <span><%= th ? 'เข้าชม Lab 360°' : 'Start 360° Tour' %></span>
+                    <i class="bi bi-arrow-right transition-transform group-hover:translate-x-1"></i>
                 </div>
             </a>
         </div>
     </div>
 </section>
 
-<!-- ================= 3. 10 ENGINEERING DISCIPLINES GRID ================= -->
-<section class="py-10">
+<!-- ================= 3. ACADEMIC DEPARTMENTS DIRECTORY (COMPACT LIST) ================= -->
+<section class="py-6">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+        <div class="flex items-center justify-between gap-4 mb-5">
             <div>
-                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-indigo-600 bg-indigo-500/10 px-3 py-1 rounded-full mb-2">
-                    <i class="bi bi-grid-1x2-fill"></i> <%= th ? 'สรุปสาขาวิชาที่เปิดสอน' : 'ACADEMIC DISCIPLINES' %>
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-                    <%= th ? 'สาขาต่างๆ' : 'Majors' %>
+                <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                    <%= th ? 'สาขาวิชาและภาควิชา' : 'Academic Departments & Disciplines' %>
                 </h2>
-                <p class="text-sm sm:text-base text-slate-500 mt-1">
-                    <%= th ? 'คลิกที่สาขาวิชาเพื่อดูรายละเอียดแผนการเรียน ค่าธรรมเนียม และคุณสมบัติผู้สมัคร' : 'Click any discipline to view degree plans, study schedules, tuition fees, and admission criteria' %>
+                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                    <%= th ? 'เลือกภาควิชาเพื่อดูรายละเอียดหลักสูตร แผนการเรียน และคุณสมบัติ' : 'Select a department to view curriculum plans, tuition, and admissions' %>
                 </p>
             </div>
-            <a href="/programs" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-indigo-600 border border-indigo-500/25 font-bold text-sm hover:bg-gradient-to-r hover:from-indigo-600 hover:to-pink-500 hover:text-white hover:border-transparent transition-all shadow-sm">
-                <span><%= th ? 'ดูทั้งหมด' : 'View All' %></span>
+            <a href="/programs" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-indigo-600 hover:text-indigo-800 transition-colors">
+                <span><%= th ? 'ดูทั้งหมด 23 หลักสูตร' : 'View All 23 Programs' %></span>
                 <i class="bi bi-arrow-right"></i>
             </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
             <% departmentCards.forEach(dept => { %>
-                <a href="/programs/<%= dept.code %>" class="group bg-white/95 border border-indigo-500/15 rounded-2xl overflow-hidden shadow-sm hover:-translate-y-1.5 hover:border-indigo-500 hover:shadow-xl hover:shadow-indigo-500/15 transition-all flex flex-col fx-card reveal-item">
-                    <div class="relative h-32 bg-indigo-950 overflow-hidden">
-                        <img src="<%= dept.cover %>" alt="<%= dept.major %>" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
-                        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-slate-950/65"></div>
-                        <span class="absolute top-2 left-2 bg-slate-900/75 backdrop-blur-sm text-indigo-100 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
-                            <%= dept.count %> <%= th ? 'หลักสูตร' : 'Programs' %>
-                        </span>
-                        <% if (dept.logo) { %>
-                            <div class="absolute bottom-2 right-2 w-9 h-9 rounded-lg bg-white/95 p-1 shadow-md flex items-center justify-center">
-                                <img src="<%= dept.logo %>" alt="<%= dept.major %>" class="max-w-full max-h-full object-contain">
-                            </div>
-                        <% } %>
-                    </div>
-                    <div class="p-3.5 flex-1 flex items-center">
-                        <div class="text-sm font-bold text-slate-900 group-hover:text-indigo-600 transition-colors leading-snug">
-                            <%= th ? dept.major : dept.major_en %>
+                <a href="/programs/<%= dept.code %>" class="group bento-card rounded-2xl p-4 flex items-center justify-between gap-3 hover:-translate-y-0.5 hover:border-indigo-400 transition-all reveal-item">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 text-base group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                            <% if (dept.logo) { %>
+                                <img src="<%= dept.logo %>" alt="<%= dept.major %>" class="w-6 h-6 object-contain">
+                            <% } else { %>
+                                <i class="bi bi-mortarboard-fill"></i>
+                            <% } %>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="text-sm font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors truncate">
+                                <%= th ? dept.major : dept.major_en %>
+                            </h3>
+                            <span class="text-[11px] font-bold text-slate-400">
+                                <%= dept.count %> <%= th ? 'หลักสูตร' : 'Programs' %>
+                            </span>
                         </div>
                     </div>
+                    <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-400 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center text-xs shrink-0 transition-colors">
+                        <i class="bi bi-chevron-right"></i>
+                    </span>
                 </a>
             <% }) %>
         </div>
     </div>
 </section>
 
-<!-- ================= 4. RESEARCH CLUSTERS & SCHOLARSHIP DOCUMENTS SPLIT ================= -->
-<section class="py-8 pb-12">
+<!-- ================= 4. SCHOLARSHIP DOCUMENTS DOWNLOAD ================= -->
+<section class="py-6 pb-12">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div class="grid grid-cols-1 gap-7">
-
-            <!-- Left Box: Research Categories -->
-          
-            <!-- Right Box: Scholarship Documents Download Only -->
-            <div class="bg-white/95 border border-indigo-500/15 rounded-[26px] overflow-hidden shadow-md flex flex-col fx-card reveal-item">
-                <div class="relative h-44 p-6 flex flex-col justify-end text-white overflow-hidden">
-                    <img src="/images/banner-scholarships.png" alt="Scholarships Highlights" class="absolute inset-0 w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-indigo-950/75 to-pink-900/65"></div>
-                    <div class="relative z-10">
-                        <span class="inline-block bg-white/20 backdrop-blur-md border border-white/30 text-indigo-100 text-xs font-bold px-3 py-1 rounded-full mb-1.5">
-                            <i class="bi bi-file-earmark-pdf-fill"></i> <%= th ? 'ทุนการศึกษา' : 'Scholarships' %>
-                        </span>
-                        <h3 class="text-xl font-extrabold"><%= th ? 'เอกสารดาวน์โหลด' : 'Documents' %></h3>
+        <div class="bento-card rounded-3xl p-6 sm:p-8 border border-slate-200/90 reveal-item">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full mb-1">
+                        <i class="bi bi-file-earmark-pdf-fill"></i>
+                        <span><%= th ? 'เอกสารประกาศทางการ ประจำปี 2569' : 'Official Announcements 2026' %></span>
                     </div>
+                    <h2 class="text-lg sm:text-xl font-black text-slate-900">
+                        <%= th ? 'ดาวน์โหลดเอกสารประกาศทุนการศึกษา' : 'Download Scholarship Announcements' %>
+                    </h2>
                 </div>
-                <div class="p-6 flex-1 flex flex-col justify-between">
-                    <div class="space-y-2.5 mb-5">
-                        <a href="/docs/scholarships/CMUGS_2569_th.pdf" target="_blank" rel="noopener" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-indigo-500/15 hover:bg-white hover:border-indigo-500 hover:translate-x-1 transition-all">
-                            <span class="w-9 h-9 rounded-lg bg-pink-500/10 text-pink-600 flex items-center justify-center shrink-0"><i class="bi bi-file-earmark-pdf-fill"></i></span>
-                            <span class="text-xs sm:text-sm font-bold text-slate-800 flex-1"><%= th ? 'ประกาศทุนบัณฑิตศึกษามหาวิทยาลัยเชียงใหม่ ปีการศึกษา 2569 (TH)' : 'CMU Graduate Scholarship Announcement 2026 (Thai PDF)' %></span>
-                            <span class="text-xs font-extrabold text-indigo-600 shrink-0"><i class="bi bi-download"></i> PDF</span>
-                        </a>
-                        <a href="/docs/scholarships/Announcement_2026_en.pdf" target="_blank" rel="noopener" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-indigo-500/15 hover:bg-white hover:border-indigo-500 hover:translate-x-1 transition-all">
-                            <span class="w-9 h-9 rounded-lg bg-pink-500/10 text-pink-600 flex items-center justify-center shrink-0"><i class="bi bi-file-earmark-pdf-fill"></i></span>
-                            <span class="text-xs sm:text-sm font-bold text-slate-800 flex-1"><%= th ? 'ประกาศทุนบัณฑิตศึกษา มช. ปีการศึกษา 2569 (EN - CMU Graduate Scholarship)' : 'CMU Graduate Scholarship Announcement 2026 (English PDF)' %></span>
-                            <span class="text-xs font-extrabold text-indigo-600 shrink-0"><i class="bi bi-download"></i> PDF</span>
-                        </a>
-                        <a href="/docs/scholarships/69_tara_th.pdf" target="_blank" rel="noopener" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-indigo-500/15 hover:bg-white hover:border-indigo-500 hover:translate-x-1 transition-all">
-                            <span class="w-9 h-9 rounded-lg bg-pink-500/10 text-pink-600 flex items-center justify-center shrink-0"><i class="bi bi-file-earmark-pdf-fill"></i></span>
-                            <span class="text-xs sm:text-sm font-bold text-slate-800 flex-1"><%= th ? 'ประกาศทุนผู้ช่วยสอนและทุนผู้ช่วยวิจัย (TA/RA) ปีการศึกษา 2569 (TH)' : 'TA/RA Scholarships Academic Year 2026 (Thai PDF)' %></span>
-                            <span class="text-xs font-extrabold text-indigo-600 shrink-0"><i class="bi bi-download"></i> PDF</span>
-                        </a>
-                        <a href="/docs/scholarships/69_tara_en.pdf" target="_blank" rel="noopener" class="flex items-center gap-3 p-3 rounded-xl bg-slate-50 border border-indigo-500/15 hover:bg-white hover:border-indigo-500 hover:translate-x-1 transition-all">
-                            <span class="w-9 h-9 rounded-lg bg-pink-500/10 text-pink-600 flex items-center justify-center shrink-0"><i class="bi bi-file-earmark-pdf-fill"></i></span>
-                            <span class="text-xs sm:text-sm font-bold text-slate-800 flex-1"><%= th ? 'ประกาศทุนผู้ช่วยสอนและทุนผู้ช่วยวิจัย (TA/RA) ปีการศึกษา 2569 (EN)' : 'TA/RA Scholarships Academic Year 2026 (English PDF)' %></span>
-                            <span class="text-xs font-extrabold text-indigo-600 shrink-0"><i class="bi bi-download"></i> PDF</span>
-                        </a>
-                    </div>
-                    <div>
-                        <a href="/scholarships" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-indigo-600 border border-indigo-500/25 font-bold text-sm hover:bg-gradient-to-r hover:from-indigo-600 hover:to-pink-500 hover:text-white hover:border-transparent transition-all">
-                            <span><%= th ? 'ดูเอกสารดาวน์โหลดทั้งหมด' : 'View All Documents' %></span>
-                            <i class="bi bi-arrow-right"></i>
-                        </a>
-                    </div>
-                </div>
+                <a href="/scholarships" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs sm:text-sm transition-colors shrink-0">
+                    <span><%= th ? 'ดูรายละเอียดทุนทั้งหมด' : 'All Scholarships' %></span>
+                    <i class="bi bi-arrow-right"></i>
+                </a>
             </div>
 
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <a href="/docs/scholarships/CMUGS_2569_th.pdf" target="_blank" rel="noopener" class="p-3.5 rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/80 hover:border-indigo-400 transition-all flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <i class="bi bi-file-earmark-pdf-fill text-xl text-rose-500 shrink-0"></i>
+                        <span class="text-xs font-bold text-slate-800 group-hover:text-indigo-600 truncate">CMUGS 2569 (TH)</span>
+                    </div>
+                    <span class="text-[11px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md shrink-0"><i class="bi bi-download"></i> PDF</span>
+                </a>
+
+                <a href="/docs/scholarships/Announcement_2026_en.pdf" target="_blank" rel="noopener" class="p-3.5 rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/80 hover:border-indigo-400 transition-all flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <i class="bi bi-file-earmark-pdf-fill text-xl text-rose-500 shrink-0"></i>
+                        <span class="text-xs font-bold text-slate-800 group-hover:text-indigo-600 truncate">CMUGS 2026 (EN)</span>
+                    </div>
+                    <span class="text-[11px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md shrink-0"><i class="bi bi-download"></i> PDF</span>
+                </a>
+
+                <a href="/docs/scholarships/69_tara_th.pdf" target="_blank" rel="noopener" class="p-3.5 rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/80 hover:border-indigo-400 transition-all flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <i class="bi bi-file-earmark-pdf-fill text-xl text-indigo-500 shrink-0"></i>
+                        <span class="text-xs font-bold text-slate-800 group-hover:text-indigo-600 truncate">TA/RA 2569 (TH)</span>
+                    </div>
+                    <span class="text-[11px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md shrink-0"><i class="bi bi-download"></i> PDF</span>
+                </a>
+
+                <a href="/docs/scholarships/69_tara_en.pdf" target="_blank" rel="noopener" class="p-3.5 rounded-2xl bg-slate-50/80 hover:bg-white border border-slate-200/80 hover:border-indigo-400 transition-all flex items-center justify-between gap-3 group">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <i class="bi bi-file-earmark-pdf-fill text-xl text-indigo-500 shrink-0"></i>
+                        <span class="text-xs font-bold text-slate-800 group-hover:text-indigo-600 truncate">TA/RA 2026 (EN)</span>
+                    </div>
+                    <span class="text-[11px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md shrink-0"><i class="bi bi-download"></i> PDF</span>
+                </a>
+            </div>
         </div>
     </div>
 </section>
-
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const slides = document.querySelectorAll('.hero-slide');
-    const tabs = document.querySelectorAll('.hero-tab-btn');
-    let current = 0;
-
-    function showSlide(index) {
-        current = index;
-        slides.forEach((s, i) => {
-            if (i === index) {
-                s.classList.remove('opacity-0', 'pointer-events-none', 'absolute');
-                s.classList.add('opacity-100', 'relative', 'z-10');
-            } else {
-                s.classList.add('opacity-0', 'pointer-events-none', 'absolute');
-                s.classList.remove('opacity-100', 'relative', 'z-10');
-            }
-        });
-        tabs.forEach((t, i) => {
-            if (i === index) {
-                t.className = 'hero-tab-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border transition-all text-left bg-white text-slate-900 border-white shadow-lg';
-            } else {
-                t.className = 'hero-tab-btn flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl border transition-all text-left bg-slate-900/65 text-white/80 border-white/20 hover:bg-white hover:text-slate-900';
-            }
-        });
-    }
-
-    tabs.forEach((btn, i) => {
-        btn.addEventListener('click', () => {
-            showSlide(i);
-            resetTimer();
-        });
-    });
-
-    let timer = setInterval(() => showSlide((current + 1) % slides.length), 5500);
-    function resetTimer() {
-        clearInterval(timer);
-        timer = setInterval(() => showSlide((current + 1) % slides.length), 5500);
-    }
-});
-</script>
 
 <%- include('partials/footer') %>

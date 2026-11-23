@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 380" fill="none" class="w-full h-full">
+  <defs>
+    <!-- Background Glows -->
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6861ac" stop-opacity="0.22" />
+      <stop offset="70%" stop-color="#4f46e5" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    
+    <!-- Primary CMU Purple Gradient -->
+    <linearGradient id="cmuGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c73c9" />
+      <stop offset="100%" stop-color="#554ea1" />
+    </linearGradient>
+
+    <!-- Deep Indigo Gradient -->
+    <linearGradient id="indigoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4338ca" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+
+    <!-- Gold Accent Gradient for Scholarship Seal -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+
+    <!-- Soft Glass Layer Gradient -->
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#f8f7ff" stop-opacity="0.75" />
+    </linearGradient>
+
+    <!-- Filter Shadow -->
+    <filter id="cardShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#312e81" flood-opacity="0.14" />
+    </filter>
+    <filter id="glowShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#6861ac" flood-opacity="0.25" />
+    </filter>
+  </defs>
+
+  <!-- Ambient Backdrop Glow -->
+  <circle cx="270" cy="190" r="170" fill="url(#bgGlow)" />
+
+  <!-- Floating Ambient Sparkles -->
+  <g fill="#fbbf24" opacity="0.9">
+    <path d="M430 90 L434 102 L446 106 L434 110 L430 122 L426 110 L414 106 L426 102 Z" />
+    <path d="M110 140 L113 149 L122 152 L113 155 L110 164 L107 155 L98 152 L107 149 Z" opacity="0.75" />
+    <path d="M390 280 L392 287 L399 289 L392 291 L390 298 L388 291 L381 289 L388 287 Z" opacity="0.8" />
+  </g>
+
+  <!-- Floating Rings / Geometric Particles -->
+  <circle cx="130" cy="90" r="24" stroke="#6861ac" stroke-width="2.5" stroke-dasharray="4 4" opacity="0.4" />
+  <circle cx="420" cy="230" r="18" stroke="#818cf8" stroke-width="2" opacity="0.35" />
+
+  <!-- Base Podium / Floating Stack -->
+  <g filter="url(#cardShadow)">
+    <!-- Base Platform Ellipse -->
+    <ellipse cx="270" cy="275" rx="190" ry="42" fill="#ede9fe" opacity="0.7" />
+    <ellipse cx="270" cy="265" rx="160" ry="32" fill="#e0e7ff" />
+  </g>
+
+  <!-- Main Scholarship Certificate / Award Card (Angled 2.5D Flat) -->
+  <g filter="url(#cardShadow)">
+    <rect x="150" y="100" width="240" height="170" rx="20" fill="url(#glassGrad)" stroke="#c7d2fe" stroke-width="2" />
+    
+    <!-- Certificate Header Stripe -->
+    <path d="M150 120 C150 109 159 100 170 100 L370 100 C381 100 390 109 390 120 L390 125 L150 125 Z" fill="url(#cmuGrad)" />
+    
+    <!-- Certificate Text Lines / Embellishments -->
+    <rect x="180" y="145" width="100" height="8" rx="4" fill="#6861ac" opacity="0.85" />
+    <rect x="180" y="163" width="180" height="6" rx="3" fill="#94a3b8" opacity="0.5" />
+    <rect x="180" y="177" width="150" height="6" rx="3" fill="#cbd5e1" opacity="0.6" />
+    <rect x="180" y="191" width="165" height="6" rx="3" fill="#cbd5e1" opacity="0.6" />
+
+    <!-- Document Sub-badges -->
+    <rect x="180" y="215" width="55" height="18" rx="9" fill="#e0e7ff" />
+    <circle cx="190" cy="224" r="3.5" fill="#4f46e5" />
+    <rect x="198" y="222" width="28" height="4" rx="2" fill="#4338ca" />
+
+    <rect x="245" y="215" width="55" height="18" rx="9" fill="#fef3c7" />
+    <circle cx="255" cy="224" r="3.5" fill="#d97706" />
+    <rect x="263" y="222" width="28" height="4" rx="2" fill="#b45309" />
+
+    <!-- Official Golden Scholarship Wax Seal with Ribbons -->
+    <g transform="translate(340, 215)">
+      <!-- Ribbon Tails -->
+      <path d="M-6 8 L-14 26 L0 20 L14 26 L6 8 Z" fill="#b45309" />
+      <path d="M-4 8 L-10 24 L0 18 L10 24 L4 8 Z" fill="url(#goldGrad)" />
+      <!-- Seal Circle -->
+      <circle cx="0" cy="0" r="18" fill="url(#goldGrad)" filter="url(#glowShadow)" />
+      <circle cx="0" cy="0" r="13" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5" />
+      <!-- Star inside seal -->
+      <polygon points="0,-7 2,-2 7,-2 3,2 5,7 0,4 -5,7 -3,2 -7,-2 -2,-2" fill="#ffffff" />
+    </g>
+  </g>
+
+  <!-- Left: Rolled Diploma / Research Scroll with Ribbon -->
+  <g transform="translate(90, 200)" filter="url(#cardShadow)">
+    <rect x="0" y="0" width="80" height="48" rx="8" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5" />
+    <ellipse cx="0" cy="24" rx="8" ry="24" fill="#ede9fe" />
+    <ellipse cx="80" cy="24" rx="8" ry="24" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5" />
+    <!-- Ribbon Band -->
+    <rect x="36" y="-1" width="12" height="50" fill="url(#cmuGrad)" />
+    <!-- Ribbon Knot -->
+    <circle cx="42" cy="24" r="5" fill="#4338ca" />
+  </g>
+
+  <!-- Right: Academic Cap (Mortarboard) - The Prime Symbol of Graduation & Scholarship -->
+  <g transform="translate(290, 45)" filter="url(#cardShadow)">
+    <!-- Cap Base Skullcap -->
+    <path d="M55 45 C55 60 85 70 120 70 C155 70 185 60 185 45 L185 40 C155 52 85 52 55 40 Z" fill="#2e1065" />
+    
+    <!-- Top Rhombus Diamond (Upper Board) -->
+    <path d="M120 10 L195 38 L120 66 L45 38 Z" fill="url(#indigoGrad)" stroke="#6861ac" stroke-width="1.5" />
+    <!-- Board Edge Highlight -->
+    <path d="M120 12 L190 38 L120 63 L50 38 Z" fill="#3730a3" opacity="0.3" />
+
+    <!-- Center Button -->
+    <ellipse cx="120" cy="38" rx="5" ry="3" fill="#fbbf24" />
+
+    <!-- Hanging Golden Tassel -->
+    <path d="M120 38 Q155 44 165 65" stroke="#fbbf24" stroke-width="2.5" fill="none" stroke-linecap="round" />
+    <!-- Tassel Fringe -->
+    <path d="M162 65 L168 85 L160 85 Z" fill="#d97706" />
+    <circle cx="164" cy="67" r="3" fill="#f59e0b" />
+  </g>
+
+  <!-- Floating Academic Laurel / Leaf Embellishment -->
+  <g fill="#6861ac" opacity="0.75" transform="translate(180, 50)">
+    <path d="M0 15 C5 8 15 5 22 8 C18 15 10 18 0 15 Z" />
+    <path d="M22 6 C28 0 38 0 42 5 C36 10 28 10 22 6 Z" />
+  </g>
+</svg>

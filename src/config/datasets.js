@@ -6,6 +6,7 @@ const rootDir = path.resolve(__dirname, '../..');
 // Load static JSON datasets
 const programs = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/programs.json'), 'utf8'));
 const i18n = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/i18n.json'), 'utf8'));
+const laboratories = JSON.parse(fs.readFileSync(path.join(rootDir, 'src/data/laboratories.json'), 'utf8'));
 const categories = JSON.parse(fs.readFileSync(path.join(rootDir, 'public/data/categories.json'), 'utf8'));
 const theses = JSON.parse(fs.readFileSync(path.join(rootDir, 'public/data/theses.json'), 'utf8'));
 
@@ -39,6 +40,7 @@ const majorCovers = {
 module.exports = {
   programs,
   i18n,
+  laboratories,
   categories,
   theses,
   majorCovers,
