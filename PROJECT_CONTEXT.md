@@ -117,10 +117,10 @@ graduate-node/
 - กำหนดค่าผ่าน `tailwind.config.theme.extend.colors` ใน `views/partials/head.ejs` โดยปรับพาเลตต์สี `brand`, `indigo`, `violet`, `pink`, และ `fuchsia` ให้เป็นเฉดสีม่วง มช. (`#6861ac` ที่ระดับ `600`) เพื่อให้คลาสสีทั้งหมดของเว็บไซต์คุมโทนเดียวกัน
 - **โลโก้เว็บไซต์:** ใช้ไฟล์ `public/images/logo.png` (โลโก้ช้างชูเฟือง ENGINEERING CHIANG MAI UNIVERSITY) แสดงผลที่ Navbar (`views/partials/navbar.ejs`) และ Favicon (`views/partials/head.ejs`)
 
-### 3.5 ระบบ AI Chatbot (สถานะปัจจุบัน: ซ่อนไว้)
-- Backend API อยู่ที่ `POST /api/chatbot/send-message` (`src/routes/apiRoutes.js`) รองรับการเชื่อมต่อกับ Chatgen API (`process.env.CHATGEN_API_KEY`) พร้อมระบบ Fallback ตอบคำถามอัตโนมัติด้วย Regex
-- Frontend Widget อยู่ที่ `public/js/chatbot.js`
-- **สถานะปัจจุบัน:** ถูกคอมเมนต์ซ่อนไว้ใน `views/partials/footer.ejs` (`<!-- <script src="/js/chatbot.js"></script> -->`) หากต้องการเปิดใช้งานอีกครั้ง สามารถเอาคอมเมนต์ออกได้ทันที
+### 3.5 ระบบ AI Chatbot (สถานะปัจจุบัน: เปิดใช้งานแล้ว)
+- Backend API อยู่ที่ `POST /api/chatbot/send-message` (`src/routes/apiRoutes.js`) รองรับการเชื่อมต่อกับ Chatgen API (`process.env.CHATGEN_API_KEY`) พร้อมระบบ Smart Rule-based Fallback ตอบคำถามข้อมูลหลักสูตร การสมัคร ทุน และวิทยานิพนธ์ได้ทันที
+- Frontend Widget อยู่ที่ `public/js/chatbot.js` แสดงผล Floating Widget ปุ่มทรงกลมสีม่วง มช. ที่มุมขวาล่าง พร้อม Quick Chips คำถามยอดนิยม
+- **สถานะปัจจุบัน:** เปิดใช้งานแล้วใน `views/partials/footer.ejs` (`<script src="/js/chatbot.js"></script>`)
 
 ---
 

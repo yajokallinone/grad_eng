@@ -11,34 +11,61 @@ router.post('/chatbot/send-message', async (req, res) => {
 
   let reply = null;
   const apiKey = process.env.CHATGEN_API_KEY;
+  const apiUrl = process.env.CHATGEN_API_URL || 'https://chatgen.scmc.cmu.ac.th/api/chat/completions';
+  const modelName = process.env.CHATGEN_MODEL || 'polar';
+  const collectionId = process.env.CHATGEN_COLLECTION_ID || 'edfe8788-728d-4da8-a865-2dd758638660';
 
+  // Attempt to call CMU Chatgen API (Open WebUI)
   if (apiKey) {
     try {
-      const response = await fetch('https://chatgen.scmc.cmu.ac.th/api/chat/completions', {
+      console.log(`[Chatbot] Sending query to CMU Chatgen API (model: ${modelName}, collection: ${collectionId})...`);
+      const response = await fetch(apiUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-          model: 'polar',
+          model: modelName,
           messages: [{ role: 'user', content: userMessage }],
           files: [
-            { type: 'collection', id: 'edfe8788-728d-4da8-a865-2dd758638660' },
-            { type: 'collection', id: 'd37b4f2d-6614-4110-9cff-9b7b8afe9d78' },
+            { type: 'collection', id: collectionId },
           ],
         }),
       });
+
       if (response.ok) {
         const data = await response.json();
         reply = data?.choices?.[0]?.message?.content || null;
+        console.log('[Chatbot] Successfully received response from Chatgen API.');
+      } else {
+        const errorText = await response.text();
+        console.warn(`[Chatbot] Chatgen API responded with HTTP ${response.status}:`, errorText.slice(0, 200));
       }
     } catch (err) {
-      console.error('Chatgen API Error:', err.message);
+      console.error('[Chatbot] Chatgen API connection error:', err.message);
     }
+  } else {
+    console.log('[Chatbot] CHATGEN_API_KEY not found in environment, using keyword fallback.');
   }
 
-  
+  // Intelligent Fallback Rules (when API key is unset, network fails, or model is silent)
+  if (!reply) {
+    const msg = userMessage.toLowerCase();
+    if (/สมัคร|เข้าศึกษา|รับสมัคร|สมัครเรียน|admission|apply|gpas|วันรับสมัคร|กำหนดการ/.test(msg)) {
+      reply = 'สำหรับการเข้าศึกษาต่อระดับบัณฑิตศึกษา (ป.โท - ป.เอก) คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่:\n\n• สามารถตรวจสอบคุณสมบัติผู้สมัคร กำหนดการ และยื่นใบสมัครออนไลน์ได้ที่ **ระบบรับสมัครสำนักทะเบียน มช. (GPAS)** ที่ [https://admission.reg.cmu.ac.th/gpas/](https://admission.reg.cmu.ac.th/gpas/)\n• หรือศึกษาข้อมูลหลักสูตรทั้ง 23 สาขาได้ที่เมนู [/programs](/programs) ครับ';
+    } else if (/ทุน|scholarship|ค่าเทอม|ค่าธรรมเนียม|ta|ra|cmugs|ผู้ช่วย/.test(msg)) {
+      reply = 'คณะวิศวกรรมศาสตร์และมหาวิทยาลัยเชียงใหม่มีทุนการศึกษาหลากหลายประเภทเพื่อสนับสนุนนักศึกษาบัณฑิตศึกษา ได้แก่:\n\n1. **ทุน CMU Graduate Scholarship (CMUGS 2569)** สำหรับผู้มีผลการเรียนดีเด่น\n2. **ทุนผู้ช่วยสอนและผู้ช่วยวิจัย (TA/RA 2569)**\n\nสามารถตรวจสอบคุณสมบัติและดาวน์โหลดประกาศทุนฉบับเต็มได้ที่เมนู [/scholarships](/scholarships) ครับ';
+    } else if (/หลักสูตร|สาขา|program|major|ป\.โท|ป\.เอก|master|phd|เรียนเสาร์|ภาคพิเศษ|เปิดสอน/.test(msg)) {
+      reply = 'คณะวิศวกรรมศาสตร์ มช. เปิดสอนระดับบัณฑิตศึกษาทั้งหมด **23 หลักสูตร** (ครอบคลุมทั้ง ป.โท และ ป.เอก) ในสาขาวิชาหลัก ได้แก่:\n\n• วิศวกรรมโยธา, ไฟฟ้า, เครื่องกล, อุตสาหการ, สิ่งแวดล้อม, เหมืองแร่\n• วิศวกรรมคอมพิวเตอร์, วิทยาการข้อมูล, วิศวกรรมพลังงาน และพลาสมา/MEMS\n\nมีทั้งแผนการเรียนปกติ (จันทร์-ศุกร์) และแผนพิเศษ (เสาร์-อาทิตย์ / นอกเวลาราชการ) ดูรายละเอียดหน่วยกิตและค่าธรรมเนียมได้ที่หน้า [/programs](/programs) ครับ';
+    } else if (/วิจัย|วิทยานิพนธ์|thesis|research|ai|ev|หุ่นยนต์|keyword|คีย์เวิร์ด|อิเล็กทรอนิกส์/.test(msg)) {
+      reply = 'ระบบมี **คลังวิทยานิพนธ์และผลงานวิจัยบัณฑิตศึกษากว่า 2,044 เรื่อง** พร้อมระบบสืบค้นแบบ Cascading Accordion แยกตามภาควิชาและคีย์เวิร์ดสำคัญ (เช่น AI, EV, Semiconductor, Wireless, Renewable Energy) สามารถค้นหาผลงานและอ่านบทคัดย่อได้ที่เมนู [/research](/research) ครับ';
+    } else if (/lab|แล็บ|ห้องปฏิบัติการ|360|ทัวร์|virtual/.test(msg)) {
+      reply = 'คุณสามารถเยี่ยมชม **ห้องปฏิบัติการวิจัยจริง (Virtual Lab 360°)** ของคณะวิศวกรรมศาสตร์ มช. ผ่านเทคโนโลยีพาโนรามาเสมือนจริง 360 องศา พร้อมข้อมูลเครื่องมือวิจัยขั้นสูงได้ที่หน้า [/laboratory](/laboratory) ครับ';
+    } else {
+      reply = 'สวัสดีครับ! ยินดีต้อนรับสู่ระบบสารสนเทศบัณฑิตศึกษา คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่\n\nท่านสามารถสอบถามข้อมูลเกี่ยวกับ:\n• การรับสมัครเข้าศึกษาต่อ ป.โท - ป.เอก ([https://admission.reg.cmu.ac.th/gpas/](https://admission.reg.cmu.ac.th/gpas/))\n• โครงสร้างหลักสูตร 23 สาขา ([/programs](/programs))\n• ทุนการศึกษา CMUGS และ TA/RA ([/scholarships](/scholarships))\n• คลังวิทยานิพนธ์ 2,044 รายการ ([/research](/research))\n• เยี่ยมชมห้องแล็บเสมือนจริง 360° ([/laboratory](/laboratory)) ได้เลยครับ';
+    }
+  }
 
   return res.json({ success: true, message: reply });
 });

@@ -19,8 +19,15 @@ app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-// Serve static assets from /public
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '1h' }));
+// Serve static assets from /public (no cache in dev to avoid stale client scripts)
+app.use(express.static(path.join(__dirname, 'public'), {
+  maxAge: process.env.NODE_ENV === 'production' ? '1h' : 0,
+  setHeaders: (res, path) => {
+    if (path.endsWith('.js') || path.endsWith('.css')) {
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+    }
+  }
+}));
 
 // Language & Template Locals Middleware
 app.use(i18nMiddleware);
