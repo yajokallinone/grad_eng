@@ -96,10 +96,10 @@
     </div>
 </section>
 
-<!-- ================= 2. FOUR CORE PATHWAYS (CLEAN MINIMAL CARDS) ================= -->
+<!-- ================= 2. CORE PATHWAYS (CLEAN MINIMAL CARDS) ================= -->
 <section class="py-6">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5">
             <!-- 1. Programs -->
             <a href="/programs" class="group bento-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between hover:-translate-y-1 hover:border-indigo-400 transition-all reveal-item">
                 <div>
@@ -121,7 +121,28 @@
                 </div>
             </a>
 
-            <!-- 2. Research & Theses -->
+            <!-- 2. Academic Departments -->
+            <a href="/programs" class="group bento-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between hover:-translate-y-1 hover:border-indigo-400 transition-all reveal-item">
+                <div>
+                    <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg mb-3.5 group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                        <i class="bi bi-buildings-fill"></i>
+                    </div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors mb-2">
+                        <%= th ? 'สาขาวิชาและภาควิชา' : 'Academic Departments' %>
+                    </h2>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4 line-clamp-3">
+                        <%= th
+                            ? 'ครอบคลุมทั้ง 9 ภาควิชาและศูนย์การศึกษาสหวิทยาการ พร้อมข้อมูลหลักสูตรเฉพาะทางในแต่ละสาขา'
+                            : 'Explore all 9 engineering departments and interdisciplinary centers offering specialized research areas.' %>
+                    </p>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-indigo-600 group-hover:text-indigo-800">
+                    <span><%= th ? 'ดูตามภาควิชา' : 'View Departments' %></span>
+                    <i class="bi bi-arrow-right transition-transform group-hover:translate-x-1"></i>
+                </div>
+            </a>
+
+            <!-- 3. Research & Theses -->
             <a href="/research" class="group bento-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between hover:-translate-y-1 hover:border-indigo-400 transition-all reveal-item">
                 <div>
                     <div class="w-11 h-11 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg mb-3.5 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
@@ -142,7 +163,7 @@
                 </div>
             </a>
 
-            <!-- 3. Scholarships -->
+            <!-- 4. Scholarships -->
             <a href="/scholarships" class="group bento-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between hover:-translate-y-1 hover:border-indigo-400 transition-all reveal-item">
                 <div>
                     <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg mb-3.5 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
@@ -163,7 +184,7 @@
                 </div>
             </a>
 
-            <!-- 4. Virtual Lab 360° (With Sample 360 Photo Preview) -->
+            <!-- 5. Virtual Lab 360° (With Sample 360 Photo Preview) -->
             <a href="/laboratory" class="group bento-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between hover:-translate-y-1 hover:border-indigo-400 transition-all reveal-item overflow-hidden relative">
                 <div>
                     <!-- 360 Lab Preview Sample Image -->
@@ -202,54 +223,7 @@
     </div>
 </section>
 
-<!-- ================= 3. ACADEMIC DEPARTMENTS DIRECTORY (COMPACT LIST) ================= -->
-<section class="py-6">
-    <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
-        <div class="flex items-center justify-between gap-4 mb-5">
-            <div>
-                <h2 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
-                    <%= th ? 'สาขาวิชาและภาควิชา' : 'Academic Departments & Disciplines' %>
-                </h2>
-                <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                    <%= th ? 'เลือกภาควิชาเพื่อดูรายละเอียดหลักสูตร แผนการเรียน และคุณสมบัติ' : 'Select a department to view curriculum plans, tuition, and admissions' %>
-                </p>
-            </div>
-            <a href="/programs" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-indigo-600 hover:text-indigo-800 transition-colors">
-                <span><%= th ? 'ดูทั้งหมด 23 หลักสูตร' : 'View All 23 Programs' %></span>
-                <i class="bi bi-arrow-right"></i>
-            </a>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-            <% departmentCards.forEach(dept => { %>
-                <a href="/programs/<%= dept.code %>" class="group bento-card rounded-2xl p-4 flex items-center justify-between gap-3 hover:-translate-y-0.5 hover:border-indigo-400 transition-all reveal-item">
-                    <div class="flex items-center gap-3.5 min-w-0">
-                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 text-base group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                            <% if (dept.logo) { %>
-                                <img src="<%= dept.logo %>" alt="<%= dept.major %>" class="w-6 h-6 object-contain">
-                            <% } else { %>
-                                <i class="bi bi-mortarboard-fill"></i>
-                            <% } %>
-                        </div>
-                        <div class="min-w-0">
-                            <h3 class="text-sm font-extrabold text-slate-900 group-hover:text-indigo-600 transition-colors truncate">
-                                <%= th ? dept.major : dept.major_en %>
-                            </h3>
-                            <span class="text-[11px] font-bold text-slate-400">
-                                <%= dept.count %> <%= th ? 'หลักสูตร' : 'Programs' %>
-                            </span>
-                        </div>
-                    </div>
-                    <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-400 group-hover:bg-indigo-600 group-hover:text-white flex items-center justify-center text-xs shrink-0 transition-colors">
-                        <i class="bi bi-chevron-right"></i>
-                    </span>
-                </a>
-            <% }) %>
-        </div>
-    </div>
-</section>
-
-<!-- ================= 4. SCHOLARSHIP DOCUMENTS DOWNLOAD ================= -->
+<!-- ================= 3. SCHOLARSHIP DOCUMENTS DOWNLOAD ================= -->
 <section class="py-6 pb-12">
     <div class="max-w-[1200px] mx-auto px-4 sm:px-6">
         <div class="bento-card rounded-3xl p-6 sm:p-8 border border-slate-200/90 reveal-item">

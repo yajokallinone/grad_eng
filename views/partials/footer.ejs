@@ -1,15 +1,134 @@
     </main>
 
-    <!-- Modern Full-Width Footer Bar -->
-    <footer class="mt-16 w-full bg-[#1e1b4b] text-white border-t border-indigo-900/60">
-        <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center shrink-0">
-                    <img src="/images/logo.png" alt="CMU Engineering" class="w-full h-full object-contain">
+    <!-- Modern Full-Width Footer with Contact Info & Quick Links -->
+    <footer class="mt-16 w-full bg-[#1e1b4b] text-white border-t border-indigo-900/60 relative overflow-hidden">
+        <!-- Subtle Ambient Gradient -->
+        <div class="absolute -top-32 -right-32 w-80 h-80 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-32 -left-32 w-80 h-80 rounded-full bg-indigo-600/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12">
+                <!-- Col 1: Brand & Overview (5 cols) -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-md">
+                            <img src="/images/logo.png" alt="CMU Engineering" class="w-full h-full object-contain">
+                        </div>
+                        <div>
+                            <span class="font-extrabold text-sm sm:text-base text-white block leading-tight">
+                                <%= t('site.nav_title') %>
+                            </span>
+                            <span class="text-xs text-indigo-300 font-medium">
+                                <%= th ? 'คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่' : 'Faculty of Engineering, Chiang Mai University' %>
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-indigo-200/80 leading-relaxed max-w-sm">
+                        <%= th
+                            ? 'ศูนย์กลางสารสนเทศหลักสูตรระดับปริญญาโทและปริญญาเอก คลังงานวิจัยวิทยานิพนธ์ และทุนการศึกษา เพื่อสนับสนุนนักศึกษาบัณฑิตศึกษาอย่างครบวงจร'
+                            : 'Information center for Master\'s and Doctoral programs, research thesis repository, and scholarships supporting graduate engineering students.' %>
+                    </p>
+                    <div class="pt-1">
+                        <button type="button" onclick="window.openGraduateChatbot && window.openGraduateChatbot()" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-900/80 hover:bg-indigo-700/80 text-indigo-200 hover:text-white border border-indigo-700/60 text-xs font-bold transition-all cursor-pointer">
+                            <img src="/images/polar.jpg" alt="Polar AI" class="w-4 h-4 rounded-full object-cover shrink-0">
+                            <span><%= th ? 'สอบถาม น้องพอลล่า AI' : 'Ask Polar AI' %></span>
+                        </button>
+                    </div>
                 </div>
-                <span class="font-bold text-sm text-indigo-100"><%= t('site.nav_title') %></span>
+
+                <!-- Col 2: Contact Information (4 cols) -->
+                <div class="md:col-span-4 space-y-3">
+                    <h3 class="text-sm font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
+                        <i class="bi bi-geo-alt-fill text-indigo-400"></i>
+                        <span><%= t('site.footer_contact_title') %></span>
+                    </h3>
+
+                    <div class="space-y-2.5 text-xs sm:text-sm text-indigo-200/90 leading-relaxed">
+                        <div class="font-bold text-indigo-100">
+                            <%= t('site.footer_office_title') %>
+                        </div>
+                        <div class="flex items-start gap-2 text-indigo-200/80">
+                            <i class="bi bi-pin-map text-indigo-400 mt-0.5 shrink-0"></i>
+                            <span><%= t('site.footer_address') %></span>
+                        </div>
+
+                        <div class="pt-1 border-t border-indigo-900/60">
+                            <div class="text-xs font-extrabold text-indigo-300 mb-1 flex items-center gap-1.5">
+                                <i class="bi bi-telephone-fill text-indigo-400"></i>
+                                <span><%= t('site.footer_phone_unit') %></span>
+                            </div>
+                            <div class="text-xs font-bold text-white pl-4">
+                                <%= t('site.footer_phone_numbers') %>
+                            </div>
+                        </div>
+
+                        <div class="pt-2">
+                            <a href="https://reg.eng.cmu.ac.th/reg_index/index.php" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-600/40 hover:bg-indigo-600 text-indigo-100 hover:text-white border border-indigo-500/40 text-xs font-bold transition-all shadow-sm group">
+                                <i class="bi bi-globe2 text-indigo-300 group-hover:text-white transition-colors"></i>
+                                <span><%= t('site.footer_reg_website') %></span>
+                                <i class="bi bi-box-arrow-up-right text-[10px] text-indigo-300 group-hover:translate-x-0.5 transition-transform"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col 3: Quick Links (3 cols) -->
+                <div class="md:col-span-3 space-y-3">
+                    <h3 class="text-sm font-extrabold text-white uppercase tracking-wider flex items-center gap-2">
+                        <i class="bi bi-link-45deg text-indigo-400"></i>
+                        <span><%= t('site.footer_quick_links') %></span>
+                    </h3>
+                    <ul class="space-y-2 text-xs sm:text-sm text-indigo-200/80">
+                        <li>
+                            <a href="/" class="hover:text-white transition-colors inline-flex items-center gap-1.5">
+                                <i class="bi bi-chevron-right text-[10px] text-indigo-400"></i>
+                                <span><%= t('site.nav_home') %></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/programs" class="hover:text-white transition-colors inline-flex items-center gap-1.5">
+                                <i class="bi bi-chevron-right text-[10px] text-indigo-400"></i>
+                                <span><%= t('site.nav_programs') %></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/research" class="hover:text-white transition-colors inline-flex items-center gap-1.5">
+                                <i class="bi bi-chevron-right text-[10px] text-indigo-400"></i>
+                                <span><%= t('site.nav_research') %></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/scholarships" class="hover:text-white transition-colors inline-flex items-center gap-1.5">
+                                <i class="bi bi-chevron-right text-[10px] text-indigo-400"></i>
+                                <span><%= t('site.nav_scholarships') %></span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/laboratory" class="hover:text-white transition-colors inline-flex items-center gap-1.5">
+                                <i class="bi bi-chevron-right text-[10px] text-indigo-400"></i>
+                                <span><%= t('site.footer_link_laboratory') %></span>
+                            </a>
+                        </li>
+                        <li class="pt-1">
+                            <a href="https://admission.reg.cmu.ac.th/gpas/" target="_blank" rel="noopener noreferrer" class="hover:text-white text-indigo-300 font-bold transition-colors inline-flex items-center gap-1.5">
+                                <i class="bi bi-box-arrow-up-right text-[10px] text-indigo-400"></i>
+                                <span><%= t('site.footer_link_admissions') %></span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
             </div>
-            <p class="font-medium text-xs sm:text-sm text-indigo-200/80 m-0"><%= t('site.footer_copyright') %></p>
+
+            <!-- Bottom Bar: Copyright & Back to Top -->
+            <!-- <div class="mt-12 pt-6 border-t border-indigo-900/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-indigo-300/80">
+                <p class="m-0 text-center sm:text-left"><%= t('site.footer_copyright') %></p>
+                <div class="flex items-center gap-4">
+                    <a href="#main-navbar" class="hover:text-white transition-colors inline-flex items-center gap-1 font-bold">
+                        <span><%= th ? 'กลับขึ้นด้านบน' : 'Back to top' %></span>
+                        <i class="bi bi-arrow-up-short text-base"></i>
+                    </a>
+                </div>
+            </div> -->
         </div>
     </footer>
 

@@ -71,9 +71,9 @@
                     <input type="text" id="thesis-search" placeholder="<%= t('site.research_search_programs_placeholder') || t('site.research_search_placeholder') %>" class="bg-transparent flex-1 text-sm text-slate-800 placeholder-slate-400 focus:outline-none font-medium">
                 </div>
                 <select id="sort-select" class="px-3.5 py-2 border border-slate-200/90 rounded-xl text-xs sm:text-sm font-bold text-slate-700 bg-slate-50/90 focus:bg-white focus:outline-none focus:border-indigo-600">
-                    <option value="th_asc"><%= t('site.research_sort_th_asc') %></option>
+                    <option value="th_asc" <%= locale === 'th' ? 'selected' : '' %>><%= t('site.research_sort_th_asc') %></option>
                     <option value="th_desc"><%= t('site.research_sort_th_desc') %></option>
-                    <option value="en_asc"><%= t('site.research_sort_en_asc') %></option>
+                    <option value="en_asc" <%= locale === 'en' ? 'selected' : '' %>><%= t('site.research_sort_en_asc') %></option>
                     <option value="en_desc"><%= t('site.research_sort_en_desc') %></option>
                 </select>
             </div>
@@ -294,7 +294,7 @@
     let currentSub = null;
     let expandedMajor = null; // String of currently expanded major, or null
     let majorPages = {};     // Map of majorKey -> currentPage
-    let currentSort = 'th_asc';
+    let currentSort = LOCALE === 'en' ? 'en_asc' : 'th_asc';
     let currentSearch = '';
     let selectedThesis = null;
 
@@ -377,12 +377,40 @@
         return '/programs';
     }
 
-    function resolveMajors(t) {
+    function thesisMatchesDept(t, dept) {
+        if (!t || !dept) return false;
+        const majTh = (t.major || '').trim();
+        const majEn = (t.major_en || '').toLowerCase().trim();
+        const deptKey = (dept.key || '').trim();
+        const deptNameEn = (dept.name_en || '').toLowerCase().trim();
+
+        // 1. Direct or substring matching in Thai
+        if (deptKey && (majTh.includes(deptKey) || deptKey.includes(majTh))) return true;
+
+        // 2. Direct or substring matching in English
+        if (deptNameEn && (majEn.includes(deptNameEn) || deptNameEn.includes(majEn))) return true;
+
+        // 3. Fallback mappings for specific disciplines with slightly different naming
+        if (deptKey === 'วิศวกรรมเหมืองแร่' && (majTh.includes('เหมืองแร่') || majEn.includes('mining'))) return true;
+        if (deptKey === 'วิศวกรรมโลจิสติกส์และการจัดการโซ่อุปทาน' && (majTh.includes('โลจิสติกส์') || majEn.includes('logistic'))) return true;
+        if (deptKey === 'วิศวกรรมเทคโนโลยีพลาสมาและระบบกลไฟฟ้าจุลภาค' && (majTh.includes('พลาสมา') || majEn.includes('plasma'))) return true;
+        if (deptKey === 'วิศวกรรมเกษตร' && (majTh.includes('เกษตร') || majEn.includes('agricult'))) return true;
+        if (deptKey === 'วิศวกรรมพลังงาน' && (majTh.includes('พลังงาน') || majEn.includes('energy'))) return true;
+        if (deptKey === 'วิทยาการข้อมูล' && (majTh.includes('ข้อมูล') || majEn.includes('data science'))) return true;
+
+        return false;
+    }
+
+    function getThesisDisplayMajors(t) {
         const directMajor = LOCALE === 'th' ? (t.major || t.major_en) : (t.major_en || t.major);
         if (directMajor) {
             return [...new Set(directMajor.split(',').map(s => s.trim()).filter(Boolean))];
         }
-        return ['วิศวกรรมเครื่องกล'];
+        return [LOCALE === 'th' ? 'วิศวกรรมเครื่องกล' : 'Mechanical Engineering'];
+    }
+
+    function resolveMajors(t) {
+        return getThesisDisplayMajors(t);
     }
 
     function catName(cat) {
@@ -563,16 +591,13 @@
         renderAll();
     }
 
-    function getFilteredTheses(restrictMajor = null) {
+    function getFilteredTheses(restrictDeptKey = null) {
         const q = currentSearch.trim().toLowerCase();
-        const targetMajor = restrictMajor;
+        const targetDept = restrictDeptKey ? DEPARTMENTS.find(d => d.key === restrictDeptKey || d.code === restrictDeptKey) : null;
 
         return THESES.filter(t => {
-            if (targetMajor) {
-                const majors = resolveMajors(t);
-                if (!majors.some(m => m.includes(targetMajor) || targetMajor.includes(m))) {
-                    return false;
-                }
+            if (targetDept && !thesisMatchesDept(t, targetDept)) {
+                return false;
             }
 
             if (currentCat !== null) {
@@ -641,10 +666,7 @@
         elCurrentCatTitle.innerHTML = `<i class="bi bi-diagram-3-fill text-indigo-600"></i> <span>${catText}</span>`;
         const allFilteredTheses = getFilteredTheses(null);
         const matchingDepts = DEPARTMENTS.filter(dept => {
-            return allFilteredTheses.some(t => {
-                const majors = resolveMajors(t);
-                return majors.some(m => m.includes(dept.key) || dept.key.includes(m));
-            });
+            return allFilteredTheses.some(t => thesisMatchesDept(t, dept));
         });
         elResultCount.textContent = `${matchingDepts.length} ${I18N.programsUnit} (${allFilteredTheses.length.toLocaleString()} ${I18N.thesesUnit})`;
     }
@@ -657,10 +679,7 @@
         let visibleDeptCount = 0;
 
         DEPARTMENTS.forEach(dept => {
-            const deptTheses = allFilteredTheses.filter(t => {
-                const majors = resolveMajors(t);
-                return majors.some(m => m.includes(dept.key) || dept.key.includes(m));
-            });
+            const deptTheses = allFilteredTheses.filter(t => thesisMatchesDept(t, dept));
 
             const count = deptTheses.length;
 
@@ -903,7 +922,7 @@
         document.getElementById('modal-title-th').textContent = t.title_th || '—';
         document.getElementById('modal-title-en').textContent = t.title_en || '—';
 
-        const majors = resolveMajors(t);
+        const majors = getThesisDisplayMajors(t);
         const elAdvisors = document.getElementById('modal-advisors');
         if (majors.length === 0) {
             elAdvisors.innerHTML = '<span class="text-slate-400">—</span>';

@@ -44,9 +44,9 @@
 
                 <div class="flex items-center justify-end gap-2 mt-2 lg:mt-0">
                     <!-- Quick AI Chatbot Trigger -->
-                    <button type="button" onclick="window.openGraduateChatbot && window.openGraduateChatbot()" title="น้องพอลล่า AI ผู้ช่วยบัณฑิตศึกษา" class="h-8 px-2.5 rounded-full bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 flex items-center gap-1.5 transition-all text-xs font-bold cursor-pointer">
-                        <img src="/images/polar.jpg" alt="น้องพอลล่า AI" class="w-4 h-4 rounded-full object-cover shrink-0 border border-indigo-300">
-                        <span class="hidden sm:inline">น้องพอลล่า AI</span>
+                    <button type="button" onclick="window.openGraduateChatbot && window.openGraduateChatbot()" title="<%= th ? 'น้องพอลล่า AI ผู้ช่วยบัณฑิตศึกษา' : 'Polar AI Graduate Assistant' %>" class="h-8 px-2.5 rounded-full bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 flex items-center gap-1.5 transition-all text-xs font-bold cursor-pointer">
+                        <img src="/images/polar.jpg" alt="Polar AI" class="w-4 h-4 rounded-full object-cover shrink-0 border border-indigo-300">
+                        <span class="hidden sm:inline"><%= th ? 'น้องพอลล่า AI' : 'Polar AI' %></span>
                     </button>
 
                     <!-- Search Quick Button -->

@@ -1,5 +1,5 @@
 // =========================================================================
-// CMU Engineering Graduate Studies - Modern AI Chatbot Widget
+// CMU Engineering Graduate Studies - Modern AI Chatbot Widget (Bilingual TH/EN)
 // =========================================================================
 (function () {
   'use strict';
@@ -9,6 +9,57 @@
       this.isOpen = false;
       this.isLoading = false;
       this.messages = [];
+
+      // Detect current language from <html lang="...">
+      const docLang = (document.documentElement.lang || 'th').toLowerCase();
+      this.isEn = docLang.startsWith('en');
+      this.lang = this.isEn ? 'en' : 'th';
+
+      this.strings = {
+        launcherTitle: this.isEn
+          ? 'Open chat with Polar AI Graduate Assistant'
+          : 'เปิดหน้าต่างสอบถามข้อมูลกับ น้องพอลล่า AI ผู้ช่วยบัณฑิตศึกษา',
+        launcherMain: this.isEn ? 'Polar AI Assistant' : 'น้องพอลล่า AI ผู้ช่วย',
+        launcherSub: this.isEn ? 'Online' : 'ออนไลน์ พร้อมตอบ 24 ชม.',
+        launcherBadge: 'Polar AI',
+        headerTitle: this.isEn ? 'Polar AI Graduate Assistant' : 'น้องพอลล่า AI ผู้ช่วยบัณฑิตศึกษา',
+        headerSubtitle: this.isEn
+          ? 'Faculty of Engineering, Chiang Mai University'
+          : 'คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่',
+        onlinePill: 'Online',
+        resetTitle: this.isEn ? 'Reset conversation' : 'เริ่มบทสนทนาใหม่',
+        closeTitle: this.isEn ? 'Close chat' : 'ปิดหน้าต่างแชต',
+        welcomeTitle: this.isEn ? "Hello! I'm Polar 👋" : 'สวัสดีครับ ผมน้องพอลล่า (Polar)! 👋',
+        welcomeDesc: this.isEn
+          ? "Graduate Studies AI Assistant, Faculty of Engineering, CMU.<br/>Ready to help you explore Master's & Doctoral programs, admissions, scholarships, and research theses.<br/><span style='display:inline-block; margin-top:8px; font-size:12px; color:#6861ac; font-weight:700;'>💬 Type your question below or click a quick topic</span>"
+          : 'ผู้ช่วย AI ประจำหลักสูตรบัณฑิตศึกษา คณะวิศวกรรมศาสตร์ มช.<br/>พร้อมตอบคำถามเกี่ยวกับหลักสูตร ป.โท-เอก, การรับสมัคร, ทุนการศึกษา และคลังงานวิจัยครับ<br/><span style="display:inline-block; margin-top:8px; font-size:12px; color:#6861ac; font-weight:700;">💬 พิมพ์คำถามที่ต้องการทราบด้านล่างได้เลยครับ</span>',
+        inputPlaceholder: this.isEn
+          ? 'Ask a question, e.g. How to apply, Scholarships...'
+          : 'พิมพ์คำถาม เช่น สมัครเรียนยังไง, ทุนมีอะไรบ้าง...',
+        sendTitle: this.isEn ? 'Send message' : 'ส่งข้อความ',
+        quickChips: this.isEn
+          ? [
+              { q: 'How to apply for graduate study?', label: '📝 How to apply?' },
+              { q: 'What graduate programs are available?', label: '🎓 All 23 Programs' },
+              { q: 'What scholarships are available?', label: '💰 Scholarships (CMUGS & TA/RA)' },
+              { q: 'Explore graduate research and theses', label: '🔬 Research & Theses' },
+              { q: '360 virtual laboratory tour', label: '🌐 Virtual Lab 360°' },
+            ]
+          : [
+              { q: 'สมัครเรียน ป.โท-เอก อย่างไร?', label: '📝 สมัครเรียนอย่างไร?' },
+              { q: 'มีหลักสูตรอะไรเปิดสอนบ้าง?', label: '🎓 หลักสูตรทั้งหมด 23 สาขา' },
+              { q: 'มีทุนการศึกษาอะไรบ้าง?', label: '💰 ทุนการศึกษา CMUGS & TA/RA' },
+              { q: 'ค้นหางานวิจัยและวิทยานิพนธ์', label: '🔬 คลังวิทยานิพนธ์ 2,044 เรื่อง' },
+              { q: 'ชมห้องแล็บเสมือนจริง 360 องศา', label: '🌐 ชมแล็บ 360°' },
+            ],
+        errorFallback: this.isEn
+          ? 'Sorry, the system is temporarily unavailable. You can browse all programs at [/programs](/programs) or visit CMU admissions at [https://admission.reg.cmu.ac.th/gpas/](https://admission.reg.cmu.ac.th/gpas/).'
+          : 'ขออภัยครับ ขณะนี้ระบบขัดข้องชั่วคราว ท่านสามารถดูข้อมูลหลักสูตรได้ที่ [/programs](/programs) หรือสอบถามข้อมูลการรับสมัครที่ [https://admission.reg.cmu.ac.th/gpas/](https://admission.reg.cmu.ac.th/gpas/) ครับ',
+        networkError: this.isEn
+          ? '⚠️ Sorry, unable to connect to the server at the moment. Please explore our programs in the Programs menu or check scholarships in the Scholarships menu.'
+          : '⚠️ ขออภัยครับ ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้ในขณะนี้ สามารถสืบค้นข้อมูลหลักสูตรได้ที่เมนูหลักสูตร หรือตรวจสอบทุนการศึกษาได้ที่เมนูทุนครับ',
+      };
+
       this.init();
     }
 
@@ -39,6 +90,30 @@
       };
     }
 
+    renderWelcomeCardHTML() {
+      const chipsHTML = this.strings.quickChips
+        .map(
+          (c) =>
+            `<button type="button" class="chatbot-quick-chip" data-query="${this.escapeHtml(
+              c.q
+            )}">${this.escapeHtml(c.label)}</button>`
+        )
+        .join('');
+
+      return `
+        <div id="chatbot-welcome-card" class="chatbot-welcome-card">
+          <div class="welcome-avatar-wrap">
+            <img src="/images/polar.jpg" alt="Polar AI" class="welcome-polar-img" />
+          </div>
+          <h4 class="welcome-title">${this.strings.welcomeTitle}</h4>
+          <p class="welcome-desc">${this.strings.welcomeDesc}</p>
+          <div class="chatbot-quick-chips-wrap">
+            ${chipsHTML}
+          </div>
+        </div>
+      `;
+    }
+
     createHTML() {
       // Remove any existing container
       const existing = document.getElementById('chatbot-container');
@@ -50,17 +125,21 @@
         <!-- Floating Launcher Area -->
         <div id="chatbot-launcher" class="chatbot-launcher">
           <!-- Main Launcher Button (Pill on desktop, circle on mobile) -->
-          <button id="chatbot-toggle" type="button" class="chatbot-toggle-btn" title="เปิดหน้าต่างสอบถามข้อมูลกับ น้องพอลล่า AI ผู้ช่วยบัณฑิตศึกษา">
+          <button id="chatbot-toggle" type="button" class="chatbot-toggle-btn" title="${this.escapeHtml(
+            this.strings.launcherTitle
+          )}">
             <div class="toggle-avatar">
-              <img src="/images/polar.jpg" alt="น้องพอลล่า AI" class="toggle-polar-img" />
+              <img src="/images/polar.jpg" alt="Polar AI" class="toggle-polar-img" />
               <span class="toggle-pulse-ring"></span>
               <span class="toggle-status-dot"></span>
             </div>
             <div class="toggle-text-wrap">
-              <span class="toggle-main-title">น้องพอลล่า AI ผู้ช่วย</span>
-              <span class="toggle-sub-title"><span class="live-dot"></span> ออนไลน์ พร้อมตอบ 24 ชม.</span>
+              <span class="toggle-main-title">${this.escapeHtml(this.strings.launcherMain)}</span>
+              <span class="toggle-sub-title"><span class="live-dot"></span> ${this.escapeHtml(
+                this.strings.launcherSub
+              )}</span>
             </div>
-            <span class="toggle-badge">Polar AI</span>
+            <span class="toggle-badge">${this.escapeHtml(this.strings.launcherBadge)}</span>
           </button>
         </div>
 
@@ -70,27 +149,31 @@
           <div class="chatbot-header">
             <div class="chatbot-header-left">
               <div class="header-logo-badge">
-                <img src="/images/polar.jpg" alt="น้องพอลล่า AI" class="header-polar-img" />
+                <img src="/images/polar.jpg" alt="Polar AI" class="header-polar-img" />
               </div>
               <div class="header-titles">
                 <div class="header-main-title">
-                  <h3>น้องพอลล่า AI ผู้ช่วยบัณฑิตศึกษา</h3>
+                  <h3>${this.escapeHtml(this.strings.headerTitle)}</h3>
                   <span class="online-pill">
-                    <span class="pulse-green-dot"></span> Online
+                    <span class="pulse-green-dot"></span> ${this.escapeHtml(this.strings.onlinePill)}
                   </span>
                 </div>
-                <p class="header-subtitle">คณะวิศวกรรมศาสตร์ มหาวิทยาลัยเชียงใหม่</p>
+                <p class="header-subtitle">${this.escapeHtml(this.strings.headerSubtitle)}</p>
               </div>
             </div>
 
             <div class="chatbot-header-actions">
-              <button id="chatbot-reset" type="button" class="header-action-btn" title="เริ่มบทสนทนาใหม่" aria-label="Reset conversation">
+              <button id="chatbot-reset" type="button" class="header-action-btn" title="${this.escapeHtml(
+                this.strings.resetTitle
+              )}" aria-label="Reset conversation">
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
                   <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2z"/>
                   <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466"/>
                 </svg>
               </button>
-              <button id="chatbot-close" type="button" class="header-action-btn close-btn" title="ปิดหน้าต่างแชต" aria-label="Close window">
+              <button id="chatbot-close" type="button" class="header-action-btn close-btn" title="${this.escapeHtml(
+                this.strings.closeTitle
+              )}" aria-label="Close window">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                   <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/>
                 </svg>
@@ -101,17 +184,7 @@
           <!-- Messages Container -->
           <div id="chatbot-messages" class="chatbot-messages">
             <!-- Welcome Empty State -->
-            <div id="chatbot-welcome-card" class="chatbot-welcome-card">
-              <div class="welcome-avatar-wrap">
-                <img src="/images/polar.jpg" alt="น้องพอลล่า AI" class="welcome-polar-img" />
-              </div>
-              <h4 class="welcome-title">สวัสดีครับ ผมน้องพอลล่า (Polar)! 👋</h4>
-              <p class="welcome-desc">
-                ผู้ช่วย AI ประจำหลักสูตรบัณฑิตศึกษา คณะวิศวกรรมศาสตร์ มช.<br/>
-                พร้อมตอบคำถามเกี่ยวกับหลักสูตร ป.โท-เอก, การรับสมัคร, ทุนการศึกษา และคลังงานวิจัยครับ<br/>
-                <span style="display:inline-block; margin-top:8px; font-size:12px; color:#6861ac; font-weight:700;">💬 พิมพ์คำถามที่ต้องการทราบด้านล่างได้เลยครับ</span>
-              </p>
-            </div>
+            ${this.renderWelcomeCardHTML()}
           </div>
 
           <!-- Input Footer -->
@@ -121,19 +194,20 @@
                 <input
                   id="chatbot-input"
                   type="text"
-                  placeholder="พิมพ์คำถาม เช่น สมัครเรียนยังไง, ทุนมีอะไรบ้าง..."
+                  placeholder="${this.escapeHtml(this.strings.inputPlaceholder)}"
                   class="chatbot-input"
                   autocomplete="off"
                   maxlength="500"
                 />
-                <button id="chatbot-send" type="button" class="chatbot-send-btn" title="ส่งข้อความ" disabled>
+                <button id="chatbot-send" type="button" class="chatbot-send-btn" title="${this.escapeHtml(
+                  this.strings.sendTitle
+                )}" disabled>
                   <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                     <path d="M15.854.146a.5.5 0 0 1 .11.54l-5.8 14a.5.5 0 0 1-.928-.018L6.444 9.556.726 6.782a.5.5 0 0 1-.018-.928l14-5.8a.5.5 0 0 1 .54.11z"/>
                   </svg>
                 </button>
               </div>
             </form>
-         
           </div>
         </div>
       `;
@@ -250,20 +324,19 @@
         }
 
         .toggle-main-title {
-          font-size: 14px;
+          font-size: 13.5px;
           font-weight: 800;
-          letter-spacing: -0.01em;
-          color: #ffffff;
+          letter-spacing: -0.2px;
           line-height: 1.25;
         }
 
         .toggle-sub-title {
           font-size: 11px;
           color: rgba(255, 255, 255, 0.85);
+          font-weight: 600;
           display: flex;
           align-items: center;
           gap: 5px;
-          font-weight: 600;
           margin-top: 1px;
         }
 
@@ -273,90 +346,88 @@
           border-radius: 50%;
           background: #4ade80;
           display: inline-block;
+          box-shadow: 0 0 6px #4ade80;
         }
 
         .toggle-badge {
           background: rgba(255, 255, 255, 0.2);
           border: 1px solid rgba(255, 255, 255, 0.35);
+          padding: 3px 8px;
+          border-radius: 9999px;
           font-size: 10px;
           font-weight: 800;
-          padding: 3px 8px;
-          border-radius: 12px;
-          text-transform: uppercase;
           letter-spacing: 0.5px;
-          margin-left: 2px;
+          text-transform: uppercase;
         }
 
         /* ================= CHAT WINDOW ================= */
         .chatbot-window {
-          position: absolute;
-          bottom: 0;
-          right: 0;
+          position: fixed;
+          bottom: 24px;
+          right: 24px;
           width: 400px;
+          max-width: calc(100vw - 32px);
           height: 620px;
           max-height: calc(100vh - 48px);
           background: #ffffff;
           border-radius: 28px;
-          box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(104, 97, 172, 0.2);
+          box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25), 0 4px 16px rgba(104, 97, 172, 0.18);
+          border: 1px solid rgba(226, 232, 240, 0.9);
           display: flex;
           flex-direction: column;
           overflow: hidden;
-          transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+          transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
           transform-origin: bottom right;
           z-index: 100000;
         }
 
         .chatbot-window.is-closed {
           opacity: 0;
-          transform: translateY(20px) scale(0.92);
-          pointer-events: none !important;
           visibility: hidden;
+          transform: scale(0.85) translateY(20px);
+          pointer-events: none;
         }
 
         /* Header */
         .chatbot-header {
           background: linear-gradient(135deg, #6861ac 0%, #4e488f 100%);
-          color: #ffffff;
           padding: 16px 18px;
+          color: #ffffff;
           display: flex;
           align-items: center;
           justify-content: space-between;
           border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-          box-shadow: 0 2px 10px rgba(0,0,0,0.06);
         }
 
         .chatbot-header-left {
           display: flex;
           align-items: center;
           gap: 12px;
+          min-width: 0;
         }
 
         .header-logo-badge {
-          width: 44px;
-          height: 44px;
+          width: 42px;
+          height: 42px;
           border-radius: 50%;
           background: #ffffff;
-          padding: 1.5px;
           display: flex;
           align-items: center;
           justify-content: center;
-          box-shadow: 0 4px 12px rgba(0,0,0,0.18);
           border: 2px solid rgba(255, 255, 255, 0.9);
           overflow: hidden;
           flex-shrink: 0;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
         }
 
-        .header-logo-badge img,
         .header-polar-img {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          border-radius: 50%;
         }
 
         .header-titles {
-          display: flex;
-          flex-direction: column;
+          min-width: 0;
         }
 
         .header-main-title {
@@ -367,10 +438,12 @@
 
         .header-main-title h3 {
           margin: 0;
-          font-size: 15px;
+          font-size: 14px;
           font-weight: 800;
           color: #ffffff;
-          line-height: 1.2;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
         .online-pill {
@@ -400,6 +473,9 @@
           font-size: 11px;
           color: rgba(255, 255, 255, 0.85);
           font-weight: 500;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
 
         .chatbot-header-actions {
@@ -454,7 +530,7 @@
         /* Welcome Card */
         .chatbot-welcome-card {
           text-align: center;
-          padding: 20px 14px;
+          padding: 18px 14px;
           background: #ffffff;
           border: 1px solid #e2e8f0;
           border-radius: 20px;
@@ -462,9 +538,9 @@
         }
 
         .welcome-avatar-wrap {
-          width: 84px;
-          height: 84px;
-          margin: 0 auto 12px;
+          width: 76px;
+          height: 76px;
+          margin: 0 auto 10px;
           border-radius: 50%;
           background: #ffffff;
           border: 3px solid #6861ac;
@@ -484,23 +560,55 @@
         }
 
         .welcome-title {
-          font-size: 16px;
+          font-size: 15px;
           font-weight: 800;
           color: #1e1b4b;
           margin: 0 0 6px;
         }
 
         .welcome-desc {
-          font-size: 13px;
+          font-size: 12.5px;
           color: #475569;
           line-height: 1.6;
-          margin: 0;
+          margin: 0 0 12px;
+        }
+
+        .chatbot-quick-chips-wrap {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+          justify-content: center;
+          margin-top: 10px;
+          padding-top: 10px;
+          border-t: 1px dashed #e2e8f0;
+        }
+
+        .chatbot-quick-chip {
+          border: 1px solid #d7d4ed;
+          background: #f4f3fa;
+          color: #564f93;
+          border-radius: 12px;
+          padding: 5px 10px;
+          font-size: 11.5px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: all 0.2s ease;
+          line-height: 1.3;
+          text-align: left;
+        }
+
+        .chatbot-quick-chip:hover {
+          background: #6861ac;
+          border-color: #6861ac;
+          color: #ffffff;
+          transform: translateY(-1px);
+          box-shadow: 0 3px 8px rgba(104, 97, 172, 0.25);
         }
 
         /* Message Bubbles */
         .chatbot-message {
           display: flex;
-          gap: 10px;
+          gap: 8px;
           max-width: 88%;
           animation: messageFadeIn 0.25s ease-out;
         }
@@ -526,63 +634,57 @@
         }
 
         .bot-avatar-badge {
-          width: 36px;
-          height: 36px;
+          width: 30px;
+          height: 30px;
           border-radius: 50%;
-          background: #ffffff;
-          border: 1.5px solid #c7d2fe;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          border: 1.5px solid #6861ac;
           overflow: hidden;
+          background: #ffffff;
           flex-shrink: 0;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-          padding: 1px;
+          margin-top: 2px;
+          box-shadow: 0 2px 6px rgba(104, 97, 172, 0.15);
         }
 
         .bot-avatar-img {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          border-radius: 50%;
         }
 
         .chatbot-bubble {
-          padding: 12px 16px;
-          font-size: 13.5px;
+          padding: 10px 14px;
+          border-radius: 18px;
+          font-size: 13px;
           line-height: 1.55;
-          position: relative;
           word-break: break-word;
         }
 
         .chatbot-message.user .chatbot-bubble {
           background: linear-gradient(135deg, #6861ac 0%, #4e488f 100%);
           color: #ffffff;
-          border-radius: 18px 18px 4px 18px;
+          border-bottom-right-radius: 4px;
           box-shadow: 0 4px 12px rgba(104, 97, 172, 0.25);
-          font-weight: 500;
         }
 
         .chatbot-message.bot .chatbot-bubble {
           background: #ffffff;
           color: #1e293b;
           border: 1px solid #e2e8f0;
-          border-radius: 18px 18px 18px 4px;
-          box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+          border-bottom-left-radius: 4px;
+          box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
         }
 
         .chatbot-bubble a {
-          color: #4f46e5;
+          color: #6861ac;
           font-weight: 700;
           text-decoration: underline;
-          text-underline-offset: 2px;
         }
 
         .chatbot-bubble a:hover {
-          color: #3730a3;
+          color: #4e488f;
         }
 
-        /* Typing Indicator */
+        /* Typing Dots */
         .typing-dots {
           display: flex;
           align-items: center;
@@ -591,26 +693,41 @@
         }
 
         .typing-dots span {
-          width: 7px;
-          height: 7px;
+          width: 6px;
+          height: 6px;
           border-radius: 50%;
-          background: #818cf8;
-          animation: dotBounce 1.4s infinite ease-in-out;
+          background: #6861ac;
+          opacity: 0.6;
+          animation: typingDot 1.4s infinite ease-in-out;
         }
 
-        .typing-dots span:nth-child(1) { animation-delay: -0.32s; }
-        .typing-dots span:nth-child(2) { animation-delay: -0.16s; }
-
-        @keyframes dotBounce {
-          0%, 80%, 100% { transform: scale(0); opacity: 0.4; }
-          40% { transform: scale(1); opacity: 1; }
+        .typing-dots span:nth-child(2) {
+          animation-delay: 0.2s;
+        }
+        .typing-dots span:nth-child(3) {
+          animation-delay: 0.4s;
         }
 
-        /* Footer & Input */
+        @keyframes typingDot {
+          0%, 60%, 100% {
+            transform: translateY(0);
+            opacity: 0.4;
+          }
+          30% {
+            transform: translateY(-4px);
+            opacity: 1;
+          }
+        }
+
+        /* Input Area */
         .chatbot-footer {
-          background: #ffffff;
           padding: 12px 16px 14px;
+          background: #ffffff;
           border-top: 1px solid #e2e8f0;
+        }
+
+        .chatbot-form {
+          margin: 0;
         }
 
         .chatbot-input-wrap {
@@ -634,7 +751,7 @@
           flex: 1;
           border: none;
           background: transparent;
-          font-size: 13.5px;
+          font-size: 13px;
           color: #0f172a;
           outline: none;
           padding: 6px 0;
@@ -643,7 +760,7 @@
 
         .chatbot-input::placeholder {
           color: #94a3b8;
-          font-size: 12.5px;
+          font-size: 12px;
         }
 
         .chatbot-send-btn {
@@ -670,14 +787,6 @@
           background: #cbd5e1;
           cursor: not-allowed;
           opacity: 0.6;
-        }
-
-        .chatbot-footer-hint {
-          text-align: center;
-          margin-top: 8px;
-          font-size: 10.5px;
-          color: #94a3b8;
-          font-weight: 500;
         }
 
         /* ================= MOBILE RESPONSIVE ================= */
@@ -724,6 +833,7 @@
       const resetBtn = document.getElementById('chatbot-reset');
       const sendBtn = document.getElementById('chatbot-send');
       const input = document.getElementById('chatbot-input');
+      const messagesDiv = document.getElementById('chatbot-messages');
 
       // Toggle window
       if (toggleBtn) {
@@ -748,10 +858,24 @@
             sendBtn.disabled = !input.value.trim() || this.isLoading;
           }
         });
+
         input.addEventListener('keypress', (e) => {
           if (e.key === 'Enter') {
             e.preventDefault();
             this.sendMessage();
+          }
+        });
+      }
+
+      // Event delegation for Quick Chips
+      if (messagesDiv) {
+        messagesDiv.addEventListener('click', (e) => {
+          const chip = e.target.closest('.chatbot-quick-chip');
+          if (chip && chip.dataset.query) {
+            if (input) {
+              input.value = chip.dataset.query;
+              this.sendMessage();
+            }
           }
         });
       }
@@ -782,22 +906,13 @@
       const messagesDiv = document.getElementById('chatbot-messages');
       if (!messagesDiv) return;
 
-      messagesDiv.innerHTML = `
-        <div id="chatbot-welcome-card" class="chatbot-welcome-card">
-          <div class="welcome-avatar-wrap">
-            <img src="/images/polar.jpg" alt="น้องพอลล่า AI" class="welcome-polar-img" />
-          </div>
-          <h4 class="welcome-title">สวัสดีครับ ผมน้องพอลล่า (Polar)! 👋</h4>
-          <p class="welcome-desc">
-            ผู้ช่วย AI ประจำหลักสูตรบัณฑิตศึกษา คณะวิศวกรรมศาสตร์ มช.<br/>
-            พร้อมตอบคำถามเกี่ยวกับหลักสูตร ป.โท-เอก, การรับสมัคร, ทุนการศึกษา และคลังงานวิจัยครับ<br/>
-            <span style="display:inline-block; margin-top:8px; font-size:12px; color:#6861ac; font-weight:700;">💬 พิมพ์คำถามที่ต้องการทราบด้านล่างได้เลยครับ</span>
-          </p>
-        </div>
-      `;
+      messagesDiv.innerHTML = this.renderWelcomeCardHTML();
       this.messages = [];
       const input = document.getElementById('chatbot-input');
-      if (input) input.focus();
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
     }
 
     async sendMessage() {
@@ -817,7 +932,7 @@
         const response = await fetch('/api/chatbot/send-message', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message }),
+          body: JSON.stringify({ message, lang: this.lang }),
         });
 
         const data = await response.json();
@@ -826,18 +941,12 @@
         if (data.success && data.message) {
           this.addMessage('bot', data.message);
         } else {
-          this.addMessage(
-            'bot',
-            'ขออภัยครับ ขณะนี้ระบบขัดข้องชั่วคราว ท่านสามารถดูข้อมูลหลักสูตรได้ที่ [/programs](/programs) หรือสอบถามข้อมูลการรับสมัครที่ [https://admission.reg.cmu.ac.th/gpas/](https://admission.reg.cmu.ac.th/gpas/) ครับ'
-          );
+          this.addMessage('bot', this.strings.errorFallback);
         }
       } catch (error) {
         console.error('Chatbot error:', error);
         this.removeLoading();
-        this.addMessage(
-          'bot',
-          '⚠️ ขออภัยครับ ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้ในขณะนี้ สามารถสืบค้นข้อมูลหลักสูตรได้ที่เมนูหลักสูตร หรือตรวจสอบทุนการศึกษาได้ที่เมนูทุนครับ'
-        );
+        this.addMessage('bot', this.strings.networkError);
       } finally {
         this.isLoading = false;
         if (input) input.focus();
@@ -857,8 +966,8 @@
 
       if (type === 'bot') {
         messageDiv.innerHTML = `
-          <div class="bot-avatar-badge" title="น้องพอลล่า AI">
-            <img src="/images/polar.jpg" alt="น้องพอลล่า AI" class="bot-avatar-img" />
+          <div class="bot-avatar-badge" title="Polar AI">
+            <img src="/images/polar.jpg" alt="Polar AI" class="bot-avatar-img" />
           </div>
           <div class="chatbot-bubble">${this.formatText(text)}</div>
         `;
@@ -881,8 +990,8 @@
       loadingDiv.id = 'chatbot-loading';
 
       loadingDiv.innerHTML = `
-        <div class="bot-avatar-badge" title="น้องพอลล่า AI">
-          <img src="/images/polar.jpg" alt="น้องพอลล่า AI" class="bot-avatar-img" />
+        <div class="bot-avatar-badge" title="Polar AI">
+          <img src="/images/polar.jpg" alt="Polar AI" class="bot-avatar-img" />
         </div>
         <div class="chatbot-bubble">
           <div class="typing-dots">
@@ -924,7 +1033,7 @@
 
       // Plain URLs: https://...
       const urlRegex = /(?<!href="|">)(https?:\/\/[^\s<]+)/g;
-      formatted = formatted.replace(urlRegex, url => {
+      formatted = formatted.replace(urlRegex, (url) => {
         return `<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>`;
       });
 
