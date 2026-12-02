@@ -16,9 +16,9 @@ router.post('/chatbot/send-message', async (req, res) => {
 
   let reply = null;
   const apiKey = process.env.CHATGEN_API_KEY;
-  const apiUrl = process.env.CHATGEN_API_URL || 'https://chatgen.scmc.cmu.ac.th/api/chat/completions';
-  const modelName = process.env.CHATGEN_MODEL || 'polar';
-  const collectionId = process.env.CHATGEN_COLLECTION_ID || 'edfe8788-728d-4da8-a865-2dd758638660';
+  const apiUrl = process.env.CHATGEN_API_URL ;
+  const modelName = process.env.CHATGEN_MODEL ;
+  const collectionId = process.env.CHATGEN_COLLECTION_ID ;
 
   // Attempt to call CMU Chatgen API (Open WebUI)
   if (apiKey) {
