@@ -2,20 +2,30 @@
   "version": 2,
   "builds": [
     {
+      "src": "public/**",
+      "use": "@vercel/static"
+    },
+    {
       "src": "server.js",
       "use": "@vercel/node",
       "config": {
         "includeFiles": [
           "views/**",
           "src/**",
-          "public/**"
-        ]
+          "public/data/**"
+        ],
+        "excludeFiles": "{public/images/**,public/docs/**,public/js/**,page_prints/**,presentation_assets/**,*.pdf}"
       }
     }
   ],
   "routes": [
     {
-      "handle": "filesystem"
+      "src": "/(images|docs|js|data)/(.*)",
+      "dest": "/public/$1/$2"
+    },
+    {
+      "src": "/favicon.ico",
+      "dest": "/public/favicon.ico"
     },
     {
       "src": "/(.*)",
